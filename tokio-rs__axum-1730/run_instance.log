@@ -1,0 +1,139 @@
+2026-02-08 18:16:45,161 - INFO - Creating container for tokio-rs__axum-1730...
+2026-02-08 18:16:54,700 - INFO - Container for tokio-rs__axum-1730 created: 235566298d768e8dfe83b865b1919f31ec4af1f6b3a2221a664974b9e65627f5
+2026-02-08 18:16:57,201 - INFO - Container for tokio-rs__axum-1730 started: 235566298d768e8dfe83b865b1919f31ec4af1f6b3a2221a664974b9e65627f5
+2026-02-08 18:16:57,201 - INFO - Intermediate patch for tokio-rs__axum-1730 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/tokio-rs__axum-1730/patch.diff, now applying to container...
+2026-02-08 18:16:58,129 - INFO - >>>>> Applied Patch:
+Checking patch axum/src/routing/method_routing.rs...
+Applied patch axum/src/routing/method_routing.rs cleanly.
+
+2026-02-08 18:16:59,260 - INFO - Git diff before:
+diff --git a/axum/src/routing/method_routing.rs b/axum/src/routing/method_routing.rs
+index 10fc3317..59e71e62 100644
+--- a/axum/src/routing/method_routing.rs
++++ b/axum/src/routing/method_routing.rs
+@@ -12,6 +12,8 @@ use crate::{
+     response::Response,
+     routing::{future::RouteFuture, Fallback, MethodFilter, Route},
+ };
++use std::pin::Pin;
++use pin_project_lite::pin_project;
+ use axum_core::response::IntoResponse;
+ use bytes::BytesMut;
+ use std::{
+@@ -1267,6 +1269,46 @@ where
+     }
+ }
+ 
++
++impl<S, B, E> Handler<(), S, B> for MethodRouter<S, B, E>
++where
++    S: Clone + Send + Sync + 'static,
++    B: HttpBody + Send + 'static,
++    E: IntoResponse + Send + 'static,
++{
++    type Future = MethodRouterFuture<B, E>;
++
++    fn call(mut self, req: Request<B>, state: S) -> Self::Future {
++        MethodRouterFuture {
++            inner: self.call_with_state(req, state),
++        }
++    }
++}
++
++pin_project! {
++    /// Future for [`MethodRouter`] implementation of [`Handler`].
++    pub struct MethodRouterFuture<B, E> {
++        #[pin]
++        inner: RouteFuture<B, E>,
++    }
++}
++
++impl<B, E> std::future::Future for MethodRouterFuture<B, E>
++where
++    B: HttpBody,
++    E: IntoResponse,
++{
++    type Output = Response;
++
++    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
++        let this = self.project();
++        match this.inner.poll(cx) {
++            Poll::Ready(Ok(res)) => Poll::Ready(res),
++            Poll::Ready(Err(err)) => Poll::Ready(err.into_response()),
++            Poll::Pending => Poll::Pending,
++        }
++    }
++}
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+2026-02-08 18:16:59,261 - INFO - Eval script for tokio-rs__axum-1730 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/tokio-rs__axum-1730/eval.sh; copying to container...
+2026-02-08 18:18:53,631 - INFO - Test runtime: 114.34 seconds
+2026-02-08 18:18:53,631 - INFO - Test output for tokio-rs__axum-1730 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/tokio-rs__axum-1730/test_output.txt
+2026-02-08 18:18:53,674 - INFO - Git diff after:
+diff --git a/axum/src/routing/method_routing.rs b/axum/src/routing/method_routing.rs
+index 10fc3317..59e71e62 100644
+--- a/axum/src/routing/method_routing.rs
++++ b/axum/src/routing/method_routing.rs
+@@ -12,6 +12,8 @@ use crate::{
+     response::Response,
+     routing::{future::RouteFuture, Fallback, MethodFilter, Route},
+ };
++use std::pin::Pin;
++use pin_project_lite::pin_project;
+ use axum_core::response::IntoResponse;
+ use bytes::BytesMut;
+ use std::{
+@@ -1267,6 +1269,46 @@ where
+     }
+ }
+ 
++
++impl<S, B, E> Handler<(), S, B> for MethodRouter<S, B, E>
++where
++    S: Clone + Send + Sync + 'static,
++    B: HttpBody + Send + 'static,
++    E: IntoResponse + Send + 'static,
++{
++    type Future = MethodRouterFuture<B, E>;
++
++    fn call(mut self, req: Request<B>, state: S) -> Self::Future {
++        MethodRouterFuture {
++            inner: self.call_with_state(req, state),
++        }
++    }
++}
++
++pin_project! {
++    /// Future for [`MethodRouter`] implementation of [`Handler`].
++    pub struct MethodRouterFuture<B, E> {
++        #[pin]
++        inner: RouteFuture<B, E>,
++    }
++}
++
++impl<B, E> std::future::Future for MethodRouterFuture<B, E>
++where
++    B: HttpBody,
++    E: IntoResponse,
++{
++    type Output = Response;
++
++    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
++        let this = self.project();
++        match this.inner.poll(cx) {
++            Poll::Ready(Ok(res)) => Poll::Ready(res),
++            Poll::Ready(Err(err)) => Poll::Ready(err.into_response()),
++            Poll::Pending => Poll::Pending,
++        }
++    }
++}
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+2026-02-08 18:18:53,674 - INFO - Grading answer for tokio-rs__axum-1730...
+2026-02-08 18:18:53,674 - INFO - report: {'tokio-rs__axum-1730': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': []}, 'PASS_TO_PASS': {'success': ['routing::method_routing::tests::accessing_state', 'routing::method_routing::tests::merge_accessing_state', 'routing::method_routing::tests::fallback_accessing_state', 'handler::tests::with_layer_that_changes_request_body_and_state', 'routing::tests::explicitly_set_state', 'routing::tests::extract_state', 'routing::tests::fallback::fallback_accessing_state'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for tokio-rs__axum-1730: resolved: True
+2026-02-08 18:18:53,674 - INFO - Attempting to stop container sweb.eval.tokio-rs__axum-1730.mini-v2-final-gemini-3-pro...
+2026-02-08 18:19:14,337 - INFO - Attempting to remove container sweb.eval.tokio-rs__axum-1730.mini-v2-final-gemini-3-pro...
+2026-02-08 18:19:16,784 - INFO - Container sweb.eval.tokio-rs__axum-1730.mini-v2-final-gemini-3-pro removed.

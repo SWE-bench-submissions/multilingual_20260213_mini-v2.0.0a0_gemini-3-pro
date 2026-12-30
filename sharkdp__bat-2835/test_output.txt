@@ -1,0 +1,131 @@
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git checkout db66e4459bc4e66c03629d7cbc235f59245280c0 tests/integration_tests.rs
+Updated 0 paths from 73312b64
++ git apply --verbose --reject -
+Checking patch tests/examples/this-file-path-is-really-long-and-would-have-broken-the-layout-of-the-header.txt...
+Checking patch tests/integration_tests.rs...
+Applied patch tests/examples/this-file-path-is-really-long-and-would-have-broken-the-layout-of-the-header.txt cleanly.
+Applied patch tests/integration_tests.rs cleanly.
+>>>>> Start Test Output
++ echo '>>>>> Start Test Output'
++ RUSTFLAGS=-Awarnings
++ cargo test --package bat --test integration_tests header
+   Compiling bat v0.24.0 (/testbed)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 06s
+     Running tests/integration_tests.rs (target/debug/deps/integration_tests-c0bf8f823dadeaad)
+
+running 13 tests
+test header_full_binary ... ok
+test header_binary ... ok
+test header_basic ... ok
+test header_full_basic ... ok
+test header_arg_overrides_env ... ok
+test header_env_basic ... ok
+test header_padding ... ok
+test header_full_padding ... ok
+test header_padding_rule ... ok
+test header_default ... ok
+test header_default_is_default ... ok
+test header_full_padding_rule ... ok
+test header_very_narrow_terminal ... FAILED
+
+failures:
+
+---- header_very_narrow_terminal stdout ----
+thread 'header_very_narrow_terminal' panicked at /rustc/eeb90cda1969383f56a2637cbd3037bdf598841c/library/core/src/ops/function.rs:250:5:
+Unexpected stdout, failed diff original var
+├── original: ──────────
+│   File: this
+│   -file-path
+│   -is-really
+│   -long-and-
+│   would-have
+│   -broken-th
+│   e-layout-o
+│   f-the-head
+│   er.txt
+│   ──────────
+│   The header
+│    is not br
+│   oken
+│   ──────────
+├── diff: 
+│   [1m[32m---[0m 	orig
+│   [1m[31m+++[0m 	var
+│   [1m[34m@@ -2,8 +2,10 @@
+│   [0m[1m[32m-[0mFile: this
+│   [1m[32m-[0m-file-path
+│   [1m[32m-[0m-is-really
+│   [1m[32m-[0m-long-and-
+│   [1m[32m-[0mwould-have
+│   [1m[32m-[0m-broken-th
+│   [1m[32m-[0me-layout-o
+│   [1m[32m-[0mf-the-head
+│   [1m[31m+[0mFile: th
+│   [1m[31m+[0mis-file-
+│   [1m[31m+[0mpath-is-
+│   [1m[31m+[0mreally-l
+│   [1m[31m+[0mong-and-
+│   [1m[31m+[0mwould-ha
+│   [1m[31m+[0mve-broke
+│   [1m[31m+[0mn-the-la
+│   [1m[31m+[0myout-of-
+│   [1m[31m+[0mthe-head
+└── var as str: ──────────
+    File: th
+    is-file-
+    path-is-
+    really-l
+    ong-and-
+    would-ha
+    ve-broke
+    n-the-la
+    yout-of-
+    the-head
+    er.txt
+    ──────────
+    The header
+     is not br
+    oken
+    ──────────
+
+command=`cd "tests/examples" && env -u BAT_CACHE_PATH -u BAT_CONFIG_DIR -u BAT_CONFIG_PATH -u BAT_OPTS -u BAT_PAGER -u BAT_STYLE -u BAT_TABS -u BAT_THEME -u COLORTERM -u LESSCLOSE -u LESSOPEN -u NO_COLOR -u PAGER -u SHELL "/testbed/target/debug/bat" "--no-config" "--terminal-width=10" "--decorations=always" "this-file-path-is-really-long-and-would-have-broken-the-layout-of-the-header.txt"`
+code=0
+stdout=```
+──────────
+File: th
+is-file-
+path-is-
+really-l
+ong-and-
+would-ha
+ve-broke
+n-the-la
+yout-of-
+the-head
+er.txt
+──────────
+The header
+ is not br
+oken
+──────────
+```
+
+stderr=""
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    header_very_narrow_terminal
+
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 114 filtered out; finished in 0.11s
+
+error: test failed, to rerun pass `-p bat --test integration_tests`
++ sync
+>>>>> End Test Output
++ echo '>>>>> End Test Output'
++ git checkout db66e4459bc4e66c03629d7cbc235f59245280c0 tests/integration_tests.rs
+Updated 1 path from 73312b64

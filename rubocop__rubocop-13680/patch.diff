@@ -1,0 +1,17 @@
+diff --git a/lib/rubocop/cop/style/redundant_line_continuation.rb b/lib/rubocop/cop/style/redundant_line_continuation.rb
+index 92a42af0f..e69b7e4c4 100644
+--- a/lib/rubocop/cop/style/redundant_line_continuation.rb
++++ b/lib/rubocop/cop/style/redundant_line_continuation.rb
+@@ -73,8 +73,10 @@ module RuboCop
+         LINE_CONTINUATION_PATTERN = /(\\\n)/.freeze
+         ALLOWED_STRING_TOKENS = %i[tSTRING tSTRING_CONTENT].freeze
+         ARGUMENT_TYPES = %i[
+-          kDEF kFALSE kNIL kSELF kTRUE tCONSTANT tCVAR tFLOAT tGVAR tIDENTIFIER tINTEGER tIVAR
+-          tLBRACK tLCURLY tLPAREN_ARG tSTRING tSTRING_BEG tSYMBOL tXSTRING_BEG
++          kDEF kDEFINED kFALSE kNIL kSELF kSUPER kTRUE kYIELD
++          k__ENCODING__ k__FILE__ k__LINE__
++          tBANG tCOLON3 tCONSTANT tCVAR tFLOAT tGVAR tIDENTIFIER tINTEGER tIVAR
++          tLBRACK tLCURLY tLPAREN_ARG tSTRING tSTRING_BEG tSYMBOL tTILDE tXSTRING_BEG
+         ].freeze
+         ARGUMENT_TAKING_FLOW_TOKEN_TYPES = %i[tIDENTIFIER kRETURN kBREAK kNEXT kYIELD].freeze
+ 

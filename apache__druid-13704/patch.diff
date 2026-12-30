@@ -1,0 +1,26 @@
+diff --git a/processing/src/main/java/org/apache/druid/query/aggregation/post/ArithmeticPostAggregator.java b/processing/src/main/java/org/apache/druid/query/aggregation/post/ArithmeticPostAggregator.java
+index d79682dbff..a4b5488905 100644
+--- a/processing/src/main/java/org/apache/druid/query/aggregation/post/ArithmeticPostAggregator.java
++++ b/processing/src/main/java/org/apache/druid/query/aggregation/post/ArithmeticPostAggregator.java
+@@ -203,6 +203,7 @@ public class ArithmeticPostAggregator implements PostAggregator
+         return false;
+       case MINUS:
+       case DIV:
++      case POW:
+       case QUOTIENT:
+         return true;
+       default:
+@@ -240,6 +241,13 @@ public class ArithmeticPostAggregator implements PostAggregator
+         return (rhs == 0.0) ? 0 : (lhs / rhs);
+       }
+     },
++    POW("pow") {
++      @Override
++      public double compute(double lhs, double rhs)
++      {
++        return Math.pow(lhs, rhs);
++      }
++    },
+     QUOTIENT("quotient") {
+       @Override
+       public double compute(double lhs, double rhs)

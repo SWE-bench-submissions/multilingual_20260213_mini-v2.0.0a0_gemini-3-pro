@@ -1,0 +1,96 @@
+2026-02-08 17:53:44,570 - INFO - Creating container for caddyserver__caddy-5761...
+2026-02-08 17:53:51,146 - INFO - Container for caddyserver__caddy-5761 created: cb898cee944e439ca930afb2bbd0c256adbb17923811629080e6438255bf22bc
+2026-02-08 17:53:53,351 - INFO - Container for caddyserver__caddy-5761 started: cb898cee944e439ca930afb2bbd0c256adbb17923811629080e6438255bf22bc
+2026-02-08 17:53:53,351 - INFO - Intermediate patch for caddyserver__caddy-5761 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/caddyserver__caddy-5761/patch.diff, now applying to container...
+2026-02-08 17:53:57,606 - INFO - >>>>> Applied Patch:
+Checking patch caddyconfig/caddyfile/lexer.go...
+Checking patch caddyconfig/caddyfile/lexer_test.go...
+Applied patch caddyconfig/caddyfile/lexer.go cleanly.
+Applied patch caddyconfig/caddyfile/lexer_test.go cleanly.
+
+2026-02-08 17:53:58,371 - INFO - Git diff before:
+diff --git a/caddyconfig/caddyfile/lexer.go b/caddyconfig/caddyfile/lexer.go
+index 47aaa031..8156a4bd 100644
+--- a/caddyconfig/caddyfile/lexer.go
++++ b/caddyconfig/caddyfile/lexer.go
+@@ -151,7 +151,10 @@ func (l *lexer) next() (bool, error) {
+ 			if ch == '\n' {
+ 				heredocMarker = string(val[2:])
+ 				if !heredocMarkerRegexp.Match([]byte(heredocMarker)) {
+-					return false, fmt.Errorf("heredoc marker on line #%d must contain only alpha-numeric characters, dashes and underscores; got '%s'", l.line, heredocMarker)
++					heredocMarker = ""
++					l.line += 1 + l.skippedLines
++					l.skippedLines = 0
++					return makeToken(0), nil
+ 				}
+ 
+ 				inHeredoc = true
+@@ -159,6 +162,9 @@ func (l *lexer) next() (bool, error) {
+ 				val = nil
+ 				continue
+ 			}
++			if unicode.IsSpace(ch) {
++				return makeToken(0), nil
++			}
+ 			val = append(val, ch)
+ 			continue
+ 		}
+diff --git a/caddyconfig/caddyfile/lexer_test.go b/caddyconfig/caddyfile/lexer_test.go
+index 801d81e2..12d1c632 100644
+--- a/caddyconfig/caddyfile/lexer_test.go
++++ b/caddyconfig/caddyfile/lexer_test.go
+@@ -370,8 +370,15 @@ EOF same-line-arg
+ 	content
+ 	HERE same-line-arg
+ 	`),
+-			expectErr:    true,
+-			errorMessage: "heredoc marker on line #1 must contain only alpha-numeric characters, dashes and underscores; got 'HERE SAME LINE'",
++		expected: []Token{
++			{Text: "heredoc", Line: 1},
++			{Text: "<<HERE", Line: 1},
++			{Text: "SAME", Line: 1},
++			{Text: "LINE", Line: 1},
++			{Text: "content", Line: 2},
++			{Text: "HERE", Line: 3},
++			{Text: "same-line-arg", Line: 3},
++		},
+ 		},
+ 		{
+ 			input: []byte(`heredoc <<<EOF
+2026-02-08 17:53:58,372 - INFO - Eval script for caddyserver__caddy-5761 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/caddyserver__caddy-5761/eval.sh; copying to container...
+2026-02-08 17:56:29,835 - INFO - Test runtime: 151.42 seconds
+2026-02-08 17:56:29,835 - INFO - Test output for caddyserver__caddy-5761 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/caddyserver__caddy-5761/test_output.txt
+2026-02-08 17:56:29,877 - INFO - Git diff after:
+diff --git a/caddyconfig/caddyfile/lexer.go b/caddyconfig/caddyfile/lexer.go
+index 47aaa031..8156a4bd 100644
+--- a/caddyconfig/caddyfile/lexer.go
++++ b/caddyconfig/caddyfile/lexer.go
+@@ -151,7 +151,10 @@ func (l *lexer) next() (bool, error) {
+ 			if ch == '\n' {
+ 				heredocMarker = string(val[2:])
+ 				if !heredocMarkerRegexp.Match([]byte(heredocMarker)) {
+-					return false, fmt.Errorf("heredoc marker on line #%d must contain only alpha-numeric characters, dashes and underscores; got '%s'", l.line, heredocMarker)
++					heredocMarker = ""
++					l.line += 1 + l.skippedLines
++					l.skippedLines = 0
++					return makeToken(0), nil
+ 				}
+ 
+ 				inHeredoc = true
+@@ -159,6 +162,9 @@ func (l *lexer) next() (bool, error) {
+ 				val = nil
+ 				continue
+ 			}
++			if unicode.IsSpace(ch) {
++				return makeToken(0), nil
++			}
+ 			val = append(val, ch)
+ 			continue
+ 		}
+2026-02-08 17:56:29,877 - INFO - Git diff changed after running eval script
+2026-02-08 17:56:29,877 - INFO - Grading answer for caddyserver__caddy-5761...
+2026-02-08 17:56:29,877 - INFO - report: {'caddyserver__caddy-5761': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['TestLexer']}, 'PASS_TO_PASS': {'success': [], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for caddyserver__caddy-5761: resolved: False
+2026-02-08 17:56:29,877 - INFO - Attempting to stop container sweb.eval.caddyserver__caddy-5761.mini-v2-final-gemini-3-pro...
+2026-02-08 17:56:49,497 - INFO - Attempting to remove container sweb.eval.caddyserver__caddy-5761.mini-v2-final-gemini-3-pro...
+2026-02-08 17:56:52,582 - INFO - Container sweb.eval.caddyserver__caddy-5761.mini-v2-final-gemini-3-pro removed.

@@ -1,0 +1,61 @@
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git checkout a5bf404134f98f32c5cbcbc2f0989d9f88542853 test/plugin/out_forward/test_ack_handler.rb
+Updated 0 paths from d4379046
++ git apply --verbose --reject -
+Checking patch test/plugin/out_forward/test_ack_handler.rb...
+Applied patch test/plugin/out_forward/test_ack_handler.rb cleanly.
+>>>>> Start Test Output
++ echo '>>>>> Start Test Output'
++ bundle exec ruby test/plugin/out_forward/test_ack_handler.rb -v
+/testbed/lib/fluent/compat/parser.rb:28: warning: csv was loaded from the standard library, but will no longer be part of the default gems starting from Ruby 3.4.0.
+You can add csv to your Gemfile or gemspec to silence this warning.
+Loaded suite test/plugin/out_forward/test_ack_handler
+Started
+AckHandlerTest: 
+  test: raises no error when another thread closes a socket:	F
+===============================================================================
+Failure: test: raises no error when another thread closes a socket(AckHandlerTest):
+  2026-02-08 17:58:54 +0000 [error]: unexpected error while receiving ack message error_class=IOError error="stream closed in another thread"
+  \n  2026-02-08 17:58:54 +0000 [error]: test/plugin/out_forward/test_ack_handler.rb:116:in `block (2 levels) in <class:AckHandlerTest>'
+  \n  2026-02-08 17:58:54 +0000 [error]: /usr/local/bundle/gems/rr-3.1.2/lib/rr/method_dispatches/method_dispatch.rb:57:in `call_implementation'
+  \n  2026-02-08 17:58:54 +0000 [error]: /usr/local/bundle/gems/rr-3.1.2/lib/rr/method_dispatches/method_dispatch.rb:20:in `call'
+  \n  2026-02-08 17:58:54 +0000 [error]: /usr/local/bundle/gems/rr-3.1.2/lib/rr/injections/double_injection.rb:226:in `dispatch_method'
+  \n  2026-02-08 17:58:54 +0000 [error]: /usr/local/bundle/gems/rr-3.1.2/lib/rr/injections/double_injection.rb:45:in `dispatch_method'
+  \n  2026-02-08 17:58:54 +0000 [error]: /usr/local/bundle/gems/rr-3.1.2/lib/rr/injections/double_injection.rb:161:in `recv'
+  \n  2026-02-08 17:58:54 +0000 [error]: /testbed/lib/fluent/plugin/out_forward/ack_handler.rb:109:in `read_ack_from_sock'
+  \n  2026-02-08 17:58:54 +0000 [error]: /testbed/lib/fluent/plugin/out_forward/ack_handler.rb:65:in `block in collect_response'
+  \n  2026-02-08 17:58:54 +0000 [error]: /testbed/lib/fluent/plugin/out_forward/ack_handler.rb:64:in `each'
+  \n  2026-02-08 17:58:54 +0000 [error]: /testbed/lib/fluent/plugin/out_forward/ack_handler.rb:64:in `collect_response'
+  \n  2026-02-08 17:58:54 +0000 [error]: test/plugin/out_forward/test_ack_handler.rb:124:in `block (3 levels) in <class:AckHandlerTest>'
+  .
+  <false> expected but was
+  <true>
+test/plugin/out_forward/test_ack_handler.rb:131:in `block in <class:AckHandlerTest>'
+     128:       end
+     129: 
+     130:       assert_true threads.map{ |t| t.join(10) }.all?
+  => 131:       assert_false(
+     132:         $log.out.logs.any? { |log| log.include?('[error]') },
+     133:         $log.out.logs.select{ |log| log.include?('[error]') }.join('\n')
+     134:       )
+===============================================================================
+: (1.008174)
+  test: returns chunk_id, node, sock and result status[chunk_id is matched]:	.: (0.002534)
+  test: returns chunk_id, node, sock and result status[chunk_id is not matched]:.: (0.006189)
+  test: returns chunk_id, node, sock and result status[chunk_id is empty]:	.: (0.001175)
+  test: returns nil if raise an error:			.: (0.001293)
+  test: when ack is expired:				.: (1.002816)
+
+Finished in 2.022785888 seconds.
+-------------------------------------------------------------------------------
+6 tests, 22 assertions, 1 failures, 0 errors, 0 pendings, 0 omissions, 0 notifications
+83.3333% passed
+-------------------------------------------------------------------------------
+2.97 tests/s, 10.88 assertions/s
++ sync
++ echo '>>>>> End Test Output'
++ git checkout a5bf404134f98f32c5cbcbc2f0989d9f88542853 test/plugin/out_forward/test_ack_handler.rb
+>>>>> End Test Output
+Updated 1 path from d4379046

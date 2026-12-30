@@ -1,0 +1,85 @@
+2026-02-08 17:56:52,605 - INFO - Creating container for facebook__docusaurus-10309...
+2026-02-08 17:57:00,756 - INFO - Container for facebook__docusaurus-10309 created: 2a662daf8395ca83cbdb79a9180d65ef8b7123cbd99d366c6ee0cc65cdc6682a
+2026-02-08 17:57:03,793 - INFO - Container for facebook__docusaurus-10309 started: 2a662daf8395ca83cbdb79a9180d65ef8b7123cbd99d366c6ee0cc65cdc6682a
+2026-02-08 17:57:03,793 - INFO - Intermediate patch for facebook__docusaurus-10309 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/facebook__docusaurus-10309/patch.diff, now applying to container...
+2026-02-08 17:57:07,547 - INFO - >>>>> Applied Patch:
+Checking patch packages/docusaurus-plugin-content-docs/src/client/docsClientUtils.ts...
+Applied patch packages/docusaurus-plugin-content-docs/src/client/docsClientUtils.ts cleanly.
+
+2026-02-08 17:57:08,492 - INFO - Git diff before:
+diff --git a/package.json b/package.json
+index 306e6e6c10..0eedf8544e 100644
+--- a/package.json
++++ b/package.json
+@@ -117,5 +117,6 @@
+     "stylelint-config-prettier": "^9.0.5",
+     "stylelint-config-standard": "^29.0.0",
+     "typescript": "~5.5.2"
+-  }
++  },
++  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+ }
+diff --git a/packages/docusaurus-plugin-content-docs/src/client/docsClientUtils.ts b/packages/docusaurus-plugin-content-docs/src/client/docsClientUtils.ts
+index f3229ac465..dcc88698d7 100644
+--- a/packages/docusaurus-plugin-content-docs/src/client/docsClientUtils.ts
++++ b/packages/docusaurus-plugin-content-docs/src/client/docsClientUtils.ts
+@@ -63,13 +63,9 @@ export function getActiveVersion(
+   data: GlobalPluginData,
+   pathname: string,
+ ): GlobalVersion | undefined {
+-  const lastVersion = getLatestVersion(data);
+-  // Last version is a route like /docs/*,
+-  // we need to match it last or it would match /docs/version-1.0/* as well
+-  const orderedVersionsMetadata = [
+-    ...data.versions.filter((version) => version !== lastVersion),
+-    lastVersion,
+-  ];
++  const orderedVersionsMetadata = [...data.versions].sort(
++    (a, b) => b.path.length - a.path.length,
++  );
+   return orderedVersionsMetadata.find(
+     (version) =>
+       !!matchPath(pathname, {
+2026-02-08 17:57:08,492 - INFO - Eval script for facebook__docusaurus-10309 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/facebook__docusaurus-10309/eval.sh; copying to container...
+2026-02-08 17:57:15,195 - INFO - Test runtime: 6.66 seconds
+2026-02-08 17:57:15,195 - INFO - Test output for facebook__docusaurus-10309 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/facebook__docusaurus-10309/test_output.txt
+2026-02-08 17:57:15,230 - INFO - Git diff after:
+diff --git a/package.json b/package.json
+index 306e6e6c10..0eedf8544e 100644
+--- a/package.json
++++ b/package.json
+@@ -117,5 +117,6 @@
+     "stylelint-config-prettier": "^9.0.5",
+     "stylelint-config-standard": "^29.0.0",
+     "typescript": "~5.5.2"
+-  }
++  },
++  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+ }
+diff --git a/packages/docusaurus-plugin-content-docs/src/client/docsClientUtils.ts b/packages/docusaurus-plugin-content-docs/src/client/docsClientUtils.ts
+index f3229ac465..dcc88698d7 100644
+--- a/packages/docusaurus-plugin-content-docs/src/client/docsClientUtils.ts
++++ b/packages/docusaurus-plugin-content-docs/src/client/docsClientUtils.ts
+@@ -63,13 +63,9 @@ export function getActiveVersion(
+   data: GlobalPluginData,
+   pathname: string,
+ ): GlobalVersion | undefined {
+-  const lastVersion = getLatestVersion(data);
+-  // Last version is a route like /docs/*,
+-  // we need to match it last or it would match /docs/version-1.0/* as well
+-  const orderedVersionsMetadata = [
+-    ...data.versions.filter((version) => version !== lastVersion),
+-    lastVersion,
+-  ];
++  const orderedVersionsMetadata = [...data.versions].sort(
++    (a, b) => b.path.length - a.path.length,
++  );
+   return orderedVersionsMetadata.find(
+     (version) =>
+       !!matchPath(pathname, {
+2026-02-08 17:57:15,230 - INFO - Grading answer for facebook__docusaurus-10309...
+2026-02-08 17:57:15,230 - INFO - report: {'facebook__docusaurus-10309': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['getActiveDocContext', 'getActiveVersion for regular docs versions', 'getActiveVersion is not sensitive to version order', 'getActiveVersion is not sensitive to isLast attribute'], 'failure': []}, 'PASS_TO_PASS': {'success': ['getActivePlugin', 'getLatestVersion', 'getDocVersionSuggestions', 'getActiveVersion matches first version when same paths', 'getActiveVersion without trailing slash', 'getActiveVersion with trailing slash', 'getActiveVersion - docs only without trailing slash', 'getActiveVersion - docs only with trailing slash'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for facebook__docusaurus-10309: resolved: True
+2026-02-08 17:57:15,230 - INFO - Attempting to stop container sweb.eval.facebook__docusaurus-10309.mini-v2-final-gemini-3-pro...
+2026-02-08 17:57:34,734 - INFO - Attempting to remove container sweb.eval.facebook__docusaurus-10309.mini-v2-final-gemini-3-pro...
+2026-02-08 17:57:36,974 - INFO - Container sweb.eval.facebook__docusaurus-10309.mini-v2-final-gemini-3-pro removed.

@@ -1,0 +1,17 @@
+diff --git a/src/diff/index.js b/src/diff/index.js
+index a76c1f62..29ddc76d 100644
+--- a/src/diff/index.js
++++ b/src/diff/index.js
+@@ -271,6 +271,12 @@ export function diff(
+ 				excessDomChildren[excessDomChildren.indexOf(oldDom)] = null;
+ 				// ^ could possibly be simplified to:
+ 				// excessDomChildren.length = 0;
++			} else {
++				if (oldVNode._dom) {
++					newVNode._dom = oldVNode._dom;
++					oldVNode._children[0]._dom = oldVNode._dom;
++				}
++				newVNode._children = oldVNode._children;
+ 			}
+ 			options._catchError(e, newVNode, oldVNode);
+ 		}

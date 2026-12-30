@@ -1,0 +1,28 @@
+diff --git a/internal/builtin/provisioners/remote-exec/resource_provisioner.go b/internal/builtin/provisioners/remote-exec/resource_provisioner.go
+index 858730a54a..3b5199a7bf 100644
+--- a/internal/builtin/provisioners/remote-exec/resource_provisioner.go
++++ b/internal/builtin/provisioners/remote-exec/resource_provisioner.go
+@@ -241,10 +241,20 @@ func runScripts(ctx context.Context, o provisioners.UIOutput, comm communicator.
+ 		return err
+ 	}
+ 
+-	// Wait for the context to end and then disconnect
++	// Ensure we disconnect when the function returns
++	defer comm.Disconnect()
++
++	// Wait for the context to end and then disconnect, in case the context
++	// is cancelled before the function returns.
++	doneCh := make(chan struct{})
++	defer close(doneCh)
+ 	go func() {
+-		<-ctx.Done()
+-		comm.Disconnect()
++		select {
++		case <-ctx.Done():
++			comm.Disconnect()
++		case <-doneCh:
++			return
++		}
+ 	}()
+ 
+ 	for _, script := range scripts {

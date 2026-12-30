@@ -1,0 +1,85 @@
+diff --git a/src/Fixer/PhpUnit/PhpUnitAttributesFixer.php b/src/Fixer/PhpUnit/PhpUnitAttributesFixer.php
+index a6246afd7..a2de1e956 100644
+--- a/src/Fixer/PhpUnit/PhpUnitAttributesFixer.php
++++ b/src/Fixer/PhpUnit/PhpUnitAttributesFixer.php
+@@ -213,8 +213,26 @@ private static function isAttributeAlreadyPresent(Tokens $tokens, int $index, ar
+         }
+ 
+         $insertedClassName = '';
+-        foreach (\array_slice($tokensToInsert, 3) as $token) {
+-            if ($token->equals('(') || $token->isGivenKind(CT::T_ATTRIBUTE_CLOSE)) {
++        $insertedArguments = '';
++        $tokensToInsertCount = \count($tokensToInsert);
++
++        for ($i = 3; $i < $tokensToInsertCount; ++$i) {
++            $token = $tokensToInsert[$i];
++            if ($token->isGivenKind(CT::T_ATTRIBUTE_CLOSE)) {
++                break;
++            }
++            if ($token->equals('(')) {
++                $insertedArguments .= $token->getContent();
++                for (++$i; $i < $tokensToInsertCount; ++$i) {
++                    $token = $tokensToInsert[$i];
++                    if ($token->isGivenKind(CT::T_ATTRIBUTE_CLOSE)) {
++                        break;
++                    }
++                    if ($token->isWhitespace()) {
++                        continue;
++                    }
++                    $insertedArguments .= $token->getContent();
++                }
+                 break;
+             }
+             $insertedClassName .= $token->getContent();
+@@ -239,7 +257,50 @@ private static function isAttributeAlreadyPresent(Tokens $tokens, int $index, ar
+                         $attribute['start']],
+                 ), '\\');
+ 
+-                if ($insertedClassName === $className) {
++                if ($insertedClassName !== $className) {
++                    continue;
++                }
++
++                static $repeatableAttributes = [
++                    'PHPUnit\Framework\Attributes\CoversClass',
++                    'PHPUnit\Framework\Attributes\CoversFunction',
++                    'PHPUnit\Framework\Attributes\DataProvider',
++                    'PHPUnit\Framework\Attributes\Depends',
++                    'PHPUnit\Framework\Attributes\DependsExternal',
++                    'PHPUnit\Framework\Attributes\Group',
++                    'PHPUnit\Framework\Attributes\RequiresFunction',
++                    'PHPUnit\Framework\Attributes\RequiresMethod',
++                    'PHPUnit\Framework\Attributes\RequiresPhpExtension',
++                    'PHPUnit\Framework\Attributes\RequiresSetting',
++                    'PHPUnit\Framework\Attributes\TestWith',
++                    'PHPUnit\Framework\Attributes\TestWithJson',
++                    'PHPUnit\Framework\Attributes\Ticket',
++                    'PHPUnit\Framework\Attributes\UsesClass',
++                    'PHPUnit\Framework\Attributes\UsesFunction',
++                ];
++
++                if (!\in_array($insertedClassName, $repeatableAttributes, true)) {
++                    return true;
++                }
++
++                $existingArguments = '';
++                $startTokenIndex = -1;
++                for ($i = $attribute['start']; $i <= $attribute['end']; ++$i) {
++                    if ($tokens[$i]->equals('(')) {
++                        $startTokenIndex = $i;
++                        break;
++                    }
++                }
++
++                if (-1 !== $startTokenIndex) {
++                    for ($i = $startTokenIndex; $i <= $attribute['end']; ++$i) {
++                        if (!$tokens[$i]->isWhitespace()) {
++                            $existingArguments .= $tokens[$i]->getContent();
++                        }
++                    }
++                }
++
++                if ($insertedArguments === $existingArguments) {
+                     return true;
+                 }
+             }

@@ -1,0 +1,55 @@
+2026-02-08 17:48:25,328 - INFO - Creating container for axios__axios-6539...
+2026-02-08 17:49:06,116 - INFO - Container for axios__axios-6539 created: 4483528f8374c2083280458126fb298e3e8bfe08231a6db56e2db5e902ed053b
+2026-02-08 17:49:12,608 - INFO - Container for axios__axios-6539 started: 4483528f8374c2083280458126fb298e3e8bfe08231a6db56e2db5e902ed053b
+2026-02-08 17:49:12,609 - INFO - Intermediate patch for axios__axios-6539 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/axios__axios-6539/patch.diff, now applying to container...
+2026-02-08 17:49:18,601 - INFO - >>>>> Applied Patch:
+Checking patch lib/adapters/http.js...
+Applied patch lib/adapters/http.js cleanly.
+
+2026-02-08 17:49:18,982 - INFO - Git diff before:
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 7c982fa..f4a44f7 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -232,6 +232,14 @@ export default isHttpAdapterSupported && function httpAdapter(config) {
+     const parsed = new URL(fullPath, 'http://localhost');
+     const protocol = parsed.protocol || supportedProtocols[0];
+ 
++    if (protocol === 'http:' && fullPath.indexOf('//') === 0) {
++      throw new AxiosError(
++        'Unsupported protocol ' + fullPath,
++        AxiosError.ERR_INVALID_URL,
++        config
++      );
++    }
++
+     if (protocol === 'data:') {
+       let convertedData;
+2026-02-08 17:49:18,982 - INFO - Eval script for axios__axios-6539 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/axios__axios-6539/eval.sh; copying to container...
+2026-02-08 17:49:24,713 - INFO - Test runtime: 5.68 seconds
+2026-02-08 17:49:24,714 - INFO - Test output for axios__axios-6539 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/axios__axios-6539/test_output.txt
+2026-02-08 17:49:24,757 - INFO - Git diff after:
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 7c982fa..f4a44f7 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -232,6 +232,14 @@ export default isHttpAdapterSupported && function httpAdapter(config) {
+     const parsed = new URL(fullPath, 'http://localhost');
+     const protocol = parsed.protocol || supportedProtocols[0];
+ 
++    if (protocol === 'http:' && fullPath.indexOf('//') === 0) {
++      throw new AxiosError(
++        'Unsupported protocol ' + fullPath,
++        AxiosError.ERR_INVALID_URL,
++        config
++      );
++    }
++
+     if (protocol === 'data:') {
+       let convertedData;
+2026-02-08 17:49:24,758 - INFO - Grading answer for axios__axios-6539...
+2026-02-08 17:49:24,758 - INFO - report: {'axios__axios-6539': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['Server-Side Request Forgery (SSRF) should not fetch bad server']}, 'PASS_TO_PASS': {'success': [], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for axios__axios-6539: resolved: False
+2026-02-08 17:49:24,758 - INFO - Attempting to stop container sweb.eval.axios__axios-6539.mini-v2-final-gemini-3-pro...
+2026-02-08 17:49:46,521 - INFO - Attempting to remove container sweb.eval.axios__axios-6539.mini-v2-final-gemini-3-pro...
+2026-02-08 17:49:48,307 - INFO - Container sweb.eval.axios__axios-6539.mini-v2-final-gemini-3-pro removed.

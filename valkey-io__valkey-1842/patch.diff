@@ -1,0 +1,70 @@
+diff --git a/src/acl.c b/src/acl.c
+index d01f2dc93..c4fef064d 100644
+--- a/src/acl.c
++++ b/src/acl.c
+@@ -2226,6 +2226,37 @@ static int ACLLoadConfiguredUsers(void) {
+  * At the end of the process, if no errors were found in the whole file then
+  * NULL is returned. Otherwise an SDS string describing in a single line
+  * a description of all the issues found is returned. */
++
++/* Helper function to update client's user reference after ACL reload */
++static void ACLUpdateUserForClient(client *c, rax *user_channels) {
++    /* Some clients (like the primary client) may not have a user associated
++     * with them. In this case we just skip the update. */
++    if (c->user == NULL) return;
++
++    user *original = c->user;
++    list *channels = NULL;
++    user *new_user = ACLGetUserByName(c->user->name, sdslen(c->user->name));
++
++    if (new_user && user_channels) {
++        void *existing_channels;
++        if (raxFind(user_channels, (unsigned char *)(new_user->name), sdslen(new_user->name),
++                    &existing_channels)) {
++            channels = (list *)existing_channels;
++        } else {
++            channels = getUpcomingChannelList(new_user, original);
++            raxInsert(user_channels, (unsigned char *)(new_user->name), sdslen(new_user->name), channels, NULL);
++        }
++    }
++
++    if (!new_user || (channels && ACLShouldKillPubsubClient(c, channels))) {
++        if (server.primary && c == server.primary) server.primary = NULL;
++        if (server.cached_primary && c == server.cached_primary) server.cached_primary = NULL;
++        freeClient(c);
++        return;
++    }
++    c->user = new_user;
++}
++
+ static sds ACLLoadFromFile(const char *filename) {
+     FILE *fp;
+     char buf[1024];
+@@ -2377,24 +2408,10 @@ static sds ACLLoadFromFile(const char *filename) {
+         listRewind(server.clients, &li);
+         while ((ln = listNext(&li)) != NULL) {
+             client *c = listNodeValue(ln);
+-            user *original = c->user;
+-            list *channels = NULL;
+-            user *new_user = ACLGetUserByName(c->user->name, sdslen(c->user->name));
+-            if (new_user && user_channels) {
+-                if (!raxFind(user_channels, (unsigned char *)(new_user->name), sdslen(new_user->name),
+-                             (void **)&channels)) {
+-                    channels = getUpcomingChannelList(new_user, original);
+-                    raxInsert(user_channels, (unsigned char *)(new_user->name), sdslen(new_user->name), channels, NULL);
+-                }
+-            }
+-            /* When the new channel list is NULL, it means the new user's channel list is a superset of the old user's
+-             * list. */
+-            if (!new_user || (channels && ACLShouldKillPubsubClient(c, channels))) {
+-                freeClient(c);
+-                continue;
+-            }
+-            c->user = new_user;
++            ACLUpdateUserForClient(c, user_channels);
+         }
++        if (server.primary) ACLUpdateUserForClient(server.primary, user_channels);
++        if (server.cached_primary) ACLUpdateUserForClient(server.cached_primary, user_channels);
+ 
+         if (user_channels) raxFreeWithCallback(user_channels, listReleaseVoid);
+         raxFreeWithCallback(old_users, ACLFreeUserVoid);

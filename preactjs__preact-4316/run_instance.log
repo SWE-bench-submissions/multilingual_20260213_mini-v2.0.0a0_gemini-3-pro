@@ -1,0 +1,43 @@
+2026-02-08 18:09:51,724 - INFO - Creating container for preactjs__preact-4316...
+2026-02-08 18:09:56,005 - INFO - Container for preactjs__preact-4316 created: a947be8009bab3d13e5511c8179af14664ceedd8a224fa1ca784ba1dd1db8586
+2026-02-08 18:09:58,607 - INFO - Container for preactjs__preact-4316 started: a947be8009bab3d13e5511c8179af14664ceedd8a224fa1ca784ba1dd1db8586
+2026-02-08 18:09:58,607 - INFO - Intermediate patch for preactjs__preact-4316 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/preactjs__preact-4316/patch.diff, now applying to container...
+2026-02-08 18:09:58,857 - INFO - >>>>> Applied Patch:
+Checking patch src/diff/props.js...
+Applied patch src/diff/props.js cleanly.
+
+2026-02-08 18:09:58,972 - INFO - Git diff before:
+diff --git a/src/diff/props.js b/src/diff/props.js
+index 75016c40..03e61f91 100644
+--- a/src/diff/props.js
++++ b/src/diff/props.js
+@@ -56,6 +56,7 @@ export function setProperty(dom, name, value, oldValue, isSvg) {
+ 
+ 		// Infer correct casing for DOM built-in events:
+ 		if (name.toLowerCase() in dom) name = name.toLowerCase().slice(2);
++		else if (name === 'onFocusIn' || name === 'onFocusOut' || name === 'onfocusin' || name === 'onfocusout') name = name.toLowerCase().slice(2);
+ 		else name = name.slice(2);
+ 
+ 		if (!dom._listeners) dom._listeners = {};
+2026-02-08 18:09:58,972 - INFO - Eval script for preactjs__preact-4316 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/preactjs__preact-4316/eval.sh; copying to container...
+2026-02-08 18:10:09,799 - INFO - Test runtime: 10.79 seconds
+2026-02-08 18:10:09,799 - INFO - Test output for preactjs__preact-4316 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/preactjs__preact-4316/test_output.txt
+2026-02-08 18:10:09,850 - INFO - Git diff after:
+diff --git a/src/diff/props.js b/src/diff/props.js
+index 75016c40..03e61f91 100644
+--- a/src/diff/props.js
++++ b/src/diff/props.js
+@@ -56,6 +56,7 @@ export function setProperty(dom, name, value, oldValue, isSvg) {
+ 
+ 		// Infer correct casing for DOM built-in events:
+ 		if (name.toLowerCase() in dom) name = name.toLowerCase().slice(2);
++		else if (name === 'onFocusIn' || name === 'onFocusOut' || name === 'onfocusin' || name === 'onfocusout') name = name.toLowerCase().slice(2);
+ 		else name = name.slice(2);
+ 
+ 		if (!dom._listeners) dom._listeners = {};
+2026-02-08 18:10:09,850 - INFO - Grading answer for preactjs__preact-4316...
+2026-02-08 18:10:09,850 - INFO - report: {'preactjs__preact-4316': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['event handling > should support camel-case focus event names'], 'failure': []}, 'PASS_TO_PASS': {'success': ['event handling > should only register on* functions as handlers', 'event handling > should only register truthy values as handlers', 'event handling > should support native event names', 'event handling > should support camel-case event names', 'event handling > should update event handlers', 'event handling > should remove event handlers', 'event handling > should register events not appearing on dom nodes', 'event handling > should use capturing for event props ending with *Capture', 'event handling > should support both capturing and non-capturing events on the same element', 'event handling > should support (got|lost)PointerCapture events'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for preactjs__preact-4316: resolved: True
+2026-02-08 18:10:09,850 - INFO - Attempting to stop container sweb.eval.preactjs__preact-4316.mini-v2-final-gemini-3-pro...
+2026-02-08 18:10:40,353 - INFO - Attempting to remove container sweb.eval.preactjs__preact-4316.mini-v2-final-gemini-3-pro...
+2026-02-08 18:10:43,949 - INFO - Container sweb.eval.preactjs__preact-4316.mini-v2-final-gemini-3-pro removed.

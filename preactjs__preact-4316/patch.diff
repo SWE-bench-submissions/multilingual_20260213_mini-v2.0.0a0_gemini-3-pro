@@ -1,0 +1,12 @@
+diff --git a/src/diff/props.js b/src/diff/props.js
+index 75016c40..03e61f91 100644
+--- a/src/diff/props.js
++++ b/src/diff/props.js
+@@ -56,6 +56,7 @@ export function setProperty(dom, name, value, oldValue, isSvg) {
+ 
+ 		// Infer correct casing for DOM built-in events:
+ 		if (name.toLowerCase() in dom) name = name.toLowerCase().slice(2);
++		else if (name === 'onFocusIn' || name === 'onFocusOut' || name === 'onfocusin' || name === 'onfocusout') name = name.toLowerCase().slice(2);
+ 		else name = name.slice(2);
+ 
+ 		if (!dom._listeners) dom._listeners = {};

@@ -1,0 +1,47 @@
+2026-02-08 18:03:19,010 - INFO - Creating container for google__gson-2311...
+2026-02-08 18:03:30,318 - INFO - Container for google__gson-2311 created: 333d0931999653472897812600c75b0178b5ae6c366000ab3d0dc5fef88389d9
+2026-02-08 18:03:35,279 - INFO - Container for google__gson-2311 started: 333d0931999653472897812600c75b0178b5ae6c366000ab3d0dc5fef88389d9
+2026-02-08 18:03:35,280 - INFO - Intermediate patch for google__gson-2311 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/google__gson-2311/patch.diff, now applying to container...
+2026-02-08 18:03:43,572 - INFO - >>>>> Applied Patch:
+Checking patch gson/src/main/java/com/google/gson/JsonPrimitive.java...
+Applied patch gson/src/main/java/com/google/gson/JsonPrimitive.java cleanly.
+
+2026-02-08 18:03:44,145 - INFO - Git diff before:
+diff --git a/gson/src/main/java/com/google/gson/JsonPrimitive.java b/gson/src/main/java/com/google/gson/JsonPrimitive.java
+index 66dacfe5..a384003e 100644
+--- a/gson/src/main/java/com/google/gson/JsonPrimitive.java
++++ b/gson/src/main/java/com/google/gson/JsonPrimitive.java
+@@ -282,6 +282,9 @@ public final class JsonPrimitive extends JsonElement {
+       return other.value == null;
+     }
+     if (isIntegral(this) && isIntegral(other)) {
++      if (value instanceof BigInteger || other.value instanceof BigInteger) {
++        return getAsBigInteger().equals(other.getAsBigInteger());
++      }
+       return getAsNumber().longValue() == other.getAsNumber().longValue();
+     }
+     if (value instanceof Number && other.value instanceof Number) {
+2026-02-08 18:03:44,145 - INFO - Eval script for google__gson-2311 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/google__gson-2311/eval.sh; copying to container...
+2026-02-08 18:05:54,817 - INFO - Test runtime: 130.63 seconds
+2026-02-08 18:05:54,818 - INFO - Test output for google__gson-2311 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/google__gson-2311/test_output.txt
+2026-02-08 18:05:54,878 - INFO - Git diff after:
+diff --git a/gson/src/main/java/com/google/gson/JsonPrimitive.java b/gson/src/main/java/com/google/gson/JsonPrimitive.java
+index 66dacfe5..a384003e 100644
+--- a/gson/src/main/java/com/google/gson/JsonPrimitive.java
++++ b/gson/src/main/java/com/google/gson/JsonPrimitive.java
+@@ -282,6 +282,9 @@ public final class JsonPrimitive extends JsonElement {
+       return other.value == null;
+     }
+     if (isIntegral(this) && isIntegral(other)) {
++      if (value instanceof BigInteger || other.value instanceof BigInteger) {
++        return getAsBigInteger().equals(other.getAsBigInteger());
++      }
+       return getAsNumber().longValue() == other.getAsNumber().longValue();
+     }
+     if (value instanceof Number && other.value instanceof Number) {
+2026-02-08 18:05:54,878 - INFO - Grading answer for google__gson-2311...
+2026-02-08 18:05:54,880 - INFO - report: {'google__gson-2311': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['com.google.gson.JsonPrimitiveTest#testEqualsIntegerAndBigInteger'], 'failure': []}, 'PASS_TO_PASS': {'success': ['com.google.gson.JsonPrimitiveTest#testLongEqualsBigInteger', 'com.google.gson.JsonPrimitiveTest#testEqualsAcrossTypes'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for google__gson-2311: resolved: True
+2026-02-08 18:05:54,880 - INFO - Attempting to stop container sweb.eval.google__gson-2311.mini-v2-final-gemini-3-pro...
+2026-02-08 18:06:13,259 - INFO - Attempting to remove container sweb.eval.google__gson-2311.mini-v2-final-gemini-3-pro...
+2026-02-08 18:06:14,090 - INFO - Container sweb.eval.google__gson-2311.mini-v2-final-gemini-3-pro removed.

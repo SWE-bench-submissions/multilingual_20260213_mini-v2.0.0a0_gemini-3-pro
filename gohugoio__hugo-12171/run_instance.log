@@ -1,0 +1,161 @@
+2026-02-08 17:59:47,983 - INFO - Creating container for gohugoio__hugo-12171...
+2026-02-08 18:00:02,536 - INFO - Container for gohugoio__hugo-12171 created: 981332d93bc3e4eae9ab8179f898948760539f3d4c6cdfbc6cdc40e79cc06174
+2026-02-08 18:00:07,896 - INFO - Container for gohugoio__hugo-12171 started: 981332d93bc3e4eae9ab8179f898948760539f3d4c6cdfbc6cdc40e79cc06174
+2026-02-08 18:00:07,897 - INFO - Intermediate patch for gohugoio__hugo-12171 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/gohugoio__hugo-12171/patch.diff, now applying to container...
+2026-02-08 18:00:13,761 - INFO - >>>>> Applied Patch:
+Checking patch hugolib/content_map_page.go...
+Applied patch hugolib/content_map_page.go cleanly.
+
+2026-02-08 18:00:15,106 - INFO - Git diff before:
+diff --git a/hugolib/content_map_page.go b/hugolib/content_map_page.go
+index 89df951e9..3f83a497a 100644
+--- a/hugolib/content_map_page.go
++++ b/hugolib/content_map_page.go
+@@ -335,10 +335,7 @@ func (m *pageMap) getPagesInSection(q pageMapQueryPagesInSection) page.Pages {
+ 	pages, err := m.getOrCreatePagesFromCache(cacheKey, func(string) (page.Pages, error) {
+ 		prefix := paths.AddTrailingSlash(q.Path)
+ 
+-		var (
+-			pas         page.Pages
+-			otherBranch string
+-		)
++		var pas page.Pages
+ 
+ 		include := q.Include
+ 		if include == nil {
+@@ -348,31 +345,28 @@ func (m *pageMap) getPagesInSection(q pageMapQueryPagesInSection) page.Pages {
+ 		w := &doctree.NodeShiftTreeWalker[contentNodeI]{
+ 			Tree:   m.treePages,
+ 			Prefix: prefix,
+-			Handle: func(key string, n contentNodeI, match doctree.DimensionFlag) (bool, error) {
+-				if q.Recursive {
+-					if p, ok := n.(*pageState); ok && include(p) {
+-						pas = append(pas, p)
+-					}
+-					return false, nil
+-				}
+-
+-				// We store both leafs and branches in the same tree, so for non-recursive walks,
+-				// we need to walk until the end, but can skip
+-				// any not belonging to child branches.
+-				if otherBranch != "" && strings.HasPrefix(key, otherBranch) {
+-					return false, nil
+-				}
++		}
+ 
++		w.Handle = func(key string, n contentNodeI, match doctree.DimensionFlag) (bool, error) {
++			if q.Recursive {
+ 				if p, ok := n.(*pageState); ok && include(p) {
+ 					pas = append(pas, p)
+ 				}
++				return false, nil
++			}
+ 
+-				if n.isContentNodeBranch() {
+-					otherBranch = key + "/"
+-				}
++			// We store both leafs and branches in the same tree, so for non-recursive walks,
++			// we need to walk until the end, but can skip
++			// any not belonging to child branches.
++			if n.isContentNodeBranch() {
++				w.SkipPrefix(key + "/")
++			}
+ 
+-				return false, nil
+-			},
++			if p, ok := n.(*pageState); ok && include(p) {
++				pas = append(pas, p)
++			}
++
++			return false, nil
+ 		}
+ 
+ 		err := w.Walk(context.Background())
+@@ -396,7 +390,6 @@ func (m *pageMap) getPagesInSection(q pageMapQueryPagesInSection) page.Pages {
+ 
+ 	return pages
+ }
+-
+ func (m *pageMap) getPagesWithTerm(q pageMapQueryPagesBelowPath) page.Pages {
+ 	key := q.Key()
+2026-02-08 18:00:15,106 - INFO - Eval script for gohugoio__hugo-12171 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/gohugoio__hugo-12171/eval.sh; copying to container...
+2026-02-08 18:02:46,423 - INFO - Test runtime: 151.25 seconds
+2026-02-08 18:02:46,423 - INFO - Test output for gohugoio__hugo-12171 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/gohugoio__hugo-12171/test_output.txt
+2026-02-08 18:02:46,482 - INFO - Git diff after:
+diff --git a/hugolib/content_map_page.go b/hugolib/content_map_page.go
+index 89df951e9..3f83a497a 100644
+--- a/hugolib/content_map_page.go
++++ b/hugolib/content_map_page.go
+@@ -335,10 +335,7 @@ func (m *pageMap) getPagesInSection(q pageMapQueryPagesInSection) page.Pages {
+ 	pages, err := m.getOrCreatePagesFromCache(cacheKey, func(string) (page.Pages, error) {
+ 		prefix := paths.AddTrailingSlash(q.Path)
+ 
+-		var (
+-			pas         page.Pages
+-			otherBranch string
+-		)
++		var pas page.Pages
+ 
+ 		include := q.Include
+ 		if include == nil {
+@@ -348,31 +345,28 @@ func (m *pageMap) getPagesInSection(q pageMapQueryPagesInSection) page.Pages {
+ 		w := &doctree.NodeShiftTreeWalker[contentNodeI]{
+ 			Tree:   m.treePages,
+ 			Prefix: prefix,
+-			Handle: func(key string, n contentNodeI, match doctree.DimensionFlag) (bool, error) {
+-				if q.Recursive {
+-					if p, ok := n.(*pageState); ok && include(p) {
+-						pas = append(pas, p)
+-					}
+-					return false, nil
+-				}
+-
+-				// We store both leafs and branches in the same tree, so for non-recursive walks,
+-				// we need to walk until the end, but can skip
+-				// any not belonging to child branches.
+-				if otherBranch != "" && strings.HasPrefix(key, otherBranch) {
+-					return false, nil
+-				}
++		}
+ 
++		w.Handle = func(key string, n contentNodeI, match doctree.DimensionFlag) (bool, error) {
++			if q.Recursive {
+ 				if p, ok := n.(*pageState); ok && include(p) {
+ 					pas = append(pas, p)
+ 				}
++				return false, nil
++			}
+ 
+-				if n.isContentNodeBranch() {
+-					otherBranch = key + "/"
+-				}
++			// We store both leafs and branches in the same tree, so for non-recursive walks,
++			// we need to walk until the end, but can skip
++			// any not belonging to child branches.
++			if n.isContentNodeBranch() {
++				w.SkipPrefix(key + "/")
++			}
+ 
+-				return false, nil
+-			},
++			if p, ok := n.(*pageState); ok && include(p) {
++				pas = append(pas, p)
++			}
++
++			return false, nil
+ 		}
+ 
+ 		err := w.Walk(context.Background())
+@@ -396,7 +390,6 @@ func (m *pageMap) getPagesInSection(q pageMapQueryPagesInSection) page.Pages {
+ 
+ 	return pages
+ }
+-
+ func (m *pageMap) getPagesWithTerm(q pageMapQueryPagesBelowPath) page.Pages {
+ 	key := q.Key()
+2026-02-08 18:02:46,482 - INFO - Grading answer for gohugoio__hugo-12171...
+2026-02-08 18:02:46,483 - INFO - report: {'gohugoio__hugo-12171': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['TestPagesSimilarSectionNames'], 'failure': []}, 'PASS_TO_PASS': {'success': ['TestBundleDuplicatePagesAndResources', 'TestRegularPagesRecursive', 'TestRegularPagesRecursiveHome', 'TestPagesPrevNext', 'TestPaginatorNodePagesOnly', 'TestRebuildAddPageListPagesInHome', 'TestRebuildAddPageWithSpaceListPagesInHome', 'TestTaxonomiesListPages', 'TestOrderedPages', 'TestGroupedPages', 'TestTitleCaseStyleWithAutomaticSectionPages', 'TestMenusSectionPagesMenu'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for gohugoio__hugo-12171: resolved: True
+2026-02-08 18:02:46,483 - INFO - Attempting to stop container sweb.eval.gohugoio__hugo-12171.mini-v2-final-gemini-3-pro...
+2026-02-08 18:03:14,881 - INFO - Attempting to remove container sweb.eval.gohugoio__hugo-12171.mini-v2-final-gemini-3-pro...
+2026-02-08 18:03:18,968 - INFO - Container sweb.eval.gohugoio__hugo-12171.mini-v2-final-gemini-3-pro removed.

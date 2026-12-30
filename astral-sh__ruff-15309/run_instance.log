@@ -1,0 +1,175 @@
+2026-02-08 17:39:47,803 - INFO - Creating container for astral-sh__ruff-15309...
+2026-02-08 17:39:52,528 - INFO - Container for astral-sh__ruff-15309 created: 95e043e20e1164afbae43120d3def23b1043954430b48cf753a48758244b22b9
+2026-02-08 17:39:54,437 - INFO - Container for astral-sh__ruff-15309 started: 95e043e20e1164afbae43120d3def23b1043954430b48cf753a48758244b22b9
+2026-02-08 17:39:54,438 - INFO - Intermediate patch for astral-sh__ruff-15309 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/astral-sh__ruff-15309/patch.diff, now applying to container...
+2026-02-08 17:39:55,000 - INFO - >>>>> Applied Patch:
+Checking patch crates/ruff_linter/src/rules/pyflakes/fixes.rs...
+Applied patch crates/ruff_linter/src/rules/pyflakes/fixes.rs cleanly.
+
+2026-02-08 17:39:56,074 - INFO - Git diff before:
+diff --git a/crates/ruff_linter/src/rules/pyflakes/fixes.rs b/crates/ruff_linter/src/rules/pyflakes/fixes.rs
+index ed8004158..cd677c0de 100644
+--- a/crates/ruff_linter/src/rules/pyflakes/fixes.rs
++++ b/crates/ruff_linter/src/rules/pyflakes/fixes.rs
+@@ -1,4 +1,5 @@
+ use anyhow::{Context, Ok, Result};
++use libcst_native::Expression;
+ 
+ use ruff_diagnostics::Edit;
+ use ruff_python_ast as ast;
+@@ -7,7 +8,10 @@ use ruff_python_semantic::Binding;
+ use ruff_python_trivia::{BackwardsTokenizer, SimpleTokenKind, SimpleTokenizer};
+ use ruff_text_size::Ranged;
+ 
+-use crate::cst::matchers::{match_call_mut, match_dict, transform_expression};
++use crate::cst::matchers::{
++    match_call_mut, match_dict, match_expression, transform_expression, transform_expression_text,
++};
++use crate::fix::codemods::CodegenStylist;
+ use crate::Locator;
+ 
+ /// Generate a [`Edit`] to remove unused keys from format dict.
+@@ -42,7 +46,8 @@ pub(super) fn remove_unused_keyword_arguments_from_format_call(
+     stylist: &Stylist,
+ ) -> Result<Edit> {
+     let source_code = locator.slice(call);
+-    transform_expression(source_code, stylist, |mut expression| {
++    transform_expression_text(source_code, |text| {
++        let mut expression = match_expression(&text)?;
+         let call = match_call_mut(&mut expression)?;
+ 
+         // Remove the keyword arguments at the given indexes.
+@@ -57,7 +62,16 @@ pub(super) fn remove_unused_keyword_arguments_from_format_call(
+             !is_unused
+         });
+ 
+-        Ok(expression)
++        // If all arguments are removed, replace the call with the string itself.
++        if call.args.is_empty() {
++            if let Expression::Attribute(attribute) = &*call.func {
++                let value_expression = attribute.value.clone();
++                let code = value_expression.codegen_stylist(stylist);
++                return Ok(format!("({code})"));
++            }
++        }
++
++        Ok(expression.codegen_stylist(stylist))
+     })
+     .map(|output| Edit::range_replacement(output, call.range()))
+ }
+@@ -70,7 +84,8 @@ pub(crate) fn remove_unused_positional_arguments_from_format_call(
+     stylist: &Stylist,
+ ) -> Result<Edit> {
+     let source_code = locator.slice(call);
+-    transform_expression(source_code, stylist, |mut expression| {
++    transform_expression_text(source_code, |text| {
++        let mut expression = match_expression(&text)?;
+         let call = match_call_mut(&mut expression)?;
+ 
+         // Remove any unused arguments.
+@@ -81,7 +96,16 @@ pub(crate) fn remove_unused_positional_arguments_from_format_call(
+             !is_unused
+         });
+ 
+-        Ok(expression)
++        // If all arguments are removed, replace the call with the string itself.
++        if call.args.is_empty() {
++            if let Expression::Attribute(attribute) = &*call.func {
++                let value_expression = attribute.value.clone();
++                let code = value_expression.codegen_stylist(stylist);
++                return Ok(format!("({code})"));
++            }
++        }
++
++        Ok(expression.codegen_stylist(stylist))
+     })
+     .map(|output| Edit::range_replacement(output, call.range()))
+ }
+2026-02-08 17:39:56,075 - INFO - Eval script for astral-sh__ruff-15309 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/astral-sh__ruff-15309/eval.sh; copying to container...
+2026-02-08 17:46:21,397 - INFO - Test runtime: 385.28 seconds
+2026-02-08 17:46:21,398 - INFO - Test output for astral-sh__ruff-15309 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/astral-sh__ruff-15309/test_output.txt
+2026-02-08 17:46:21,467 - INFO - Git diff after:
+diff --git a/crates/ruff_linter/src/rules/pyflakes/fixes.rs b/crates/ruff_linter/src/rules/pyflakes/fixes.rs
+index ed8004158..cd677c0de 100644
+--- a/crates/ruff_linter/src/rules/pyflakes/fixes.rs
++++ b/crates/ruff_linter/src/rules/pyflakes/fixes.rs
+@@ -1,4 +1,5 @@
+ use anyhow::{Context, Ok, Result};
++use libcst_native::Expression;
+ 
+ use ruff_diagnostics::Edit;
+ use ruff_python_ast as ast;
+@@ -7,7 +8,10 @@ use ruff_python_semantic::Binding;
+ use ruff_python_trivia::{BackwardsTokenizer, SimpleTokenKind, SimpleTokenizer};
+ use ruff_text_size::Ranged;
+ 
+-use crate::cst::matchers::{match_call_mut, match_dict, transform_expression};
++use crate::cst::matchers::{
++    match_call_mut, match_dict, match_expression, transform_expression, transform_expression_text,
++};
++use crate::fix::codemods::CodegenStylist;
+ use crate::Locator;
+ 
+ /// Generate a [`Edit`] to remove unused keys from format dict.
+@@ -42,7 +46,8 @@ pub(super) fn remove_unused_keyword_arguments_from_format_call(
+     stylist: &Stylist,
+ ) -> Result<Edit> {
+     let source_code = locator.slice(call);
+-    transform_expression(source_code, stylist, |mut expression| {
++    transform_expression_text(source_code, |text| {
++        let mut expression = match_expression(&text)?;
+         let call = match_call_mut(&mut expression)?;
+ 
+         // Remove the keyword arguments at the given indexes.
+@@ -57,7 +62,16 @@ pub(super) fn remove_unused_keyword_arguments_from_format_call(
+             !is_unused
+         });
+ 
+-        Ok(expression)
++        // If all arguments are removed, replace the call with the string itself.
++        if call.args.is_empty() {
++            if let Expression::Attribute(attribute) = &*call.func {
++                let value_expression = attribute.value.clone();
++                let code = value_expression.codegen_stylist(stylist);
++                return Ok(format!("({code})"));
++            }
++        }
++
++        Ok(expression.codegen_stylist(stylist))
+     })
+     .map(|output| Edit::range_replacement(output, call.range()))
+ }
+@@ -70,7 +84,8 @@ pub(crate) fn remove_unused_positional_arguments_from_format_call(
+     stylist: &Stylist,
+ ) -> Result<Edit> {
+     let source_code = locator.slice(call);
+-    transform_expression(source_code, stylist, |mut expression| {
++    transform_expression_text(source_code, |text| {
++        let mut expression = match_expression(&text)?;
+         let call = match_call_mut(&mut expression)?;
+ 
+         // Remove any unused arguments.
+@@ -81,7 +96,16 @@ pub(crate) fn remove_unused_positional_arguments_from_format_call(
+             !is_unused
+         });
+ 
+-        Ok(expression)
++        // If all arguments are removed, replace the call with the string itself.
++        if call.args.is_empty() {
++            if let Expression::Attribute(attribute) = &*call.func {
++                let value_expression = attribute.value.clone();
++                let code = value_expression.codegen_stylist(stylist);
++                return Ok(format!("({code})"));
++            }
++        }
++
++        Ok(expression.codegen_stylist(stylist))
+     })
+     .map(|output| Edit::range_replacement(output, call.range()))
+ }
+2026-02-08 17:46:21,468 - INFO - Grading answer for astral-sh__ruff-15309...
+2026-02-08 17:46:21,468 - INFO - report: {'astral-sh__ruff-15309': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['rules::pyflakes::tests::rules::rule_stringdotformatextrapositionalarguments_path_new_f523_py_expects'], 'failure': []}, 'PASS_TO_PASS': {'success': ['rules::pyflakes::tests::rules::rule_stringdotformatmixingautomatic_path_new_f525_py_expects', 'rules::pyflakes::tests::rules::rule_stringdotformatinvalidformat_path_new_f521_py_expects', 'rules::pyflakes::tests::rules::rule_stringdotformatmissingarguments_path_new_f524_py_expects'], 'failure': ['rules::pyflakes::tests::rules::rule_stringdotformatextranamedarguments_path_new_f522_py_expects']}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for astral-sh__ruff-15309: resolved: False
+2026-02-08 17:46:21,469 - INFO - Attempting to stop container sweb.eval.astral-sh__ruff-15309.mini-v2-final-gemini-3-pro...
+2026-02-08 17:47:00,718 - INFO - Attempting to remove container sweb.eval.astral-sh__ruff-15309.mini-v2-final-gemini-3-pro...
+2026-02-08 17:47:14,556 - INFO - Container sweb.eval.astral-sh__ruff-15309.mini-v2-final-gemini-3-pro removed.

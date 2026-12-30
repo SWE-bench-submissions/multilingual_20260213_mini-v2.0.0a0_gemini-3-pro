@@ -1,0 +1,131 @@
+diff --git a/src/uu/env/src/env.rs b/src/uu/env/src/env.rs
+index 6fad45e5e..a0a57b98e 100644
+--- a/src/uu/env/src/env.rs
++++ b/src/uu/env/src/env.rs
+@@ -21,6 +21,8 @@ use native_int_str::{
+ #[cfg(unix)]
+ use nix::sys::signal::{raise, sigaction, SaFlags, SigAction, SigHandler, SigSet, Signal};
+ use std::borrow::Cow;
++#[cfg(unix)]
++use uucore::signals;
+ use std::env;
+ use std::ffi::{OsStr, OsString};
+ use std::io::{self, Write};
+@@ -49,6 +51,7 @@ struct Options<'a> {
+     sets: Vec<(Cow<'a, OsStr>, Cow<'a, OsStr>)>,
+     program: Vec<&'a OsStr>,
+     argv0: Option<&'a OsStr>,
++    ignore_signals: Vec<String>,
+ }
+ 
+ // print name=value env pairs on screen
+@@ -128,6 +131,17 @@ pub fn uu_app() -> Command {
+                 .help("start with an empty environment")
+                 .action(ArgAction::SetTrue),
+         )
++        .arg(
++            Arg::new("ignore-signal")
++                .long("ignore-signal")
++                .help("set handling of SIG signal(s) to do nothing")
++                .value_name("SIG")
++                .value_delimiter(',')
++                .action(ArgAction::Append)
++                .require_equals(true)
++                .num_args(0..=1)
++                .default_missing_value("")
++        )
+         .arg(
+             Arg::new("chdir")
+                 .short('C') // GNU env compatibility
+@@ -353,6 +367,7 @@ impl EnvAppData {
+ 
+         let mut opts = make_options(&matches)?;
+ 
++        apply_ignore_signals(&opts)?;
+         apply_change_directory(&opts)?;
+ 
+         // NOTE: we manually set and unset the env vars below rather than using Command::env() to more
+@@ -492,6 +507,10 @@ fn make_options(matches: &clap::ArgMatches) -> UResult<Options<'_>> {
+         None => Vec::with_capacity(0),
+     };
+     let argv0 = matches.get_one::<OsString>("argv0").map(|s| s.as_os_str());
++    let ignore_signals = matches
++        .get_many::<String>("ignore-signal")
++        .map(|v| v.map(|s| s.to_string()).collect())
++        .unwrap_or_default();
+ 
+     let mut opts = Options {
+         ignore_env,
+@@ -501,6 +520,7 @@ fn make_options(matches: &clap::ArgMatches) -> UResult<Options<'_>> {
+         unsets,
+         sets: vec![],
+         program: vec![],
++        ignore_signals,
+         argv0,
+     };
+ 
+@@ -546,6 +566,64 @@ fn apply_unset_env_vars(opts: &Options<'_>) -> Result<(), Box<dyn UError>> {
+     Ok(())
+ }
+ 
++
++#[cfg(unix)]
++fn apply_ignore_signals(opts: &Options<'_>) -> UResult<()> {
++    if opts.ignore_signals.is_empty() {
++        return Ok(());
++    }
++
++    let mut ignore_all = false;
++    let mut signals_to_ignore = Vec::new();
++
++    for sig in &opts.ignore_signals {
++        if sig.is_empty() {
++            ignore_all = true;
++        } else {
++            match signals::signal_by_name_or_value(sig) {
++                Some(s) => signals_to_ignore.push(s),
++                None => {
++                    return Err(uucore::error::USimpleError::new(
++                        125,
++                        format!("{}: Invalid argument", sig.quote()),
++                    ));
++                }
++            }
++        }
++    }
++
++    if ignore_all {
++        for sig in 1..signals::ALL_SIGNALS.len() {
++            if let Some(name) = signals::signal_name_by_value(sig) {
++                if name == "CHLD" || name == "CLD" {
++                    continue;
++                }
++            }
++            let _ = unsafe {
++                nix::sys::signal::signal(
++                    nix::sys::signal::Signal::try_from(sig as i32).unwrap(),
++                    nix::sys::signal::SigHandler::SigIgn,
++                )
++            };
++        }
++    } else {
++        for sig in signals_to_ignore {
++            unsafe {
++                nix::sys::signal::signal(
++                    nix::sys::signal::Signal::try_from(sig as i32).unwrap(),
++                    nix::sys::signal::SigHandler::SigIgn,
++                ).map_err(|e| uucore::error::USimpleError::new(125, format!("Failed to set signal handling: {}", e)))?;
++            }
++        }
++    }
++
++    Ok(())
++}
++
++#[cfg(not(unix))]
++fn apply_ignore_signals(_opts: &Options<'_>) -> UResult<()> {
++    Ok(())
++}
+ fn apply_change_directory(opts: &Options<'_>) -> Result<(), Box<dyn UError>> {
+     // GNU env tests this behavior
+     if opts.program.is_empty() && opts.running_directory.is_some() {

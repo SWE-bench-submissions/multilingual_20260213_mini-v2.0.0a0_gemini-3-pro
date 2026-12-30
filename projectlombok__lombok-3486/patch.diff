@@ -1,0 +1,40 @@
+diff --git a/src/core/lombok/eclipse/handlers/HandleSuperBuilder.java b/src/core/lombok/eclipse/handlers/HandleSuperBuilder.java
+index e91478e0..795e2b82 100644
+--- a/src/core/lombok/eclipse/handlers/HandleSuperBuilder.java
++++ b/src/core/lombok/eclipse/handlers/HandleSuperBuilder.java
+@@ -27,6 +27,7 @@ import static lombok.eclipse.Eclipse.*;
+ import static lombok.eclipse.handlers.EclipseHandlerUtil.*;
+ 
+ import java.lang.reflect.Modifier;
++import lombok.eclipse.handlers.EclipseHandlerUtil.CopyJavadoc;
+ import java.util.ArrayList;
+ import java.util.Arrays;
+ import java.util.Collections;
+@@ -1010,6 +1011,7 @@ public class HandleSuperBuilder extends EclipseAnnotationHandler<SuperBuilder> {
+ 		addCheckerFrameworkReturnsReceiver(returnType, job.source, job.checkerFramework);
+ 		MethodDeclaration setter = HandleSetter.createSetter(td, deprecate, fieldNode, setterName, paramName, nameOfSetFlag, returnType, returnStatement, ClassFileConstants.AccPublic,
+ 			job.sourceNode, methodAnnsList, annosOnParam != null ? Arrays.asList(copyAnnotations(job.source, annosOnParam)) : Collections.<Annotation>emptyList());
++		EclipseHandlerUtil.copyJavadoc(originalFieldNode, setter, td, CopyJavadoc.SETTER, true);
+ 		injectMethod(job.builderType, setter);
+ 	}
+ 	
+diff --git a/src/core/lombok/javac/handlers/HandleSuperBuilder.java b/src/core/lombok/javac/handlers/HandleSuperBuilder.java
+index 1ebbccc8..6c8c6800 100644
+--- a/src/core/lombok/javac/handlers/HandleSuperBuilder.java
++++ b/src/core/lombok/javac/handlers/HandleSuperBuilder.java
+@@ -57,6 +57,7 @@ import com.sun.tools.javac.util.ListBuffer;
+ import com.sun.tools.javac.util.Name;
+ 
+ import lombok.AccessLevel;
++import lombok.javac.handlers.JavacHandlerUtil.CopyJavadoc;
+ import lombok.Builder;
+ import lombok.Builder.ObtainVia;
+ import lombok.ConfigurationKeys;
+@@ -966,6 +967,7 @@ public class HandleSuperBuilder extends JavacAnnotationHandler<SuperBuilder> {
+ 		returnType = addCheckerFrameworkReturnsReceiver(returnType, maker, job.builderType, job.checkerFramework);
+ 
+ 		JCMethodDecl newMethod = HandleSetter.createSetter(Flags.PUBLIC, deprecate, fieldNode, maker, setterName, paramName, nameOfSetFlag, returnType, returnStatement, job.sourceNode, methodAnns, annosOnParam);
++		copyJavadoc(originalFieldNode, newMethod, CopyJavadoc.SETTER, true);
+ 		injectMethod(job.builderType, newMethod);
+ 	}
+ 	

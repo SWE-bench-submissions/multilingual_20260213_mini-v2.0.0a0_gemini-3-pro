@@ -1,0 +1,77 @@
+2026-02-08 18:15:31,432 - INFO - Creating container for rubocop__rubocop-13479...
+2026-02-08 18:15:37,845 - INFO - Container for rubocop__rubocop-13479 created: 2878b6c8972801379fbd29db7cb0b53c2564f29709492a398914c8d0c4b1949f
+2026-02-08 18:15:44,846 - INFO - Container for rubocop__rubocop-13479 started: 2878b6c8972801379fbd29db7cb0b53c2564f29709492a398914c8d0c4b1949f
+2026-02-08 18:15:44,847 - INFO - Intermediate patch for rubocop__rubocop-13479 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/rubocop__rubocop-13479/patch.diff, now applying to container...
+2026-02-08 18:15:45,096 - INFO - >>>>> Applied Patch:
+Checking patch lib/rubocop/cop/layout/leading_comment_space.rb...
+Applied patch lib/rubocop/cop/layout/leading_comment_space.rb cleanly.
+
+2026-02-08 18:15:45,368 - INFO - Git diff before:
+diff --git a/lib/rubocop/cop/layout/leading_comment_space.rb b/lib/rubocop/cop/layout/leading_comment_space.rb
+index 068fd869f..4b1970278 100644
+--- a/lib/rubocop/cop/layout/leading_comment_space.rb
++++ b/lib/rubocop/cop/layout/leading_comment_space.rb
+@@ -95,6 +95,7 @@ module RuboCop
+         def on_new_investigation # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
+           processed_source.comments.each do |comment|
+             next unless /\A(?!#\+\+|#--)(#+[^#\s=])/.match?(comment.text)
++            next if allowed_shebang?(comment)
+             next if comment.loc.line == 1 && allowed_on_first_line?(comment)
+             next if doxygen_comment_style?(comment)
+             next if gemfile_ruby_comment?(comment)
+@@ -119,6 +120,16 @@ module RuboCop
+           shebang?(comment) || (rackup_config_file? && rackup_options?(comment))
+         end
+ 
++        def allowed_shebang?(comment)
++          shebang?(comment) && comment.loc.line <= contiguous_shebang_lines
++        end
++
++        def contiguous_shebang_lines
++          @contiguous_shebang_lines ||= begin
++            processed_source.lines.take_while { |line| line.start_with?('#!') }.count
++          end
++        end
++
+         def shebang?(comment)
+           comment.text.start_with?('#!')
+         end
+2026-02-08 18:15:45,368 - INFO - Eval script for rubocop__rubocop-13479 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/rubocop__rubocop-13479/eval.sh; copying to container...
+2026-02-08 18:15:51,115 - INFO - Test runtime: 5.71 seconds
+2026-02-08 18:15:51,115 - INFO - Test output for rubocop__rubocop-13479 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/rubocop__rubocop-13479/test_output.txt
+2026-02-08 18:15:51,181 - INFO - Git diff after:
+diff --git a/lib/rubocop/cop/layout/leading_comment_space.rb b/lib/rubocop/cop/layout/leading_comment_space.rb
+index 068fd869f..4b1970278 100644
+--- a/lib/rubocop/cop/layout/leading_comment_space.rb
++++ b/lib/rubocop/cop/layout/leading_comment_space.rb
+@@ -95,6 +95,7 @@ module RuboCop
+         def on_new_investigation # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
+           processed_source.comments.each do |comment|
+             next unless /\A(?!#\+\+|#--)(#+[^#\s=])/.match?(comment.text)
++            next if allowed_shebang?(comment)
+             next if comment.loc.line == 1 && allowed_on_first_line?(comment)
+             next if doxygen_comment_style?(comment)
+             next if gemfile_ruby_comment?(comment)
+@@ -119,6 +120,16 @@ module RuboCop
+           shebang?(comment) || (rackup_config_file? && rackup_options?(comment))
+         end
+ 
++        def allowed_shebang?(comment)
++          shebang?(comment) && comment.loc.line <= contiguous_shebang_lines
++        end
++
++        def contiguous_shebang_lines
++          @contiguous_shebang_lines ||= begin
++            processed_source.lines.take_while { |line| line.start_with?('#!') }.count
++          end
++        end
++
+         def shebang?(comment)
+           comment.text.start_with?('#!')
+         end
+2026-02-08 18:15:51,181 - INFO - Grading answer for rubocop__rubocop-13479...
+2026-02-08 18:15:51,181 - INFO - report: {'rubocop__rubocop-13479': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['does not register an offense for a multiline shebang starting on the first line'], 'failure': []}, 'PASS_TO_PASS': {'success': ['accepts =begin/=end comments', 'accepts sprockets directives', 'does not register an offense for # followed by no text', 'does not register an offense for #! on first line', 'does not register an offense for #\\ on first line', 'does not register an offense for more than one #', 'does not register an offense for more than one space', 'does not register an offense for only #s', 'does not register an offense when using RBS::Inline annotation', 'does not register an offense when using Steep annotation', 'does not register an offense when using `#++` or `#--`', 'does not register an offense when using ruby config as comment', 'does not register offense when using Doxygen style', 'registers an offense and corrects #! after the first line', 'registers an offense and corrects #\\ after the first line', 'registers an offense and corrects #\\ on first line', 'registers an offense and corrects comment without leading space', 'registers an offense and corrects for #\\ after the first line', 'registers an offense and corrects for a multiline shebang starting after the first line', 'registers an offense and corrects using Doxygen style', 'registers an offense and corrects using RBS::Inline annotation', 'registers an offense and corrects using Steep annotation', 'registers an offense when starting `:`', 'registers an offense when using `#+` or `#-` as they are not RDoc comments', 'registers an offense when using ruby config as comment'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for rubocop__rubocop-13479: resolved: True
+2026-02-08 18:15:51,182 - INFO - Attempting to stop container sweb.eval.rubocop__rubocop-13479.mini-v2-final-gemini-3-pro...
+2026-02-08 18:16:16,281 - INFO - Attempting to remove container sweb.eval.rubocop__rubocop-13479.mini-v2-final-gemini-3-pro...
+2026-02-08 18:16:19,653 - INFO - Container sweb.eval.rubocop__rubocop-13479.mini-v2-final-gemini-3-pro removed.

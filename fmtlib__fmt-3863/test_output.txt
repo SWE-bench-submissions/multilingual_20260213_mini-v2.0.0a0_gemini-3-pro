@@ -1,0 +1,753 @@
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git checkout dfe5b12c08dfa803fe5a275b380991df25f4b52d test/ranges-test.cc
+Updated 0 paths from e1725f0d
++ git apply --verbose --reject -
+Checking patch test/ranges-test.cc...
+Applied patch test/ranges-test.cc cleanly.
++ mkdir -p build
++ cmake -B build -S .
+-- CMake version: 3.22.1
+-- Version: 10.2.2
+-- Build type: Release
+-- Target 'doc' disabled (requires doxygen)
+-- FMT_PEDANTIC: OFF
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /testbed/build
+++ nproc
++ cmake --build build --parallel 32 --target ranges-test
+Consolidate compiler generated dependencies of target gtest
+Consolidate compiler generated dependencies of target fmt
+[ 25%] Built target fmt
+[ 41%] Built target gtest
+Consolidate compiler generated dependencies of target test-main
+[ 75%] Built target test-main
+Consolidate compiler generated dependencies of target ranges-test
+[ 83%] Building CXX object test/CMakeFiles/ranges-test.dir/ranges-test.cc.o
+[ 91%] Building CXX object test/CMakeFiles/ranges-test.dir/ranges-odr-test.cc.o
+In file included from /testbed/include/fmt/ranges.h:16,
+                 from /testbed/test/ranges-test.cc:8:
+/testbed/include/fmt/format.h: In instantiation of 'constexpr OutputIt fmt::v10::detail::write(OutputIt, Char) [with Char = std::__cxx11::basic_string<char>; OutputIt = fmt::v10::basic_appender<char>]':
+/testbed/include/fmt/ranges.h:468:50:   required from 'decltype (ctx.out()) fmt::v10::range_formatter<T, Char, typename std::enable_if<fmt::v10::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, std::integral_constant<bool, (! std::is_base_of<fmt::v10::detail::unformattable, decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>()))>::value)> >::value, void>::type>::format(R&&, FormatContext&) const [with R = const std::vector<std::__cxx11::basic_string<char> >&; FormatContext = fmt::v10::context; T = std::__cxx11::basic_string<char>; Char = char; typename std::enable_if<fmt::v10::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, std::integral_constant<bool, (! std::is_base_of<fmt::v10::detail::unformattable, decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>()))>::value)> >::value, void>::type = void; typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type = std::__cxx11::basic_string<char>; typename std::remove_reference<_Tp>::type = std::__cxx11::basic_string<char>; decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>())) = fmt::v10::basic_string_view<char>; typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type = fmt::v10::context; decltype (ctx.out()) = fmt::v10::basic_appender<char>]'
+/testbed/include/fmt/ranges.h:534:30:   required from 'decltype (ctx.out()) fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::format(fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::range_type&, FormatContext&) const [with FormatContext = fmt::v10::context; fmt::v10::range_format K = fmt::v10::range_format::sequence; R = std::vector<std::__cxx11::basic_string<char> >; Char = char; typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type = void; decltype (ctx.out()) = fmt::v10::basic_appender<char>; fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::range_type = const std::vector<std::__cxx11::basic_string<char> >]'
+/testbed/include/fmt/format.h:3731:26:   required from 'constexpr fmt::v10::enable_if_t<(fmt::v10::detail::type_constant<decltype (fmt::v10::detail::arg_mapper<Context>().map(declval<const T&>())), typename Context::char_type>::value == fmt::v10::detail::type::custom_type), OutputIt> fmt::v10::detail::write(OutputIt, const T&) [with Char = char; OutputIt = fmt::v10::basic_appender<char>; T = std::vector<std::__cxx11::basic_string<char> >; Context = fmt::v10::context; fmt::v10::enable_if_t<(fmt::v10::detail::type_constant<decltype (fmt::v10::detail::arg_mapper<Context>().map(declval<const T&>())), typename Context::char_type>::value == fmt::v10::detail::type::custom_type), OutputIt> = fmt::v10::basic_appender<char>; typename Context::char_type = char; decltype (fmt::v10::detail::arg_mapper<Context>().map(declval<const T&>())) = const std::vector<std::__cxx11::basic_string<char> >&]'
+/testbed/include/fmt/format.h:4208:3:   required from 'std::string fmt::v10::to_string(const T&) [with T = std::vector<std::__cxx11::basic_string<char> >; typename std::enable_if<((! std::is_integral<_Tp>::value) && (! fmt::v10::detail::has_format_as<T>::value)), int>::type <anonymous> = 0; std::string = std::__cxx11::basic_string<char>]'
+/testbed/test/ranges-test.cc:83:3:   required from here
+/testbed/include/fmt/format.h:3692:9: error: no match for 'operator=' (operand types are 'fmt::v10::basic_appender<char>' and 'std::__cxx11::basic_string<char>')
+ 3692 |   *it++ = value;
+      |   ~~~~~~^~~~~~~
+In file included from /testbed/include/fmt/format.h:54,
+                 from /testbed/include/fmt/ranges.h:16,
+                 from /testbed/test/ranges-test.cc:8:
+/testbed/include/fmt/base.h:1152:8: note: candidate: 'fmt::v10::basic_appender<T>& fmt::v10::basic_appender<T>::operator=(T) [with T = char]'
+ 1152 |   auto operator=(T c) -> basic_appender& {
+      |        ^~~~~~~~
+/testbed/include/fmt/base.h:1152:20: note:   no known conversion for argument 1 from 'std::__cxx11::basic_string<char>' to 'char'
+ 1152 |   auto operator=(T c) -> basic_appender& {
+      |                  ~~^
+/testbed/include/fmt/base.h:1134:29: note: candidate: 'constexpr fmt::v10::basic_appender<char>& fmt::v10::basic_appender<char>::operator=(const fmt::v10::basic_appender<char>&)'
+ 1134 | template <typename T> class basic_appender {
+      |                             ^~~~~~~~~~~~~~
+/testbed/include/fmt/base.h:1134:29: note:   no known conversion for argument 1 from 'std::__cxx11::basic_string<char>' to 'const fmt::v10::basic_appender<char>&'
+/testbed/include/fmt/base.h:1134:29: note: candidate: 'constexpr fmt::v10::basic_appender<char>& fmt::v10::basic_appender<char>::operator=(fmt::v10::basic_appender<char>&&)'
+/testbed/include/fmt/base.h:1134:29: note:   no known conversion for argument 1 from 'std::__cxx11::basic_string<char>' to 'fmt::v10::basic_appender<char>&&'
+In file included from /testbed/test/ranges-test.cc:8:
+/testbed/include/fmt/ranges.h: In instantiation of 'decltype (ctx.out()) fmt::v10::range_formatter<T, Char, typename std::enable_if<fmt::v10::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, std::integral_constant<bool, (! std::is_base_of<fmt::v10::detail::unformattable, decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>()))>::value)> >::value, void>::type>::format(R&&, FormatContext&) const [with R = const zstring&; FormatContext = fmt::v10::context; T = char; Char = char; typename std::enable_if<fmt::v10::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, std::integral_constant<bool, (! std::is_base_of<fmt::v10::detail::unformattable, decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>()))>::value)> >::value, void>::type = void; typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type = char; typename std::remove_reference<_Tp>::type = char; decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>())) = char; typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type = fmt::v10::context; decltype (ctx.out()) = fmt::v10::basic_appender<char>]':
+/testbed/include/fmt/ranges.h:534:30:   required from 'decltype (ctx.out()) fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::format(fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::range_type&, FormatContext&) const [with FormatContext = fmt::v10::context; fmt::v10::range_format K = fmt::v10::range_format::sequence; R = zstring; Char = char; typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type = void; decltype (ctx.out()) = fmt::v10::basic_appender<char>; fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::range_type = const zstring]'
+/testbed/include/fmt/base.h:1380:29:   required from 'static void fmt::v10::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = zstring; Formatter = fmt::v10::formatter<zstring, char, void>; Context = fmt::v10::context; typename Context::parse_context_type = fmt::v10::basic_format_parse_context<char>]'
+/testbed/include/fmt/base.h:1361:19:   required from 'fmt::v10::detail::value<Context>::value(T&) [with T = zstring; Context = fmt::v10::context]'
+/testbed/include/fmt/base.h:1617:41:   required from 'constexpr fmt::v10::detail::value<Context> fmt::v10::detail::make_arg(T&) [with bool PACKED = true; Context = fmt::v10::context; T = zstring; typename std::enable_if<PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/base.h:2005:74:   required from 'constexpr fmt::v10::detail::format_arg_store<Context, NUM_ARGS, 0, DESC> fmt::v10::make_format_args(T& ...) [with Context = fmt::v10::context; T = {zstring}; long unsigned int NUM_ARGS = 1; long unsigned int NUM_NAMED_ARGS = 0; long long unsigned int DESC = 15; typename std::enable_if<(NUM_NAMED_ARGS == 0), int>::type <anonymous> = 0]'
+/testbed/include/fmt/format.h:4366:44:   required from 'std::string fmt::v10::format(fmt::v10::format_string<T ...>, T&& ...) [with T = {zstring&}; std::string = std::__cxx11::basic_string<char>; fmt::v10::format_string<T ...> = fmt::v10::basic_format_string<char, zstring&>]'
+/testbed/test/ranges-test.cc:431:3:   required from here
+/testbed/include/fmt/ranges.h:465:33: error: no matching function for call to 'std::__cxx11::basic_string<char>::basic_string(const char*&, zstring_sentinel&)'
+  465 |         std::basic_string<Char> s(it, end);
+      |                                 ^
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/basic_string.h:664:9: note: candidate: 'template<class _Tp, class> std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(const _Tp&, const _Alloc&) [with _Tp = _Tp; <template-parameter-2-2> = <template-parameter-1-2>; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+  664 |         basic_string(const _Tp& __t, const _Alloc& __a = _Alloc())
+      |         ^~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:664:9: note:   template argument deduction/substitution failed:
+In file included from /usr/include/c++/11/bits/stl_iterator_base_types.h:67,
+                 from /usr/include/c++/11/iterator:61,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/type_traits: In substitution of 'template<bool _Cond, class _Tp> using enable_if_t = typename std::enable_if::type [with bool _Cond = false; _Tp = void]':
+/usr/include/c++/11/bits/basic_string.h:125:8:   required by substitution of 'template<class _CharT, class _Traits, class _Alloc> template<class _Tp, class _Res> using _If_sv = std::enable_if_t<std::__and_<std::is_convertible<const _Tp&, std::basic_string_view<_CharT, _Traits> >, std::__not_<std::is_convertible<const _Tp*, const std::__cxx11::basic_string<_CharT, _Traits, _Alloc>*> >, std::__not_<std::is_convertible<const _Tp&, const _CharT*> > >::value, _Res> [with _Tp = const char*; _Res = void; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:662:30:   required from 'decltype (ctx.out()) fmt::v10::range_formatter<T, Char, typename std::enable_if<fmt::v10::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, std::integral_constant<bool, (! std::is_base_of<fmt::v10::detail::unformattable, decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>()))>::value)> >::value, void>::type>::format(R&&, FormatContext&) const [with R = const zstring&; FormatContext = fmt::v10::context; T = char; Char = char; typename std::enable_if<fmt::v10::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, std::integral_constant<bool, (! std::is_base_of<fmt::v10::detail::unformattable, decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>()))>::value)> >::value, void>::type = void; typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type = char; typename std::remove_reference<_Tp>::type = char; decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>())) = char; typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type = fmt::v10::context; decltype (ctx.out()) = fmt::v10::basic_appender<char>]'
+/testbed/include/fmt/ranges.h:534:30:   required from 'decltype (ctx.out()) fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::format(fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::range_type&, FormatContext&) const [with FormatContext = fmt::v10::context; fmt::v10::range_format K = fmt::v10::range_format::sequence; R = zstring; Char = char; typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type = void; decltype (ctx.out()) = fmt::v10::basic_appender<char>; fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::range_type = const zstring]'
+/testbed/include/fmt/base.h:1380:29:   required from 'static void fmt::v10::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = zstring; Formatter = fmt::v10::formatter<zstring, char, void>; Context = fmt::v10::context; typename Context::parse_context_type = fmt::v10::basic_format_parse_context<char>]'
+/testbed/include/fmt/base.h:1361:19:   required from 'fmt::v10::detail::value<Context>::value(T&) [with T = zstring; Context = fmt::v10::context]'
+/testbed/include/fmt/base.h:1617:41:   required from 'constexpr fmt::v10::detail::value<Context> fmt::v10::detail::make_arg(T&) [with bool PACKED = true; Context = fmt::v10::context; T = zstring; typename std::enable_if<PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/base.h:2005:74:   required from 'constexpr fmt::v10::detail::format_arg_store<Context, NUM_ARGS, 0, DESC> fmt::v10::make_format_args(T& ...) [with Context = fmt::v10::context; T = {zstring}; long unsigned int NUM_ARGS = 1; long unsigned int NUM_NAMED_ARGS = 0; long long unsigned int DESC = 15; typename std::enable_if<(NUM_NAMED_ARGS == 0), int>::type <anonymous> = 0]'
+/testbed/include/fmt/format.h:4366:44:   required from 'std::string fmt::v10::format(fmt::v10::format_string<T ...>, T&& ...) [with T = {zstring&}; std::string = std::__cxx11::basic_string<char>; fmt::v10::format_string<T ...> = fmt::v10::basic_format_string<char, zstring&>]'
+/testbed/test/ranges-test.cc:431:3:   required from here
+/usr/include/c++/11/type_traits:2579:11: error: no type named 'type' in 'struct std::enable_if<false, void>'
+ 2579 |     using enable_if_t = typename enable_if<_Cond, _Tp>::type;
+      |           ^~~~~~~~~~~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/testbed/include/fmt/ranges.h: In instantiation of 'decltype (ctx.out()) fmt::v10::range_formatter<T, Char, typename std::enable_if<fmt::v10::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, std::integral_constant<bool, (! std::is_base_of<fmt::v10::detail::unformattable, decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>()))>::value)> >::value, void>::type>::format(R&&, FormatContext&) const [with R = const zstring&; FormatContext = fmt::v10::context; T = char; Char = char; typename std::enable_if<fmt::v10::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, std::integral_constant<bool, (! std::is_base_of<fmt::v10::detail::unformattable, decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>()))>::value)> >::value, void>::type = void; typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type = char; typename std::remove_reference<_Tp>::type = char; decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>())) = char; typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type = fmt::v10::context; decltype (ctx.out()) = fmt::v10::basic_appender<char>]':
+/testbed/include/fmt/ranges.h:534:30:   required from 'decltype (ctx.out()) fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::format(fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::range_type&, FormatContext&) const [with FormatContext = fmt::v10::context; fmt::v10::range_format K = fmt::v10::range_format::sequence; R = zstring; Char = char; typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type = void; decltype (ctx.out()) = fmt::v10::basic_appender<char>; fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::range_type = const zstring]'
+/testbed/include/fmt/base.h:1380:29:   required from 'static void fmt::v10::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = zstring; Formatter = fmt::v10::formatter<zstring, char, void>; Context = fmt::v10::context; typename Context::parse_context_type = fmt::v10::basic_format_parse_context<char>]'
+/testbed/include/fmt/base.h:1361:19:   required from 'fmt::v10::detail::value<Context>::value(T&) [with T = zstring; Context = fmt::v10::context]'
+/testbed/include/fmt/base.h:1617:41:   required from 'constexpr fmt::v10::detail::value<Context> fmt::v10::detail::make_arg(T&) [with bool PACKED = true; Context = fmt::v10::context; T = zstring; typename std::enable_if<PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/base.h:2005:74:   required from 'constexpr fmt::v10::detail::format_arg_store<Context, NUM_ARGS, 0, DESC> fmt::v10::make_format_args(T& ...) [with Context = fmt::v10::context; T = {zstring}; long unsigned int NUM_ARGS = 1; long unsigned int NUM_NAMED_ARGS = 0; long long unsigned int DESC = 15; typename std::enable_if<(NUM_NAMED_ARGS == 0), int>::type <anonymous> = 0]'
+/testbed/include/fmt/format.h:4366:44:   required from 'std::string fmt::v10::format(fmt::v10::format_string<T ...>, T&& ...) [with T = {zstring&}; std::string = std::__cxx11::basic_string<char>; fmt::v10::format_string<T ...> = fmt::v10::basic_format_string<char, zstring&>]'
+/testbed/test/ranges-test.cc:431:3:   required from here
+/usr/include/c++/11/bits/basic_string.h:653:9: note: candidate: 'template<class _Tp, class> std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(const _Tp&, std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::size_type, std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::size_type, const _Alloc&) [with _Tp = _Tp; <template-parameter-2-2> = <template-parameter-1-2>; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+  653 |         basic_string(const _Tp& __t, size_type __pos, size_type __n,
+      |         ^~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:653:9: note:   template argument deduction/substitution failed:
+In file included from /testbed/test/ranges-test.cc:8:
+/testbed/include/fmt/ranges.h:465:33: note:   candidate expects 4 arguments, 2 provided
+  465 |         std::basic_string<Char> s(it, end);
+      |                                 ^
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/basic_string.h:638:9: note: candidate: 'template<class _InputIterator, class> std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(_InputIterator, _InputIterator, const _Alloc&) [with _InputIterator = _InputIterator; <template-parameter-2-2> = <template-parameter-1-2>; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+  638 |         basic_string(_InputIterator __beg, _InputIterator __end,
+      |         ^~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:638:9: note:   template argument deduction/substitution failed:
+In file included from /testbed/test/ranges-test.cc:8:
+/testbed/include/fmt/ranges.h:465:33: note:   deduced conflicting types for parameter '_InputIterator' ('const char*' and 'zstring_sentinel')
+  465 |         std::basic_string<Char> s(it, end);
+      |                                 ^
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/basic_string.h:553:7: note: candidate: 'template<class> std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::size_type, _CharT, const _Alloc&) [with <template-parameter-2-1> = <template-parameter-1-1>; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+  553 |       basic_string(size_type __n, _CharT __c, const _Alloc& __a = _Alloc())
+      |       ^~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:553:7: note:   template argument deduction/substitution failed:
+In file included from /testbed/test/ranges-test.cc:8:
+/testbed/include/fmt/ranges.h:465:35: note:   cannot convert 'it' (type 'const char*') to type 'std::__cxx11::basic_string<char>::size_type' {aka 'long unsigned int'}
+  465 |         std::basic_string<Char> s(it, end);
+      |                                   ^~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/basic_string.h:533:7: note: candidate: 'template<class> std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(const _CharT*, const _Alloc&) [with <template-parameter-2-1> = <template-parameter-1-1>; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+  533 |       basic_string(const _CharT* __s, const _Alloc& __a = _Alloc())
+      |       ^~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:533:7: note:   template argument deduction/substitution failed:
+In file included from /testbed/test/ranges-test.cc:8:
+/testbed/include/fmt/ranges.h:465:39: note:   cannot convert 'end' (type 'zstring_sentinel') to type 'const std::allocator<char>&'
+  465 |         std::basic_string<Char> s(it, end);
+      |                                       ^~~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/basic_string.h:600:7: note: candidate: 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(std::__cxx11::basic_string<_CharT, _Traits, _Alloc>&&, const _Alloc&) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+  600 |       basic_string(basic_string&& __str, const _Alloc& __a)
+      |       ^~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:600:56: note:   no known conversion for argument 2 from 'zstring_sentinel' to 'const std::allocator<char>&'
+  600 |       basic_string(basic_string&& __str, const _Alloc& __a)
+      |                                          ~~~~~~~~~~~~~~^~~
+/usr/include/c++/11/bits/basic_string.h:596:7: note: candidate: 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(const std::__cxx11::basic_string<_CharT, _Traits, _Alloc>&, const _Alloc&) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+  596 |       basic_string(const basic_string& __str, const _Alloc& __a)
+      |       ^~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:596:61: note:   no known conversion for argument 2 from 'zstring_sentinel' to 'const std::allocator<char>&'
+  596 |       basic_string(const basic_string& __str, const _Alloc& __a)
+      |                                               ~~~~~~~~~~~~~~^~~
+/usr/include/c++/11/bits/basic_string.h:592:7: note: candidate: 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(std::initializer_list<_Tp>, const _Alloc&) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+  592 |       basic_string(initializer_list<_CharT> __l, const _Alloc& __a = _Alloc())
+      |       ^~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:592:45: note:   no known conversion for argument 1 from 'const char*' to 'std::initializer_list<char>'
+  592 |       basic_string(initializer_list<_CharT> __l, const _Alloc& __a = _Alloc())
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+/usr/include/c++/11/bits/basic_string.h:565:7: note: candidate: 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(std::__cxx11::basic_string<_CharT, _Traits, _Alloc>&&) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+  565 |       basic_string(basic_string&& __str) noexcept
+      |       ^~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:565:7: note:   candidate expects 1 argument, 2 provided
+/usr/include/c++/11/bits/basic_string.h:518:7: note: candidate: 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(const _CharT*, std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::size_type, const _Alloc&) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>; std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::size_type = long unsigned int]'
+  518 |       basic_string(const _CharT* __s, size_type __n,
+      |       ^~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:518:49: note:   no known conversion for argument 2 from 'zstring_sentinel' to 'std::__cxx11::basic_string<char>::size_type' {aka 'long unsigned int'}
+  518 |       basic_string(const _CharT* __s, size_type __n,
+      |                                       ~~~~~~~~~~^~~
+/usr/include/c++/11/bits/basic_string.h:500:7: note: candidate: 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(const std::__cxx11::basic_string<_CharT, _Traits, _Alloc>&, std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::size_type, std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::size_type, const _Alloc&) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>; std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::size_type = long unsigned int]'
+  500 |       basic_string(const basic_string& __str, size_type __pos,
+      |       ^~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:500:7: note:   candidate expects 4 arguments, 2 provided
+/usr/include/c++/11/bits/basic_string.h:484:7: note: candidate: 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(const std::__cxx11::basic_string<_CharT, _Traits, _Alloc>&, std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::size_type, std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::size_type) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>; std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::size_type = long unsigned int]'
+  484 |       basic_string(const basic_string& __str, size_type __pos,
+      |       ^~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:484:7: note:   candidate expects 3 arguments, 2 provided
+/usr/include/c++/11/bits/basic_string.h:469:7: note: candidate: 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(const std::__cxx11::basic_string<_CharT, _Traits, _Alloc>&, std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::size_type, const _Alloc&) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>; std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::size_type = long unsigned int]'
+  469 |       basic_string(const basic_string& __str, size_type __pos,
+      |       ^~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:469:57: note:   no known conversion for argument 2 from 'zstring_sentinel' to 'std::__cxx11::basic_string<char>::size_type' {aka 'long unsigned int'}
+  469 |       basic_string(const basic_string& __str, size_type __pos,
+      |                                               ~~~~~~~~~~^~~~~
+/usr/include/c++/11/bits/basic_string.h:456:7: note: candidate: 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(const std::__cxx11::basic_string<_CharT, _Traits, _Alloc>&) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+  456 |       basic_string(const basic_string& __str)
+      |       ^~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:456:7: note:   candidate expects 1 argument, 2 provided
+/usr/include/c++/11/bits/basic_string.h:448:7: note: candidate: 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(const _Alloc&) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+  448 |       basic_string(const _Alloc& __a) _GLIBCXX_NOEXCEPT
+      |       ^~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:448:7: note:   candidate expects 1 argument, 2 provided
+/usr/include/c++/11/bits/basic_string.h:439:7: note: candidate: 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string() [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+  439 |       basic_string()
+      |       ^~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:439:7: note:   candidate expects 0 arguments, 2 provided
+/usr/include/c++/11/bits/basic_string.h:153:7: note: candidate: 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::__sv_wrapper, const _Alloc&) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+  153 |       basic_string(__sv_wrapper __svw, const _Alloc& __a)
+      |       ^~~~~~~~~~~~
+/usr/include/c++/11/bits/basic_string.h:153:33: note:   no known conversion for argument 1 from 'const char*' to 'std::__cxx11::basic_string<char>::__sv_wrapper'
+  153 |       basic_string(__sv_wrapper __svw, const _Alloc& __a)
+      |                    ~~~~~~~~~~~~~^~~~~
+In file included from /testbed/include/fmt/ranges.h:16,
+                 from /testbed/test/ranges-test.cc:8:
+/testbed/include/fmt/format.h: In instantiation of 'constexpr OutputIt fmt::v10::detail::write(OutputIt, Char) [with Char = std::vector<char>; OutputIt = fmt::v10::basic_appender<char>]':
+/testbed/include/fmt/ranges.h:468:50:   required from 'decltype (ctx.out()) fmt::v10::range_formatter<T, Char, typename std::enable_if<fmt::v10::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, std::integral_constant<bool, (! std::is_base_of<fmt::v10::detail::unformattable, decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>()))>::value)> >::value, void>::type>::format(R&&, FormatContext&) const [with R = const std::vector<std::vector<char> >&; FormatContext = fmt::v10::context; T = std::vector<char>; Char = char; typename std::enable_if<fmt::v10::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, std::integral_constant<bool, (! std::is_base_of<fmt::v10::detail::unformattable, decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>()))>::value)> >::value, void>::type = void; typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type = std::vector<char>; typename std::remove_reference<_Tp>::type = std::vector<char>; decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>())) = std::vector<char>&; typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type = fmt::v10::context; decltype (ctx.out()) = fmt::v10::basic_appender<char>]'
+/testbed/include/fmt/ranges.h:534:30:   required from 'decltype (ctx.out()) fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::format(fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::range_type&, FormatContext&) const [with FormatContext = fmt::v10::context; fmt::v10::range_format K = fmt::v10::range_format::sequence; R = std::vector<std::vector<char> >; Char = char; typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type = void; decltype (ctx.out()) = fmt::v10::basic_appender<char>; fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::range_type = const std::vector<std::vector<char> >]'
+/testbed/include/fmt/base.h:1380:29:   required from 'static void fmt::v10::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = std::vector<std::vector<char> >; Formatter = fmt::v10::formatter<std::vector<std::vector<char> >, char, void>; Context = fmt::v10::context; typename Context::parse_context_type = fmt::v10::basic_format_parse_context<char>]'
+/testbed/include/fmt/base.h:1361:19:   required from 'fmt::v10::detail::value<Context>::value(T&) [with T = std::vector<std::vector<char> >; Context = fmt::v10::context]'
+/testbed/include/fmt/base.h:1617:41:   required from 'constexpr fmt::v10::detail::value<Context> fmt::v10::detail::make_arg(T&) [with bool PACKED = true; Context = fmt::v10::context; T = std::vector<std::vector<char> >; typename std::enable_if<PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/base.h:2005:74:   required from 'constexpr fmt::v10::detail::format_arg_store<Context, NUM_ARGS, 0, DESC> fmt::v10::make_format_args(T& ...) [with Context = fmt::v10::context; T = {std::vector<std::vector<char, std::allocator<char> >, std::allocator<std::vector<char, std::allocator<char> > > >}; long unsigned int NUM_ARGS = 1; long unsigned int NUM_NAMED_ARGS = 0; long long unsigned int DESC = 15; typename std::enable_if<(NUM_NAMED_ARGS == 0), int>::type <anonymous> = 0]'
+/testbed/include/fmt/format.h:4366:44:   required from 'std::string fmt::v10::format(fmt::v10::format_string<T ...>, T&& ...) [with T = {std::vector<std::vector<char, std::allocator<char> >, std::allocator<std::vector<char, std::allocator<char> > > >&}; std::string = std::__cxx11::basic_string<char>; fmt::v10::format_string<T ...> = fmt::v10::basic_format_string<char, std::vector<std::vector<char, std::allocator<char> >, std::allocator<std::vector<char, std::allocator<char> > > >&>]'
+/testbed/test/ranges-test.cc:67:3:   required from here
+/testbed/include/fmt/format.h:3692:9: error: no match for 'operator=' (operand types are 'fmt::v10::basic_appender<char>' and 'std::vector<char>')
+ 3692 |   *it++ = value;
+      |   ~~~~~~^~~~~~~
+In file included from /testbed/include/fmt/format.h:54,
+                 from /testbed/include/fmt/ranges.h:16,
+                 from /testbed/test/ranges-test.cc:8:
+/testbed/include/fmt/base.h:1152:8: note: candidate: 'fmt::v10::basic_appender<T>& fmt::v10::basic_appender<T>::operator=(T) [with T = char]'
+ 1152 |   auto operator=(T c) -> basic_appender& {
+      |        ^~~~~~~~
+/testbed/include/fmt/base.h:1152:20: note:   no known conversion for argument 1 from 'std::vector<char>' to 'char'
+ 1152 |   auto operator=(T c) -> basic_appender& {
+      |                  ~~^
+/testbed/include/fmt/base.h:1134:29: note: candidate: 'constexpr fmt::v10::basic_appender<char>& fmt::v10::basic_appender<char>::operator=(const fmt::v10::basic_appender<char>&)'
+ 1134 | template <typename T> class basic_appender {
+      |                             ^~~~~~~~~~~~~~
+/testbed/include/fmt/base.h:1134:29: note:   no known conversion for argument 1 from 'std::vector<char>' to 'const fmt::v10::basic_appender<char>&'
+/testbed/include/fmt/base.h:1134:29: note: candidate: 'constexpr fmt::v10::basic_appender<char>& fmt::v10::basic_appender<char>::operator=(fmt::v10::basic_appender<char>&&)'
+/testbed/include/fmt/base.h:1134:29: note:   no known conversion for argument 1 from 'std::vector<char>' to 'fmt::v10::basic_appender<char>&&'
+In file included from /testbed/include/fmt/ranges.h:16,
+                 from /testbed/test/ranges-test.cc:8:
+/testbed/include/fmt/format.h: In instantiation of 'constexpr OutputIt fmt::v10::detail::write(OutputIt, Char) [with Char = std::vector<int>; OutputIt = fmt::v10::basic_appender<char>]':
+/testbed/include/fmt/ranges.h:468:50:   required from 'decltype (ctx.out()) fmt::v10::range_formatter<T, Char, typename std::enable_if<fmt::v10::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, std::integral_constant<bool, (! std::is_base_of<fmt::v10::detail::unformattable, decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>()))>::value)> >::value, void>::type>::format(R&&, FormatContext&) const [with R = const std::vector<std::vector<int> >&; FormatContext = fmt::v10::context; T = std::vector<int>; Char = char; typename std::enable_if<fmt::v10::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, std::integral_constant<bool, (! std::is_base_of<fmt::v10::detail::unformattable, decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>()))>::value)> >::value, void>::type = void; typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type = std::vector<int>; typename std::remove_reference<_Tp>::type = std::vector<int>; decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>())) = std::vector<int>&; typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type = fmt::v10::context; decltype (ctx.out()) = fmt::v10::basic_appender<char>]'
+/testbed/include/fmt/ranges.h:534:30:   required from 'decltype (ctx.out()) fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::format(fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::range_type&, FormatContext&) const [with FormatContext = fmt::v10::context; fmt::v10::range_format K = fmt::v10::range_format::sequence; R = std::vector<std::vector<int> >; Char = char; typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type = void; decltype (ctx.out()) = fmt::v10::basic_appender<char>; fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::range_type = const std::vector<std::vector<int> >]'
+/testbed/include/fmt/base.h:1380:29:   required from 'static void fmt::v10::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = std::vector<std::vector<int> >; Formatter = fmt::v10::formatter<std::vector<std::vector<int> >, char, void>; Context = fmt::v10::context; typename Context::parse_context_type = fmt::v10::basic_format_parse_context<char>]'
+/testbed/include/fmt/base.h:1361:19:   required from 'fmt::v10::detail::value<Context>::value(T&) [with T = std::vector<std::vector<int> >; Context = fmt::v10::context]'
+/testbed/include/fmt/base.h:1617:41:   required from 'constexpr fmt::v10::detail::value<Context> fmt::v10::detail::make_arg(T&) [with bool PACKED = true; Context = fmt::v10::context; T = std::vector<std::vector<int> >; typename std::enable_if<PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/base.h:2005:74:   required from 'constexpr fmt::v10::detail::format_arg_store<Context, NUM_ARGS, 0, DESC> fmt::v10::make_format_args(T& ...) [with Context = fmt::v10::context; T = {std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >}; long unsigned int NUM_ARGS = 1; long unsigned int NUM_NAMED_ARGS = 0; long long unsigned int DESC = 15; typename std::enable_if<(NUM_NAMED_ARGS == 0), int>::type <anonymous> = 0]'
+/testbed/include/fmt/format.h:4366:44:   required from 'std::string fmt::v10::format(fmt::v10::format_string<T ...>, T&& ...) [with T = {std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >&}; std::string = std::__cxx11::basic_string<char>; fmt::v10::format_string<T ...> = fmt::v10::basic_format_string<char, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >&>]'
+/testbed/test/ranges-test.cc:76:3:   required from here
+/testbed/include/fmt/format.h:3692:9: error: no match for 'operator=' (operand types are 'fmt::v10::basic_appender<char>' and 'std::vector<int>')
+ 3692 |   *it++ = value;
+      |   ~~~~~~^~~~~~~
+In file included from /testbed/include/fmt/format.h:54,
+                 from /testbed/include/fmt/ranges.h:16,
+                 from /testbed/test/ranges-test.cc:8:
+/testbed/include/fmt/base.h:1152:8: note: candidate: 'fmt::v10::basic_appender<T>& fmt::v10::basic_appender<T>::operator=(T) [with T = char]'
+ 1152 |   auto operator=(T c) -> basic_appender& {
+      |        ^~~~~~~~
+/testbed/include/fmt/base.h:1152:20: note:   no known conversion for argument 1 from 'std::vector<int>' to 'char'
+ 1152 |   auto operator=(T c) -> basic_appender& {
+      |                  ~~^
+/testbed/include/fmt/base.h:1134:29: note: candidate: 'constexpr fmt::v10::basic_appender<char>& fmt::v10::basic_appender<char>::operator=(const fmt::v10::basic_appender<char>&)'
+ 1134 | template <typename T> class basic_appender {
+      |                             ^~~~~~~~~~~~~~
+/testbed/include/fmt/base.h:1134:29: note:   no known conversion for argument 1 from 'std::vector<int>' to 'const fmt::v10::basic_appender<char>&'
+/testbed/include/fmt/base.h:1134:29: note: candidate: 'constexpr fmt::v10::basic_appender<char>& fmt::v10::basic_appender<char>::operator=(fmt::v10::basic_appender<char>&&)'
+/testbed/include/fmt/base.h:1134:29: note:   no known conversion for argument 1 from 'std::vector<int>' to 'fmt::v10::basic_appender<char>&&'
+In file included from /testbed/include/fmt/ranges.h:16,
+                 from /testbed/test/ranges-test.cc:8:
+/testbed/include/fmt/format.h: In instantiation of 'constexpr OutputIt fmt::v10::detail::write(OutputIt, Char) [with Char = std::pair<const std::__cxx11::basic_string<char>, int>; OutputIt = fmt::v10::basic_appender<char>]':
+/testbed/include/fmt/ranges.h:468:50:   required from 'decltype (ctx.out()) fmt::v10::range_formatter<T, Char, typename std::enable_if<fmt::v10::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, std::integral_constant<bool, (! std::is_base_of<fmt::v10::detail::unformattable, decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>()))>::value)> >::value, void>::type>::format(R&&, FormatContext&) const [with R = const std::map<std::__cxx11::basic_string<char>, int>&; FormatContext = fmt::v10::context; T = std::pair<const std::__cxx11::basic_string<char>, int>; Char = char; typename std::enable_if<fmt::v10::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, std::integral_constant<bool, (! std::is_base_of<fmt::v10::detail::unformattable, decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>()))>::value)> >::value, void>::type = void; typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type = std::pair<const std::__cxx11::basic_string<char>, int>; typename std::remove_reference<_Tp>::type = std::pair<const std::__cxx11::basic_string<char>, int>; decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>())) = std::pair<const std::__cxx11::basic_string<char>, int>&; typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type = fmt::v10::context; decltype (ctx.out()) = fmt::v10::basic_appender<char>]'
+/testbed/include/fmt/ranges.h:534:30:   required from 'decltype (ctx.out()) fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::format(fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::range_type&, FormatContext&) const [with FormatContext = fmt::v10::context; fmt::v10::range_format K = fmt::v10::range_format::map; R = std::map<std::__cxx11::basic_string<char>, int>; Char = char; typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type = void; decltype (ctx.out()) = fmt::v10::basic_appender<char>; fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::range_type = const std::map<std::__cxx11::basic_string<char>, int>]'
+/testbed/include/fmt/base.h:1380:29:   required from 'static void fmt::v10::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = std::map<std::__cxx11::basic_string<char>, int>; Formatter = fmt::v10::formatter<std::map<std::__cxx11::basic_string<char>, int>, char, void>; Context = fmt::v10::context; typename Context::parse_context_type = fmt::v10::basic_format_parse_context<char>]'
+/testbed/include/fmt/base.h:1361:19:   required from 'fmt::v10::detail::value<Context>::value(T&) [with T = std::map<std::__cxx11::basic_string<char>, int>; Context = fmt::v10::context]'
+/testbed/include/fmt/base.h:1617:41:   required from 'constexpr fmt::v10::detail::value<Context> fmt::v10::detail::make_arg(T&) [with bool PACKED = true; Context = fmt::v10::context; T = std::map<std::__cxx11::basic_string<char>, int>; typename std::enable_if<PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/base.h:2005:74:   required from 'constexpr fmt::v10::detail::format_arg_store<Context, NUM_ARGS, 0, DESC> fmt::v10::make_format_args(T& ...) [with Context = fmt::v10::context; T = {std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int> > >}; long unsigned int NUM_ARGS = 1; long unsigned int NUM_NAMED_ARGS = 0; long long unsigned int DESC = 15; typename std::enable_if<(NUM_NAMED_ARGS == 0), int>::type <anonymous> = 0]'
+/testbed/include/fmt/format.h:4366:44:   required from 'std::string fmt::v10::format(fmt::v10::format_string<T ...>, T&& ...) [with T = {std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int> > >&}; std::string = std::__cxx11::basic_string<char>; fmt::v10::format_string<T ...> = fmt::v10::basic_format_string<char, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int> > >&>]'
+/testbed/test/ranges-test.cc:88:3:   required from here
+/testbed/include/fmt/format.h:3692:9: error: no match for 'operator=' (operand types are 'fmt::v10::basic_appender<char>' and 'std::pair<const std::__cxx11::basic_string<char>, int>')
+ 3692 |   *it++ = value;
+      |   ~~~~~~^~~~~~~
+In file included from /testbed/include/fmt/format.h:54,
+                 from /testbed/include/fmt/ranges.h:16,
+                 from /testbed/test/ranges-test.cc:8:
+/testbed/include/fmt/base.h:1152:8: note: candidate: 'fmt::v10::basic_appender<T>& fmt::v10::basic_appender<T>::operator=(T) [with T = char]'
+ 1152 |   auto operator=(T c) -> basic_appender& {
+      |        ^~~~~~~~
+/testbed/include/fmt/base.h:1152:20: note:   no known conversion for argument 1 from 'std::pair<const std::__cxx11::basic_string<char>, int>' to 'char'
+ 1152 |   auto operator=(T c) -> basic_appender& {
+      |                  ~~^
+/testbed/include/fmt/base.h:1134:29: note: candidate: 'constexpr fmt::v10::basic_appender<char>& fmt::v10::basic_appender<char>::operator=(const fmt::v10::basic_appender<char>&)'
+ 1134 | template <typename T> class basic_appender {
+      |                             ^~~~~~~~~~~~~~
+/testbed/include/fmt/base.h:1134:29: note:   no known conversion for argument 1 from 'std::pair<const std::__cxx11::basic_string<char>, int>' to 'const fmt::v10::basic_appender<char>&'
+/testbed/include/fmt/base.h:1134:29: note: candidate: 'constexpr fmt::v10::basic_appender<char>& fmt::v10::basic_appender<char>::operator=(fmt::v10::basic_appender<char>&&)'
+/testbed/include/fmt/base.h:1134:29: note:   no known conversion for argument 1 from 'std::pair<const std::__cxx11::basic_string<char>, int>' to 'fmt::v10::basic_appender<char>&&'
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/basic_string.h: In instantiation of 'static void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_S_copy_chars(_CharT*, _Iterator, _Iterator) [with _Iterator = __gnu_cxx::__normal_iterator<const std::__cxx11::basic_string<char>*, std::vector<std::__cxx11::basic_string<char> > >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]':
+/usr/include/c++/11/bits/basic_string.tcc:225:25:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator, std::forward_iterator_tag) [with _FwdIterator = __gnu_cxx::__normal_iterator<const std::__cxx11::basic_string<char>*, std::vector<std::__cxx11::basic_string<char> > >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:255:23:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct_aux(_InIterator, _InIterator, std::__false_type) [with _InIterator = __gnu_cxx::__normal_iterator<const std::__cxx11::basic_string<char>*, std::vector<std::__cxx11::basic_string<char> > >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:274:20:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator) [with _InIterator = __gnu_cxx::__normal_iterator<const std::__cxx11::basic_string<char>*, std::vector<std::__cxx11::basic_string<char> > >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:641:16:   required from 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(_InputIterator, _InputIterator, const _Alloc&) [with _InputIterator = __gnu_cxx::__normal_iterator<const std::__cxx11::basic_string<char>*, std::vector<std::__cxx11::basic_string<char> > >; <template-parameter-2-2> = void; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/testbed/include/fmt/ranges.h:465:33:   required from 'decltype (ctx.out()) fmt::v10::range_formatter<T, Char, typename std::enable_if<fmt::v10::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, std::integral_constant<bool, (! std::is_base_of<fmt::v10::detail::unformattable, decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>()))>::value)> >::value, void>::type>::format(R&&, FormatContext&) const [with R = const std::vector<std::__cxx11::basic_string<char> >&; FormatContext = fmt::v10::context; T = std::__cxx11::basic_string<char>; Char = char; typename std::enable_if<fmt::v10::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, std::integral_constant<bool, (! std::is_base_of<fmt::v10::detail::unformattable, decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>()))>::value)> >::value, void>::type = void; typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type = std::__cxx11::basic_string<char>; typename std::remove_reference<_Tp>::type = std::__cxx11::basic_string<char>; decltype (fmt::v10::detail::arg_mapper<typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type>().map(declval<T&>())) = fmt::v10::basic_string_view<char>; typename std::conditional<std::is_same<fmt::v10::basic_appender<Char>, fmt::v10::basic_appender<char> >::value, fmt::v10::context, fmt::v10::generic_context<fmt::v10::basic_appender<Char>, Char> >::type = fmt::v10::context; decltype (ctx.out()) = fmt::v10::basic_appender<char>]'
+/testbed/include/fmt/ranges.h:534:30:   required from 'decltype (ctx.out()) fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::format(fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::range_type&, FormatContext&) const [with FormatContext = fmt::v10::context; fmt::v10::range_format K = fmt::v10::range_format::sequence; R = std::vector<std::__cxx11::basic_string<char> >; Char = char; typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type = void; decltype (ctx.out()) = fmt::v10::basic_appender<char>; fmt::v10::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v10::range_format::sequence) || (K == fmt::v10::range_format::map)) || (K == fmt::v10::range_format::set)), void>::type>::range_type = const std::vector<std::__cxx11::basic_string<char> >]'
+/testbed/include/fmt/format.h:3731:26:   required from 'constexpr fmt::v10::enable_if_t<(fmt::v10::detail::type_constant<decltype (fmt::v10::detail::arg_mapper<Context>().map(declval<const T&>())), typename Context::char_type>::value == fmt::v10::detail::type::custom_type), OutputIt> fmt::v10::detail::write(OutputIt, const T&) [with Char = char; OutputIt = fmt::v10::basic_appender<char>; T = std::vector<std::__cxx11::basic_string<char> >; Context = fmt::v10::context; fmt::v10::enable_if_t<(fmt::v10::detail::type_constant<decltype (fmt::v10::detail::arg_mapper<Context>().map(declval<const T&>())), typename Context::char_type>::value == fmt::v10::detail::type::custom_type), OutputIt> = fmt::v10::basic_appender<char>; typename Context::char_type = char; decltype (fmt::v10::detail::arg_mapper<Context>().map(declval<const T&>())) = const std::vector<std::__cxx11::basic_string<char> >&]'
+/testbed/include/fmt/format.h:4208:3:   required from 'std::string fmt::v10::to_string(const T&) [with T = std::vector<std::__cxx11::basic_string<char> >; typename std::enable_if<((! std::is_integral<_Tp>::value) && (! fmt::v10::detail::has_format_as<T>::value)), int>::type <anonymous> = 0; std::string = std::__cxx11::basic_string<char>]'
+/testbed/test/ranges-test.cc:83:3:   required from here
+/usr/include/c++/11/bits/basic_string.h:387:32: error: no matching function for call to 'std::char_traits<char>::assign(char&, const std::__cxx11::basic_string<char>&)'
+  387 |             traits_type::assign(*__p, *__k1); // These types are off.
+      |             ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+In file included from /usr/include/c++/11/string:40,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/char_traits.h:356:7: note: candidate: 'static constexpr void std::char_traits<char>::assign(std::char_traits<char>::char_type&, const char_type&)'
+  356 |       assign(char_type& __c1, const char_type& __c2) _GLIBCXX_NOEXCEPT
+      |       ^~~~~~
+/usr/include/c++/11/bits/char_traits.h:356:48: note:   no known conversion for argument 2 from 'const std::__cxx11::basic_string<char>' to 'const char_type&' {aka 'const char&'}
+  356 |       assign(char_type& __c1, const char_type& __c2) _GLIBCXX_NOEXCEPT
+      |                               ~~~~~~~~~~~~~~~~~^~~~
+/usr/include/c++/11/bits/char_traits.h:441:7: note: candidate: 'static std::char_traits<char>::char_type* std::char_traits<char>::assign(std::char_traits<char>::char_type*, std::size_t, std::char_traits<char>::char_type)'
+  441 |       assign(char_type* __s, size_t __n, char_type __a)
+      |       ^~~~~~
+/usr/include/c++/11/bits/char_traits.h:441:7: note:   candidate expects 3 arguments, 2 provided
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/basic_string.h: In instantiation of 'static void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_S_copy_chars(_CharT*, _Iterator, _Iterator) [with _Iterator = const int (*)[2]; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]':
+/usr/include/c++/11/bits/basic_string.tcc:225:25:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator, std::forward_iterator_tag) [with _FwdIterator = const int (*)[2]; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:255:23:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct_aux(_InIterator, _InIterator, std::__false_type) [with _InIterator = const int (*)[2]; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:274:20:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator) [with _InIterator = const int (*)[2]; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:641:16:   required from 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(_InputIterator, _InputIterator, const _Alloc&) [with _InputIterator = const int (*)[2]; <template-parameter-2-2> = void; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/testbed/include/fmt/ranges.h:465:33:   [ skipping 2 instantiation contexts, use -ftemplate-backtrace-limit=0 to disable ]
+/testbed/include/fmt/base.h:1380:29:   required from 'static void fmt::v10::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = int [3][2]; Formatter = fmt::v10::formatter<int [3][2], char, void>; Context = fmt::v10::context; typename Context::parse_context_type = fmt::v10::basic_format_parse_context<char>]'
+/testbed/include/fmt/base.h:1361:19:   required from 'fmt::v10::detail::value<Context>::value(T&) [with T = const int [3][2]; Context = fmt::v10::context]'
+/testbed/include/fmt/base.h:1617:41:   required from 'constexpr fmt::v10::detail::value<Context> fmt::v10::detail::make_arg(T&) [with bool PACKED = true; Context = fmt::v10::context; T = int [3][2]; typename std::enable_if<PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/base.h:2005:74:   required from 'constexpr fmt::v10::detail::format_arg_store<Context, NUM_ARGS, 0, DESC> fmt::v10::make_format_args(T& ...) [with Context = fmt::v10::context; T = {int [3][2]}; long unsigned int NUM_ARGS = 1; long unsigned int NUM_NAMED_ARGS = 0; long long unsigned int DESC = 15; typename std::enable_if<(NUM_NAMED_ARGS == 0), int>::type <anonymous> = 0]'
+/testbed/include/fmt/format.h:4366:44:   required from 'std::string fmt::v10::format(fmt::v10::format_string<T ...>, T&& ...) [with T = {int (&)[3][2]}; std::string = std::__cxx11::basic_string<char>; fmt::v10::format_string<T ...> = fmt::v10::basic_format_string<char, int (&)[3][2]>]'
+/testbed/test/ranges-test.cc:43:3:   required from here
+/usr/include/c++/11/bits/basic_string.h:387:32: error: invalid conversion from 'const int*' to 'std::char_traits<char>::char_type' {aka 'char'} [-fpermissive]
+  387 |             traits_type::assign(*__p, *__k1); // These types are off.
+      |             ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+      |                                |
+      |                                const int*
+In file included from /usr/include/c++/11/string:40,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/char_traits.h:356:48: note:   initializing argument 2 of 'static constexpr void std::char_traits<char>::assign(std::char_traits<char>::char_type&, const char_type&)'
+  356 |       assign(char_type& __c1, const char_type& __c2) _GLIBCXX_NOEXCEPT
+      |                               ~~~~~~~~~~~~~~~~~^~~~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/basic_string.h: In instantiation of 'static void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_S_copy_chars(_CharT*, _Iterator, _Iterator) [with _Iterator = const char* const*; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]':
+/usr/include/c++/11/bits/basic_string.tcc:225:25:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator, std::forward_iterator_tag) [with _FwdIterator = const char* const*; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:255:23:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct_aux(_InIterator, _InIterator, std::__false_type) [with _InIterator = const char* const*; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:274:20:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator) [with _InIterator = const char* const*; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:641:16:   required from 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(_InputIterator, _InputIterator, const _Alloc&) [with _InputIterator = const char* const*; <template-parameter-2-2> = void; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/testbed/include/fmt/ranges.h:465:33:   [ skipping 2 instantiation contexts, use -ftemplate-backtrace-limit=0 to disable ]
+/testbed/include/fmt/base.h:1380:29:   required from 'static void fmt::v10::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = const char* [2]; Formatter = fmt::v10::formatter<const char* [2], char, void>; Context = fmt::v10::context; typename Context::parse_context_type = fmt::v10::basic_format_parse_context<char>]'
+/testbed/include/fmt/base.h:1361:19:   required from 'fmt::v10::detail::value<Context>::value(T&) [with T = const char* const [2]; Context = fmt::v10::context]'
+/testbed/include/fmt/base.h:1617:41:   required from 'constexpr fmt::v10::detail::value<Context> fmt::v10::detail::make_arg(T&) [with bool PACKED = true; Context = fmt::v10::context; T = const char* [2]; typename std::enable_if<PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/base.h:2005:74:   required from 'constexpr fmt::v10::detail::format_arg_store<Context, NUM_ARGS, 0, DESC> fmt::v10::make_format_args(T& ...) [with Context = fmt::v10::context; T = {const char* [2]}; long unsigned int NUM_ARGS = 1; long unsigned int NUM_NAMED_ARGS = 0; long long unsigned int DESC = 15; typename std::enable_if<(NUM_NAMED_ARGS == 0), int>::type <anonymous> = 0]'
+/testbed/include/fmt/format.h:4366:44:   required from 'std::string fmt::v10::format(fmt::v10::format_string<T ...>, T&& ...) [with T = {const char* (&)[2]}; std::string = std::__cxx11::basic_string<char>; fmt::v10::format_string<T ...> = fmt::v10::basic_format_string<char, const char* (&)[2]>]'
+/testbed/test/ranges-test.cc:48:3:   required from here
+/usr/include/c++/11/bits/basic_string.h:387:32: error: invalid conversion from 'const char*' to 'std::char_traits<char>::char_type' {aka 'char'} [-fpermissive]
+  387 |             traits_type::assign(*__p, *__k1); // These types are off.
+      |             ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+      |                                |
+      |                                const char*
+In file included from /usr/include/c++/11/string:40,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/char_traits.h:356:48: note:   initializing argument 2 of 'static constexpr void std::char_traits<char>::assign(std::char_traits<char>::char_type&, const char_type&)'
+  356 |       assign(char_type& __c1, const char_type& __c2) _GLIBCXX_NOEXCEPT
+      |                               ~~~~~~~~~~~~~~~~~^~~~
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/basic_string.h: In instantiation of 'static void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_S_copy_chars(_CharT*, _Iterator, _Iterator) [with _Iterator = __gnu_cxx::__normal_iterator<const std::vector<char>*, std::vector<std::vector<char> > >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]':
+/usr/include/c++/11/bits/basic_string.tcc:225:25:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator, std::forward_iterator_tag) [with _FwdIterator = __gnu_cxx::__normal_iterator<const std::vector<char>*, std::vector<std::vector<char> > >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:255:23:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct_aux(_InIterator, _InIterator, std::__false_type) [with _InIterator = __gnu_cxx::__normal_iterator<const std::vector<char>*, std::vector<std::vector<char> > >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:274:20:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator) [with _InIterator = __gnu_cxx::__normal_iterator<const std::vector<char>*, std::vector<std::vector<char> > >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:641:16:   required from 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(_InputIterator, _InputIterator, const _Alloc&) [with _InputIterator = __gnu_cxx::__normal_iterator<const std::vector<char>*, std::vector<std::vector<char> > >; <template-parameter-2-2> = void; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/testbed/include/fmt/ranges.h:465:33:   [ skipping 2 instantiation contexts, use -ftemplate-backtrace-limit=0 to disable ]
+/testbed/include/fmt/base.h:1380:29:   required from 'static void fmt::v10::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = std::vector<std::vector<char> >; Formatter = fmt::v10::formatter<std::vector<std::vector<char> >, char, void>; Context = fmt::v10::context; typename Context::parse_context_type = fmt::v10::basic_format_parse_context<char>]'
+/testbed/include/fmt/base.h:1361:19:   required from 'fmt::v10::detail::value<Context>::value(T&) [with T = std::vector<std::vector<char> >; Context = fmt::v10::context]'
+/testbed/include/fmt/base.h:1617:41:   required from 'constexpr fmt::v10::detail::value<Context> fmt::v10::detail::make_arg(T&) [with bool PACKED = true; Context = fmt::v10::context; T = std::vector<std::vector<char> >; typename std::enable_if<PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/base.h:2005:74:   required from 'constexpr fmt::v10::detail::format_arg_store<Context, NUM_ARGS, 0, DESC> fmt::v10::make_format_args(T& ...) [with Context = fmt::v10::context; T = {std::vector<std::vector<char, std::allocator<char> >, std::allocator<std::vector<char, std::allocator<char> > > >}; long unsigned int NUM_ARGS = 1; long unsigned int NUM_NAMED_ARGS = 0; long long unsigned int DESC = 15; typename std::enable_if<(NUM_NAMED_ARGS == 0), int>::type <anonymous> = 0]'
+/testbed/include/fmt/format.h:4366:44:   required from 'std::string fmt::v10::format(fmt::v10::format_string<T ...>, T&& ...) [with T = {std::vector<std::vector<char, std::allocator<char> >, std::allocator<std::vector<char, std::allocator<char> > > >&}; std::string = std::__cxx11::basic_string<char>; fmt::v10::format_string<T ...> = fmt::v10::basic_format_string<char, std::vector<std::vector<char, std::allocator<char> >, std::allocator<std::vector<char, std::allocator<char> > > >&>]'
+/testbed/test/ranges-test.cc:67:3:   required from here
+/usr/include/c++/11/bits/basic_string.h:387:32: error: no matching function for call to 'std::char_traits<char>::assign(char&, const std::vector<char>&)'
+  387 |             traits_type::assign(*__p, *__k1); // These types are off.
+      |             ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+In file included from /usr/include/c++/11/string:40,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/char_traits.h:356:7: note: candidate: 'static constexpr void std::char_traits<char>::assign(std::char_traits<char>::char_type&, const char_type&)'
+  356 |       assign(char_type& __c1, const char_type& __c2) _GLIBCXX_NOEXCEPT
+      |       ^~~~~~
+/usr/include/c++/11/bits/char_traits.h:356:48: note:   no known conversion for argument 2 from 'const std::vector<char>' to 'const char_type&' {aka 'const char&'}
+  356 |       assign(char_type& __c1, const char_type& __c2) _GLIBCXX_NOEXCEPT
+      |                               ~~~~~~~~~~~~~~~~~^~~~
+/usr/include/c++/11/bits/char_traits.h:441:7: note: candidate: 'static std::char_traits<char>::char_type* std::char_traits<char>::assign(std::char_traits<char>::char_type*, std::size_t, std::char_traits<char>::char_type)'
+  441 |       assign(char_type* __s, size_t __n, char_type __a)
+      |       ^~~~~~
+/usr/include/c++/11/bits/char_traits.h:441:7: note:   candidate expects 3 arguments, 2 provided
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/basic_string.h: In instantiation of 'static void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_S_copy_chars(_CharT*, _Iterator, _Iterator) [with _Iterator = __gnu_cxx::__normal_iterator<const std::vector<int>*, std::vector<std::vector<int> > >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]':
+/usr/include/c++/11/bits/basic_string.tcc:225:25:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator, std::forward_iterator_tag) [with _FwdIterator = __gnu_cxx::__normal_iterator<const std::vector<int>*, std::vector<std::vector<int> > >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:255:23:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct_aux(_InIterator, _InIterator, std::__false_type) [with _InIterator = __gnu_cxx::__normal_iterator<const std::vector<int>*, std::vector<std::vector<int> > >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:274:20:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator) [with _InIterator = __gnu_cxx::__normal_iterator<const std::vector<int>*, std::vector<std::vector<int> > >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:641:16:   required from 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(_InputIterator, _InputIterator, const _Alloc&) [with _InputIterator = __gnu_cxx::__normal_iterator<const std::vector<int>*, std::vector<std::vector<int> > >; <template-parameter-2-2> = void; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/testbed/include/fmt/ranges.h:465:33:   [ skipping 2 instantiation contexts, use -ftemplate-backtrace-limit=0 to disable ]
+/testbed/include/fmt/base.h:1380:29:   required from 'static void fmt::v10::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = std::vector<std::vector<int> >; Formatter = fmt::v10::formatter<std::vector<std::vector<int> >, char, void>; Context = fmt::v10::context; typename Context::parse_context_type = fmt::v10::basic_format_parse_context<char>]'
+/testbed/include/fmt/base.h:1361:19:   required from 'fmt::v10::detail::value<Context>::value(T&) [with T = std::vector<std::vector<int> >; Context = fmt::v10::context]'
+/testbed/include/fmt/base.h:1617:41:   required from 'constexpr fmt::v10::detail::value<Context> fmt::v10::detail::make_arg(T&) [with bool PACKED = true; Context = fmt::v10::context; T = std::vector<std::vector<int> >; typename std::enable_if<PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/base.h:2005:74:   required from 'constexpr fmt::v10::detail::format_arg_store<Context, NUM_ARGS, 0, DESC> fmt::v10::make_format_args(T& ...) [with Context = fmt::v10::context; T = {std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >}; long unsigned int NUM_ARGS = 1; long unsigned int NUM_NAMED_ARGS = 0; long long unsigned int DESC = 15; typename std::enable_if<(NUM_NAMED_ARGS == 0), int>::type <anonymous> = 0]'
+/testbed/include/fmt/format.h:4366:44:   required from 'std::string fmt::v10::format(fmt::v10::format_string<T ...>, T&& ...) [with T = {std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >&}; std::string = std::__cxx11::basic_string<char>; fmt::v10::format_string<T ...> = fmt::v10::basic_format_string<char, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >&>]'
+/testbed/test/ranges-test.cc:76:3:   required from here
+/usr/include/c++/11/bits/basic_string.h:387:32: error: no matching function for call to 'std::char_traits<char>::assign(char&, const std::vector<int>&)'
+  387 |             traits_type::assign(*__p, *__k1); // These types are off.
+      |             ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+In file included from /usr/include/c++/11/string:40,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/char_traits.h:356:7: note: candidate: 'static constexpr void std::char_traits<char>::assign(std::char_traits<char>::char_type&, const char_type&)'
+  356 |       assign(char_type& __c1, const char_type& __c2) _GLIBCXX_NOEXCEPT
+      |       ^~~~~~
+/usr/include/c++/11/bits/char_traits.h:356:48: note:   no known conversion for argument 2 from 'const std::vector<int>' to 'const char_type&' {aka 'const char&'}
+  356 |       assign(char_type& __c1, const char_type& __c2) _GLIBCXX_NOEXCEPT
+      |                               ~~~~~~~~~~~~~~~~~^~~~
+/usr/include/c++/11/bits/char_traits.h:441:7: note: candidate: 'static std::char_traits<char>::char_type* std::char_traits<char>::assign(std::char_traits<char>::char_type*, std::size_t, std::char_traits<char>::char_type)'
+  441 |       assign(char_type* __s, size_t __n, char_type __a)
+      |       ^~~~~~
+/usr/include/c++/11/bits/char_traits.h:441:7: note:   candidate expects 3 arguments, 2 provided
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/basic_string.h: In instantiation of 'static void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_S_copy_chars(_CharT*, _Iterator, _Iterator) [with _Iterator = std::_Rb_tree_const_iterator<std::pair<const std::__cxx11::basic_string<char>, int> >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]':
+/usr/include/c++/11/bits/basic_string.tcc:225:25:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator, std::forward_iterator_tag) [with _FwdIterator = std::_Rb_tree_const_iterator<std::pair<const std::__cxx11::basic_string<char>, int> >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:255:23:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct_aux(_InIterator, _InIterator, std::__false_type) [with _InIterator = std::_Rb_tree_const_iterator<std::pair<const std::__cxx11::basic_string<char>, int> >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:274:20:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator) [with _InIterator = std::_Rb_tree_const_iterator<std::pair<const std::__cxx11::basic_string<char>, int> >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:641:16:   required from 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(_InputIterator, _InputIterator, const _Alloc&) [with _InputIterator = std::_Rb_tree_const_iterator<std::pair<const std::__cxx11::basic_string<char>, int> >; <template-parameter-2-2> = void; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/testbed/include/fmt/ranges.h:465:33:   [ skipping 2 instantiation contexts, use -ftemplate-backtrace-limit=0 to disable ]
+/testbed/include/fmt/base.h:1380:29:   required from 'static void fmt::v10::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = std::map<std::__cxx11::basic_string<char>, int>; Formatter = fmt::v10::formatter<std::map<std::__cxx11::basic_string<char>, int>, char, void>; Context = fmt::v10::context; typename Context::parse_context_type = fmt::v10::basic_format_parse_context<char>]'
+/testbed/include/fmt/base.h:1361:19:   required from 'fmt::v10::detail::value<Context>::value(T&) [with T = std::map<std::__cxx11::basic_string<char>, int>; Context = fmt::v10::context]'
+/testbed/include/fmt/base.h:1617:41:   required from 'constexpr fmt::v10::detail::value<Context> fmt::v10::detail::make_arg(T&) [with bool PACKED = true; Context = fmt::v10::context; T = std::map<std::__cxx11::basic_string<char>, int>; typename std::enable_if<PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/base.h:2005:74:   required from 'constexpr fmt::v10::detail::format_arg_store<Context, NUM_ARGS, 0, DESC> fmt::v10::make_format_args(T& ...) [with Context = fmt::v10::context; T = {std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int> > >}; long unsigned int NUM_ARGS = 1; long unsigned int NUM_NAMED_ARGS = 0; long long unsigned int DESC = 15; typename std::enable_if<(NUM_NAMED_ARGS == 0), int>::type <anonymous> = 0]'
+/testbed/include/fmt/format.h:4366:44:   required from 'std::string fmt::v10::format(fmt::v10::format_string<T ...>, T&& ...) [with T = {std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int> > >&}; std::string = std::__cxx11::basic_string<char>; fmt::v10::format_string<T ...> = fmt::v10::basic_format_string<char, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<const std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int> > >&>]'
+/testbed/test/ranges-test.cc:88:3:   required from here
+/usr/include/c++/11/bits/basic_string.h:387:32: error: no matching function for call to 'std::char_traits<char>::assign(char&, const std::pair<const std::__cxx11::basic_string<char>, int>&)'
+  387 |             traits_type::assign(*__p, *__k1); // These types are off.
+      |             ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+In file included from /usr/include/c++/11/string:40,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/char_traits.h:356:7: note: candidate: 'static constexpr void std::char_traits<char>::assign(std::char_traits<char>::char_type&, const char_type&)'
+  356 |       assign(char_type& __c1, const char_type& __c2) _GLIBCXX_NOEXCEPT
+      |       ^~~~~~
+/usr/include/c++/11/bits/char_traits.h:356:48: note:   no known conversion for argument 2 from 'const std::pair<const std::__cxx11::basic_string<char>, int>' to 'const char_type&' {aka 'const char&'}
+  356 |       assign(char_type& __c1, const char_type& __c2) _GLIBCXX_NOEXCEPT
+      |                               ~~~~~~~~~~~~~~~~~^~~~
+/usr/include/c++/11/bits/char_traits.h:441:7: note: candidate: 'static std::char_traits<char>::char_type* std::char_traits<char>::assign(std::char_traits<char>::char_type*, std::size_t, std::char_traits<char>::char_type)'
+  441 |       assign(char_type* __s, size_t __n, char_type __a)
+      |       ^~~~~~
+/usr/include/c++/11/bits/char_traits.h:441:7: note:   candidate expects 3 arguments, 2 provided
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/basic_string.h: In instantiation of 'static void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_S_copy_chars(_CharT*, _Iterator, _Iterator) [with _Iterator = std::_Rb_tree_const_iterator<std::__cxx11::basic_string<char> >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]':
+/usr/include/c++/11/bits/basic_string.tcc:225:25:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator, std::forward_iterator_tag) [with _FwdIterator = std::_Rb_tree_const_iterator<std::__cxx11::basic_string<char> >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:255:23:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct_aux(_InIterator, _InIterator, std::__false_type) [with _InIterator = std::_Rb_tree_const_iterator<std::__cxx11::basic_string<char> >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:274:20:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator) [with _InIterator = std::_Rb_tree_const_iterator<std::__cxx11::basic_string<char> >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:641:16:   required from 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(_InputIterator, _InputIterator, const _Alloc&) [with _InputIterator = std::_Rb_tree_const_iterator<std::__cxx11::basic_string<char> >; <template-parameter-2-2> = void; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/testbed/include/fmt/ranges.h:465:33:   [ skipping 2 instantiation contexts, use -ftemplate-backtrace-limit=0 to disable ]
+/testbed/include/fmt/base.h:1380:29:   required from 'static void fmt::v10::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = std::set<std::__cxx11::basic_string<char> >; Formatter = fmt::v10::formatter<std::set<std::__cxx11::basic_string<char> >, char, void>; Context = fmt::v10::context; typename Context::parse_context_type = fmt::v10::basic_format_parse_context<char>]'
+/testbed/include/fmt/base.h:1361:19:   required from 'fmt::v10::detail::value<Context>::value(T&) [with T = std::set<std::__cxx11::basic_string<char> >; Context = fmt::v10::context]'
+/testbed/include/fmt/base.h:1617:41:   required from 'constexpr fmt::v10::detail::value<Context> fmt::v10::detail::make_arg(T&) [with bool PACKED = true; Context = fmt::v10::context; T = std::set<std::__cxx11::basic_string<char> >; typename std::enable_if<PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/base.h:2005:74:   required from 'constexpr fmt::v10::detail::format_arg_store<Context, NUM_ARGS, 0, DESC> fmt::v10::make_format_args(T& ...) [with Context = fmt::v10::context; T = {std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >}; long unsigned int NUM_ARGS = 1; long unsigned int NUM_NAMED_ARGS = 0; long long unsigned int DESC = 15; typename std::enable_if<(NUM_NAMED_ARGS == 0), int>::type <anonymous> = 0]'
+/testbed/include/fmt/format.h:4366:44:   required from 'std::string fmt::v10::format(fmt::v10::format_string<T ...>, T&& ...) [with T = {std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >}; std::string = std::__cxx11::basic_string<char>; fmt::v10::format_string<T ...> = fmt::v10::basic_format_string<char, std::set<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >]'
+/testbed/test/ranges-test.cc:93:3:   required from here
+/usr/include/c++/11/bits/basic_string.h:387:32: error: no matching function for call to 'std::char_traits<char>::assign(char&, const std::__cxx11::basic_string<char>&)'
+  387 |             traits_type::assign(*__p, *__k1); // These types are off.
+      |             ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+In file included from /usr/include/c++/11/string:40,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/char_traits.h:356:7: note: candidate: 'static constexpr void std::char_traits<char>::assign(std::char_traits<char>::char_type&, const char_type&)'
+  356 |       assign(char_type& __c1, const char_type& __c2) _GLIBCXX_NOEXCEPT
+      |       ^~~~~~
+/usr/include/c++/11/bits/char_traits.h:356:48: note:   no known conversion for argument 2 from 'const std::__cxx11::basic_string<char>' to 'const char_type&' {aka 'const char&'}
+  356 |       assign(char_type& __c1, const char_type& __c2) _GLIBCXX_NOEXCEPT
+      |                               ~~~~~~~~~~~~~~~~~^~~~
+/usr/include/c++/11/bits/char_traits.h:441:7: note: candidate: 'static std::char_traits<char>::char_type* std::char_traits<char>::assign(std::char_traits<char>::char_type*, std::size_t, std::char_traits<char>::char_type)'
+  441 |       assign(char_type* __s, size_t __n, char_type __a)
+      |       ^~~~~~
+/usr/include/c++/11/bits/char_traits.h:441:7: note:   candidate expects 3 arguments, 2 provided
+In file included from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/basic_string.h: In instantiation of 'static void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_S_copy_chars(_CharT*, _Iterator, _Iterator) [with _Iterator = __gnu_cxx::__normal_iterator<std::vector<int>*, std::vector<std::vector<int> > >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]':
+/usr/include/c++/11/bits/basic_string.tcc:225:25:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator, std::forward_iterator_tag) [with _FwdIterator = __gnu_cxx::__normal_iterator<std::vector<int>*, std::vector<std::vector<int> > >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:255:23:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct_aux(_InIterator, _InIterator, std::__false_type) [with _InIterator = __gnu_cxx::__normal_iterator<std::vector<int>*, std::vector<std::vector<int> > >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:274:20:   required from 'void std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::_M_construct(_InIterator, _InIterator) [with _InIterator = __gnu_cxx::__normal_iterator<std::vector<int>*, std::vector<std::vector<int> > >; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/usr/include/c++/11/bits/basic_string.h:641:16:   required from 'std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(_InputIterator, _InputIterator, const _Alloc&) [with _InputIterator = __gnu_cxx::__normal_iterator<std::vector<int>*, std::vector<std::vector<int> > >; <template-parameter-2-2> = void; _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]'
+/testbed/include/fmt/ranges.h:465:33:   [ skipping 2 instantiation contexts, use -ftemplate-backtrace-limit=0 to disable ]
+/testbed/include/fmt/base.h:1380:29:   required from 'static void fmt::v10::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = fmt_ref_view<std::vector<std::vector<int> > >; Formatter = fmt::v10::formatter<fmt_ref_view<std::vector<std::vector<int> > >, char, void>; Context = fmt::v10::context; typename Context::parse_context_type = fmt::v10::basic_format_parse_context<char>]'
+/testbed/include/fmt/base.h:1361:19:   required from 'fmt::v10::detail::value<Context>::value(T&) [with T = fmt_ref_view<std::vector<std::vector<int> > >; Context = fmt::v10::context]'
+/testbed/include/fmt/base.h:1617:41:   required from 'constexpr fmt::v10::detail::value<Context> fmt::v10::detail::make_arg(T&) [with bool PACKED = true; Context = fmt::v10::context; T = fmt_ref_view<std::vector<std::vector<int> > >; typename std::enable_if<PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/base.h:2005:74:   required from 'constexpr fmt::v10::detail::format_arg_store<Context, NUM_ARGS, 0, DESC> fmt::v10::make_format_args(T& ...) [with Context = fmt::v10::context; T = {fmt_ref_view<std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > > >}; long unsigned int NUM_ARGS = 1; long unsigned int NUM_NAMED_ARGS = 0; long long unsigned int DESC = 15; typename std::enable_if<(NUM_NAMED_ARGS == 0), int>::type <anonymous> = 0]'
+/testbed/include/fmt/format.h:4366:44:   required from 'std::string fmt::v10::format(fmt::v10::format_string<T ...>, T&& ...) [with T = {fmt_ref_view<std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > > >&}; std::string = std::__cxx11::basic_string<char>; fmt::v10::format_string<T ...> = fmt::v10::basic_format_string<char, fmt_ref_view<std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > > >&>]'
+/testbed/test/ranges-test.cc:539:3:   required from here
+/usr/include/c++/11/bits/basic_string.h:387:32: error: no matching function for call to 'std::char_traits<char>::assign(char&, std::vector<int>&)'
+  387 |             traits_type::assign(*__p, *__k1); // These types are off.
+      |             ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+In file included from /usr/include/c++/11/string:40,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/streambuf:41,
+                 from /usr/include/c++/11/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/11/iterator:66,
+                 from /testbed/include/fmt/ranges.h:12,
+                 from /testbed/test/ranges-test.cc:8:
+/usr/include/c++/11/bits/char_traits.h:356:7: note: candidate: 'static constexpr void std::char_traits<char>::assign(std::char_traits<char>::char_type&, const char_type&)'
+  356 |       assign(char_type& __c1, const char_type& __c2) _GLIBCXX_NOEXCEPT
+      |       ^~~~~~
+/usr/include/c++/11/bits/char_traits.h:356:48: note:   no known conversion for argument 2 from 'std::vector<int>' to 'const char_type&' {aka 'const char&'}
+  356 |       assign(char_type& __c1, const char_type& __c2) _GLIBCXX_NOEXCEPT
+      |                               ~~~~~~~~~~~~~~~~~^~~~
+/usr/include/c++/11/bits/char_traits.h:441:7: note: candidate: 'static std::char_traits<char>::char_type* std::char_traits<char>::assign(std::char_traits<char>::char_type*, std::size_t, std::char_traits<char>::char_type)'
+  441 |       assign(char_type* __s, size_t __n, char_type __a)
+      |       ^~~~~~
+/usr/include/c++/11/bits/char_traits.h:441:7: note:   candidate expects 3 arguments, 2 provided
+gmake[3]: *** [test/CMakeFiles/ranges-test.dir/build.make:76: test/CMakeFiles/ranges-test.dir/ranges-test.cc.o] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:562: test/CMakeFiles/ranges-test.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:569: test/CMakeFiles/ranges-test.dir/rule] Error 2
+gmake: *** [Makefile:381: ranges-test] Error 2
++ echo '>>>>> Start Test Output'
++ ctest --test-dir build -V -R ranges-test
+>>>>> Start Test Output
+Internal ctest changing into directory: /testbed/build
+UpdateCTestConfiguration  from :/testbed/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/testbed/build/DartConfiguration.tcl
+Test project /testbed/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 13
+    Start 13: ranges-test
+
+13: Test command: /testbed/build/bin/ranges-test
+13: Test timeout computed to be: 10000000
+13: [==========] Running 34 tests from 2 test suites.
+13: [----------] Global test environment set-up.
+13: [----------] 33 tests from ranges_test
+13: [ RUN      ] ranges_test.format_array
+13: [       OK ] ranges_test.format_array (0 ms)
+13: [ RUN      ] ranges_test.format_2d_array
+13: [       OK ] ranges_test.format_2d_array (0 ms)
+13: [ RUN      ] ranges_test.format_array_of_literals
+13: [       OK ] ranges_test.format_array_of_literals (0 ms)
+13: [ RUN      ] ranges_test.format_vector
+13: [       OK ] ranges_test.format_vector (0 ms)
+13: [ RUN      ] ranges_test.format_nested_vector
+13: [       OK ] ranges_test.format_nested_vector (0 ms)
+13: [ RUN      ] ranges_test.to_string_vector
+13: [       OK ] ranges_test.to_string_vector (0 ms)
+13: [ RUN      ] ranges_test.format_map
+13: [       OK ] ranges_test.format_map (0 ms)
+13: [ RUN      ] ranges_test.format_set
+13: [       OK ] ranges_test.format_set (0 ms)
+13: [ RUN      ] ranges_test.format_flat_set
+13: [       OK ] ranges_test.format_flat_set (0 ms)
+13: [ RUN      ] ranges_test.format_adl_begin_end
+13: [       OK ] ranges_test.format_adl_begin_end (0 ms)
+13: [ RUN      ] ranges_test.format_pair
+13: [       OK ] ranges_test.format_pair (0 ms)
+13: [ RUN      ] ranges_test.format_tuple
+13: [       OK ] ranges_test.format_tuple (0 ms)
+13: [ RUN      ] ranges_test.tuple_parse_calls_element_parse
+13: [       OK ] ranges_test.tuple_parse_calls_element_parse (0 ms)
+13: [ RUN      ] ranges_test.format_struct
+13: [       OK ] ranges_test.format_struct (0 ms)
+13: [ RUN      ] ranges_test.format_to
+13: [       OK ] ranges_test.format_to (0 ms)
+13: [ RUN      ] ranges_test.disabled_range_formatting_of_path
+13: [       OK ] ranges_test.disabled_range_formatting_of_path (0 ms)
+13: [ RUN      ] ranges_test.range
+13: [       OK ] ranges_test.range (0 ms)
+13: [ RUN      ] ranges_test.enum_range
+13: [       OK ] ranges_test.enum_range (0 ms)
+13: [ RUN      ] ranges_test.unformattable_range
+13: [       OK ] ranges_test.unformattable_range (0 ms)
+13: [ RUN      ] ranges_test.join
+13: [       OK ] ranges_test.join (0 ms)
+13: [ RUN      ] ranges_test.join_bytes
+13: [       OK ] ranges_test.join_bytes (0 ms)
+13: [ RUN      ] ranges_test.join_tuple
+13: [       OK ] ranges_test.join_tuple (0 ms)
+13: [ RUN      ] ranges_test.join_initializer_list
+13: [       OK ] ranges_test.join_initializer_list (0 ms)
+13: [ RUN      ] ranges_test.join_sentinel
+13: [       OK ] ranges_test.join_sentinel (0 ms)
+13: [ RUN      ] ranges_test.join_range
+13: [       OK ] ranges_test.join_range (0 ms)
+13: [ RUN      ] ranges_test.format_join_adl_begin_end
+13: [       OK ] ranges_test.format_join_adl_begin_end (0 ms)
+13: [ RUN      ] ranges_test.is_printable
+13: [       OK ] ranges_test.is_printable (0 ms)
+13: [ RUN      ] ranges_test.escape
+13: [       OK ] ranges_test.escape (0 ms)
+13: [ RUN      ] ranges_test.range_of_range_of_mixed_const
+13: [       OK ] ranges_test.range_of_range_of_mixed_const (0 ms)
+13: [ RUN      ] ranges_test.vector_char
+13: [       OK ] ranges_test.vector_char (0 ms)
+13: [ RUN      ] ranges_test.container_adaptor
+13: [       OK ] ranges_test.container_adaptor (0 ms)
+13: [ RUN      ] ranges_test.format_as_tie
+13: [       OK ] ranges_test.format_as_tie (0 ms)
+13: [ RUN      ] ranges_test.lvalue_qualified_begin_end
+13: [       OK ] ranges_test.lvalue_qualified_begin_end (0 ms)
+13: [----------] 33 tests from ranges_test (0 ms total)
+13: 
+13: [----------] 1 test from ranges_odr_test
+13: [ RUN      ] ranges_odr_test.format_vector
+13: [       OK ] ranges_odr_test.format_vector (0 ms)
+13: [----------] 1 test from ranges_odr_test (0 ms total)
+13: 
+13: [----------] Global test environment tear-down
+13: [==========] 34 tests from 2 test suites ran. (0 ms total)
+13: [  PASSED  ] 34 tests.
+1/1 Test #13: ranges-test ......................   Passed    0.13 sec
+
+The following tests passed:
+	ranges-test
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.13 sec
++ sync
+>>>>> End Test Output
++ echo '>>>>> End Test Output'
++ git checkout dfe5b12c08dfa803fe5a275b380991df25f4b52d test/ranges-test.cc
+Updated 1 path from e1725f0d

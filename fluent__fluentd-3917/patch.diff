@@ -1,0 +1,28 @@
+diff --git a/lib/fluent/config/yaml_parser/loader.rb b/lib/fluent/config/yaml_parser/loader.rb
+index 22f32885..3c7b8cc7 100644
+--- a/lib/fluent/config/yaml_parser/loader.rb
++++ b/lib/fluent/config/yaml_parser/loader.rb
+@@ -16,6 +16,7 @@
+ 
+ require 'psych'
+ require 'json'
++require 'pathname'
+ require 'fluent/config/error'
+ require 'fluent/config/yaml_parser/fluent_value'
+ 
+@@ -44,7 +45,14 @@ module Fluent
+           visitor = Visitor.new(scanner, class_loader)
+ 
+           visitor._register_domain(INCLUDE_TAG) do |_, val|
+-            load(path.parent.join(val))
++            pattern = path.parent.join(val)
++            if val =~ /[*?\[\]{}]/
++              Pathname.glob(pattern).sort.map do |f|
++                load(f)
++              end
++            else
++              load(pattern)
++            end
+           end
+ 
+           visitor._register_domain(FLUENT_JSON_TAG) do |_, val|

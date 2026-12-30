@@ -1,0 +1,63 @@
+2026-02-08 18:13:58,075 - INFO - Creating container for redis__redis-12472...
+2026-02-08 18:14:02,159 - INFO - Container for redis__redis-12472 created: ab209a6d78eac2b9596d2e67bf6232837d0fddb43463b776b36969d753081b7d
+2026-02-08 18:14:02,752 - INFO - Container for redis__redis-12472 started: ab209a6d78eac2b9596d2e67bf6232837d0fddb43463b776b36969d753081b7d
+2026-02-08 18:14:02,752 - INFO - Intermediate patch for redis__redis-12472 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/redis__redis-12472/patch.diff, now applying to container...
+2026-02-08 18:14:02,881 - INFO - >>>>> Applied Patch:
+Checking patch src/acl.c...
+Applied patch src/acl.c cleanly.
+
+2026-02-08 18:14:03,183 - INFO - Git diff before:
+diff --git a/src/acl.c b/src/acl.c
+index 0bffbe970..1d76823a6 100644
+--- a/src/acl.c
++++ b/src/acl.c
+@@ -580,6 +580,7 @@ void ACLSelectorRemoveCommandRule(aclSelector *selector, sds new_rule) {
+                 /* Copy the remaining rules starting at the next rule to replace the rule to be
+                  * deleted, including the terminating NULL character. */
+                 memmove(copy_position, copy_end, strlen(copy_end) + 1);
++                existing_rule = copy_position; continue;
+             }
+         }
+         existing_rule = copy_end;
+@@ -594,8 +595,8 @@ void ACLSelectorRemoveCommandRule(aclSelector *selector, sds new_rule) {
+ void ACLUpdateCommandRules(aclSelector *selector, const char *rule, int allow) {
+     sds new_rule = sdsnew(rule);
+     sdstolower(new_rule);
+-
+     ACLSelectorRemoveCommandRule(selector, new_rule);
++
+     if (sdslen(selector->command_rules)) selector->command_rules = sdscat(selector->command_rules, " ");
+     selector->command_rules = sdscatfmt(selector->command_rules, allow ? "+%S" : "-%S", new_rule);
+     sdsfree(new_rule);
+2026-02-08 18:14:03,183 - INFO - Eval script for redis__redis-12472 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/redis__redis-12472/eval.sh; copying to container...
+2026-02-08 18:16:42,435 - INFO - Test runtime: 159.20 seconds
+2026-02-08 18:16:42,435 - INFO - Test output for redis__redis-12472 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/redis__redis-12472/test_output.txt
+2026-02-08 18:16:42,479 - INFO - Git diff after:
+diff --git a/src/acl.c b/src/acl.c
+index 0bffbe970..1d76823a6 100644
+--- a/src/acl.c
++++ b/src/acl.c
+@@ -580,6 +580,7 @@ void ACLSelectorRemoveCommandRule(aclSelector *selector, sds new_rule) {
+                 /* Copy the remaining rules starting at the next rule to replace the rule to be
+                  * deleted, including the terminating NULL character. */
+                 memmove(copy_position, copy_end, strlen(copy_end) + 1);
++                existing_rule = copy_position; continue;
+             }
+         }
+         existing_rule = copy_end;
+@@ -594,8 +595,8 @@ void ACLSelectorRemoveCommandRule(aclSelector *selector, sds new_rule) {
+ void ACLUpdateCommandRules(aclSelector *selector, const char *rule, int allow) {
+     sds new_rule = sdsnew(rule);
+     sdstolower(new_rule);
+-
+     ACLSelectorRemoveCommandRule(selector, new_rule);
++
+     if (sdslen(selector->command_rules)) selector->command_rules = sdscat(selector->command_rules, " ");
+     selector->command_rules = sdscatfmt(selector->command_rules, allow ? "+%S" : "-%S", new_rule);
+     sdsfree(new_rule);
+2026-02-08 18:16:42,479 - INFO - Grading answer for redis__redis-12472...
+2026-02-08 18:16:42,480 - INFO - report: {'redis__redis-12472': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['ACL GETUSER provides correct results'], 'failure': []}, 'PASS_TO_PASS': {'success': ['ACL GETUSER is able to translate back command permissions', 'ACL GETUSER provides reasonable results'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for redis__redis-12472: resolved: True
+2026-02-08 18:16:42,480 - INFO - Attempting to stop container sweb.eval.redis__redis-12472.mini-v2-final-gemini-3-pro...
+2026-02-08 18:17:01,035 - INFO - Attempting to remove container sweb.eval.redis__redis-12472.mini-v2-final-gemini-3-pro...
+2026-02-08 18:17:01,891 - INFO - Container sweb.eval.redis__redis-12472.mini-v2-final-gemini-3-pro removed.

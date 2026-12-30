@@ -1,0 +1,204 @@
+diff --git a/axum/src/routing/mod.rs b/axum/src/routing/mod.rs
+index df9f8340..b4463fe7 100644
+--- a/axum/src/routing/mod.rs
++++ b/axum/src/routing/mod.rs
+@@ -4,12 +4,12 @@ use self::{future::RouteFuture, not_found::NotFound};
+ use crate::{
+     body::{boxed, Body, Bytes, HttpBody},
+     extract::connect_info::IntoMakeServiceWithConnectInfo,
+-    response::{IntoResponse, Redirect, Response},
++    response::{Response},
+     routing::strip_prefix::StripPrefix,
+     util::try_downcast,
+     BoxError,
+ };
+-use http::{Request, Uri};
++use http::Request;
+ use matchit::MatchError;
+ use std::{
+     borrow::Cow,
+@@ -499,46 +499,17 @@ where
+ 
+         match self.node.at(&path) {
+             Ok(match_) => self.call_route(match_, req),
+-            Err(err) => {
++            Err(_) => {
+                 let mut fallback = match &self.fallback {
+                     Fallback::Default(inner) => inner.clone(),
+                     Fallback::Custom(inner) => inner.clone(),
+                 };
+-
+-                let new_uri = match err {
+-                    MatchError::MissingTrailingSlash => {
+-                        replace_path(req.uri(), &format!("{}/", &path))
+-                    }
+-                    MatchError::ExtraTrailingSlash => {
+-                        replace_path(req.uri(), path.strip_suffix('/').unwrap())
+-                    }
+-                    MatchError::NotFound => None,
+-                };
+-
+-                if let Some(new_uri) = new_uri {
+-                    RouteFuture::from_response(
+-                        Redirect::permanent(&new_uri.to_string()).into_response(),
+-                    )
+-                } else {
+-                    fallback.call(req)
+-                }
++                fallback.call(req)
+             }
+         }
+     }
+ }
+ 
+-fn replace_path(uri: &Uri, new_path: &str) -> Option<Uri> {
+-    let mut new_path_and_query = new_path.to_owned();
+-    if let Some(query) = uri.query() {
+-        new_path_and_query.push('?');
+-        new_path_and_query.push_str(query);
+-    }
+-
+-    let mut parts = uri.clone().into_parts();
+-    parts.path_and_query = Some(new_path_and_query.parse().unwrap());
+-
+-    Uri::from_parts(parts).ok()
+-}
+ 
+ /// Wrapper around `matchit::Router` that supports merging two `Router`s.
+ #[derive(Clone, Default)]
+@@ -646,13 +617,3 @@ fn traits() {
+     assert_send::<Router<()>>();
+ }
+ 
+-// https://github.com/tokio-rs/axum/issues/1122
+-#[test]
+-fn test_replace_trailing_slash() {
+-    let uri = "api.ipify.org:80".parse::<Uri>().unwrap();
+-    assert!(uri.scheme().is_none());
+-    assert_eq!(uri.authority(), Some(&"api.ipify.org:80".parse().unwrap()));
+-    assert!(uri.path_and_query().is_none());
+-
+-    replace_path(&uri, "/foo");
+-}
+diff --git a/axum/src/routing/route.rs b/axum/src/routing/route.rs
+index 53fbad46..af6d7612 100644
+--- a/axum/src/routing/route.rs
++++ b/axum/src/routing/route.rs
+@@ -95,9 +95,6 @@ pin_project! {
+                 Request<B>,
+             >,
+         },
+-        Response {
+-            response: Option<Response>,
+-        }
+     }
+ }
+ 
+@@ -112,15 +109,6 @@ impl<B, E> RouteFuture<B, E> {
+         }
+     }
+ 
+-    pub(super) fn from_response(response: Response) -> Self {
+-        Self {
+-            kind: RouteFutureKind::Response {
+-                response: Some(response),
+-            },
+-            strip_body: false,
+-            allow_header: None,
+-        }
+-    }
+ 
+     pub(crate) fn strip_body(mut self, strip_body: bool) -> Self {
+         self.strip_body = strip_body;
+@@ -152,9 +140,6 @@ where
+                 Poll::Ready(Err(err)) => return Poll::Ready(Err(err)),
+                 Poll::Pending => return Poll::Pending,
+             },
+-            RouteFutureKindProj::Response { response } => {
+-                response.take().expect("future polled after completion")
+-            }
+         };
+ 
+         if res
+diff --git a/axum/src/routing/tests/mod.rs b/axum/src/routing/tests/mod.rs
+index b253bc52..98716ee5 100644
+--- a/axum/src/routing/tests/mod.rs
++++ b/axum/src/routing/tests/mod.rs
+@@ -322,12 +322,10 @@ async fn with_trailing_slash() {
+     let client = TestClient::new(app);
+ 
+     let res = client.get("/foo/").send().await;
+-    assert_eq!(res.status(), StatusCode::PERMANENT_REDIRECT);
+-    assert_eq!(res.headers().get("location").unwrap(), "/foo");
++    assert_eq!(res.status(), StatusCode::NOT_FOUND);
+ 
+     let res = client.get("/foo/?bar=baz").send().await;
+-    assert_eq!(res.status(), StatusCode::PERMANENT_REDIRECT);
+-    assert_eq!(res.headers().get("location").unwrap(), "/foo?bar=baz");
++    assert_eq!(res.status(), StatusCode::NOT_FOUND);
+ }
+ 
+ #[tokio::test]
+@@ -337,12 +335,10 @@ async fn without_trailing_slash() {
+     let client = TestClient::new(app);
+ 
+     let res = client.get("/foo").send().await;
+-    assert_eq!(res.status(), StatusCode::PERMANENT_REDIRECT);
+-    assert_eq!(res.headers().get("location").unwrap(), "/foo/");
++    assert_eq!(res.status(), StatusCode::NOT_FOUND);
+ 
+     let res = client.get("/foo?bar=baz").send().await;
+-    assert_eq!(res.status(), StatusCode::PERMANENT_REDIRECT);
+-    assert_eq!(res.headers().get("location").unwrap(), "/foo/?bar=baz");
++    assert_eq!(res.status(), StatusCode::NOT_FOUND);
+ }
+ 
+ #[tokio::test]
+@@ -371,8 +367,7 @@ async fn with_trailing_slash_post() {
+ 
+     // `TestClient` automatically follows redirects
+     let res = client.post("/foo/").send().await;
+-    assert_eq!(res.status(), StatusCode::PERMANENT_REDIRECT);
+-    assert_eq!(res.headers().get("location").unwrap(), "/foo");
++    assert_eq!(res.status(), StatusCode::NOT_FOUND);
+ }
+ 
+ // for https://github.com/tokio-rs/axum/issues/681
+@@ -383,8 +378,7 @@ async fn without_trailing_slash_post() {
+     let client = TestClient::new(app);
+ 
+     let res = client.post("/foo").send().await;
+-    assert_eq!(res.status(), StatusCode::PERMANENT_REDIRECT);
+-    assert_eq!(res.headers().get("location").unwrap(), "/foo/");
++    assert_eq!(res.status(), StatusCode::NOT_FOUND);
+ }
+ 
+ // for https://github.com/tokio-rs/axum/issues/420
+@@ -414,8 +408,7 @@ async fn wildcard_with_trailing_slash() {
+         )
+         .await
+         .unwrap();
+-    assert_eq!(res.status(), StatusCode::PERMANENT_REDIRECT);
+-    assert_eq!(res.headers()["location"], "/user1/repo1/tree/");
++    assert_eq!(res.status(), StatusCode::NOT_FOUND);
+ 
+     // check that the params are deserialized correctly
+     let client = TestClient::new(app);
+diff --git a/axum/src/routing/tests/nest.rs b/axum/src/routing/tests/nest.rs
+index 31149c94..dd877b22 100644
+--- a/axum/src/routing/tests/nest.rs
++++ b/axum/src/routing/tests/nest.rs
+@@ -397,12 +397,7 @@ macro_rules! nested_route_test {
+             let client = TestClient::new(app);
+             let res = client.get($expected_path).send().await;
+             if $opaque_redirect {
+-                assert_eq!(res.status(), StatusCode::PERMANENT_REDIRECT, "opaque");
+-
+-                let location = res.headers()[http::header::LOCATION].to_str().unwrap();
+-                let res = client.get(location).send().await;
+-                assert_eq!(res.status(), StatusCode::OK, "opaque with redirect");
+-                assert_eq!(res.text().await, location);
++                assert_eq!(res.status(), StatusCode::NOT_FOUND, "opaque");
+             } else {
+                 assert_eq!(res.status(), StatusCode::OK, "opaque");
+                 assert_eq!(res.text().await, matched_path);

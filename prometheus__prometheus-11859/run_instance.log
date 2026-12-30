@@ -1,0 +1,77 @@
+2026-02-08 18:11:53,636 - INFO - Creating container for prometheus__prometheus-11859...
+2026-02-08 18:12:01,148 - INFO - Container for prometheus__prometheus-11859 created: c60c6889da9ce57f5ccf02120d5e7faf10cf8ab4c18980b797bd64afb6d386d3
+2026-02-08 18:12:02,746 - INFO - Container for prometheus__prometheus-11859 started: c60c6889da9ce57f5ccf02120d5e7faf10cf8ab4c18980b797bd64afb6d386d3
+2026-02-08 18:12:02,746 - INFO - Intermediate patch for prometheus__prometheus-11859 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/prometheus__prometheus-11859/patch.diff, now applying to container...
+2026-02-08 18:12:09,327 - INFO - >>>>> Applied Patch:
+Checking patch tsdb/head_wal.go...
+Applied patch tsdb/head_wal.go cleanly.
+
+2026-02-08 18:12:11,844 - INFO - Git diff before:
+diff --git a/tsdb/head_wal.go b/tsdb/head_wal.go
+index f2ef4c1e0..2cbe61fcd 100644
+--- a/tsdb/head_wal.go
++++ b/tsdb/head_wal.go
+@@ -1281,6 +1281,7 @@ func LastChunkSnapshot(dir string) (string, int, int, error) {
+ 	}
+ 	maxIdx, maxOffset := -1, -1
+ 	maxFileName := ""
++	var maxModTime time.Time
+ 	for i := 0; i < len(files); i++ {
+ 		fi := files[i]
+ 
+@@ -1307,9 +1308,15 @@ func LastChunkSnapshot(dir string) (string, int, int, error) {
+ 			continue
+ 		}
+ 
+-		if idx > maxIdx || (idx == maxIdx && offset > maxOffset) {
++		finfo, err := fi.Info()
++		if err != nil {
++			continue
++		}
++
++		if maxFileName == "" || finfo.ModTime().After(maxModTime) || (finfo.ModTime().Equal(maxModTime) && (idx > maxIdx || (idx == maxIdx && offset > maxOffset))) {
+ 			maxIdx, maxOffset = idx, offset
+ 			maxFileName = filepath.Join(dir, fi.Name())
++			maxModTime = finfo.ModTime()
+ 		}
+ 	}
+ 	if maxFileName == "" {
+2026-02-08 18:12:11,844 - INFO - Eval script for prometheus__prometheus-11859 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/prometheus__prometheus-11859/eval.sh; copying to container...
+2026-02-08 18:13:33,754 - INFO - Test runtime: 81.87 seconds
+2026-02-08 18:13:33,754 - INFO - Test output for prometheus__prometheus-11859 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/prometheus__prometheus-11859/test_output.txt
+2026-02-08 18:13:33,807 - INFO - Git diff after:
+diff --git a/tsdb/head_wal.go b/tsdb/head_wal.go
+index f2ef4c1e0..2cbe61fcd 100644
+--- a/tsdb/head_wal.go
++++ b/tsdb/head_wal.go
+@@ -1281,6 +1281,7 @@ func LastChunkSnapshot(dir string) (string, int, int, error) {
+ 	}
+ 	maxIdx, maxOffset := -1, -1
+ 	maxFileName := ""
++	var maxModTime time.Time
+ 	for i := 0; i < len(files); i++ {
+ 		fi := files[i]
+ 
+@@ -1307,9 +1308,15 @@ func LastChunkSnapshot(dir string) (string, int, int, error) {
+ 			continue
+ 		}
+ 
+-		if idx > maxIdx || (idx == maxIdx && offset > maxOffset) {
++		finfo, err := fi.Info()
++		if err != nil {
++			continue
++		}
++
++		if maxFileName == "" || finfo.ModTime().After(maxModTime) || (finfo.ModTime().Equal(maxModTime) && (idx > maxIdx || (idx == maxIdx && offset > maxOffset))) {
+ 			maxIdx, maxOffset = idx, offset
+ 			maxFileName = filepath.Join(dir, fi.Name())
++			maxModTime = finfo.ModTime()
+ 		}
+ 	}
+ 	if maxFileName == "" {
+2026-02-08 18:13:33,807 - INFO - Grading answer for prometheus__prometheus-11859...
+2026-02-08 18:13:33,807 - INFO - report: {'prometheus__prometheus-11859': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['TestSnapshotAheadOfWALError']}, 'PASS_TO_PASS': {'success': ['TestSnapshotError'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for prometheus__prometheus-11859: resolved: False
+2026-02-08 18:13:33,807 - INFO - Attempting to stop container sweb.eval.prometheus__prometheus-11859.mini-v2-final-gemini-3-pro...
+2026-02-08 18:13:55,048 - INFO - Attempting to remove container sweb.eval.prometheus__prometheus-11859.mini-v2-final-gemini-3-pro...
+2026-02-08 18:13:58,055 - INFO - Container sweb.eval.prometheus__prometheus-11859.mini-v2-final-gemini-3-pro removed.

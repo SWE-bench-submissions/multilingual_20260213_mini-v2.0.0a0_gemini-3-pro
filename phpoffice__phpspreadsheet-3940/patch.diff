@@ -1,0 +1,60 @@
+diff --git a/src/PhpSpreadsheet/ReferenceHelper.php b/src/PhpSpreadsheet/ReferenceHelper.php
+index c12f6dea9..a20c54481 100644
+--- a/src/PhpSpreadsheet/ReferenceHelper.php
++++ b/src/PhpSpreadsheet/ReferenceHelper.php
+@@ -426,15 +426,15 @@ class ReferenceHelper
+             $cell = $worksheet->getCell($coordinate);
+             $cellIndex = Coordinate::columnIndexFromString($cell->getColumn());
+ 
+-            if ($cellIndex - 1 + $numberOfColumns < 0) {
+-                continue;
+-            }
+-
+-            // New coordinate
+-            $newCoordinate = Coordinate::stringFromColumnIndex($cellIndex + $numberOfColumns) . ($cell->getRow() + $numberOfRows);
+-
+             // Should the cell be updated? Move value and cellXf index from one cell to another.
+             if (($cellIndex >= $beforeColumn) && ($cell->getRow() >= $beforeRow)) {
++                if ($cellIndex - 1 + $numberOfColumns < 0) {
++                    continue;
++                }
++
++                // New coordinate
++                $newCoordinate = Coordinate::stringFromColumnIndex($cellIndex + $numberOfColumns) . ($cell->getRow() + $numberOfRows);
++
+                 // Update cell styles
+                 $worksheet->getCell($newCoordinate)->setXfIndex($cell->getXfIndex());
+ 
+@@ -457,6 +457,32 @@ class ReferenceHelper
+                     // Formula should be adjusted
+                     $cell->setValue($this->updateFormulaReferences($cell->getValue(), $beforeCellAddress, $numberOfColumns, $numberOfRows, $worksheet->getTitle(), true));
+                 }
++
++                if ($remove) {
++                    if ($numberOfColumns < 0 && $cellIndex >= ($beforeColumn + $numberOfColumns) && $cellIndex < $beforeColumn && $cell->getRow() >= $beforeRow) {
++                        $sourceColIndex = $cellIndex - $numberOfColumns;
++                        $sourceRowIndex = $cell->getRow() - $numberOfRows;
++
++                        if ($sourceColIndex > 0) {
++                            $sourceCoordinate = Coordinate::stringFromColumnIndex($sourceColIndex) . $sourceRowIndex;
++                            if (!$worksheet->getCellCollection()->has($sourceCoordinate)) {
++                                $worksheet->getCellCollection()->delete($coordinate);
++                            }
++                        }
++                    }
++
++                    if ($numberOfRows < 0 && $cell->getRow() >= ($beforeRow + $numberOfRows) && $cell->getRow() < $beforeRow && $cellIndex >= $beforeColumn) {
++                         $sourceColIndex = $cellIndex - $numberOfColumns;
++                         $sourceRowIndex = $cell->getRow() - $numberOfRows;
++
++                         if ($sourceColIndex > 0) {
++                             $sourceCoordinate = Coordinate::stringFromColumnIndex($sourceColIndex) . $sourceRowIndex;
++                             if (!$worksheet->getCellCollection()->has($sourceCoordinate)) {
++                                 $worksheet->getCellCollection()->delete($coordinate);
++                             }
++                         }
++                    }
++                }
+             }
+         }
+ 

@@ -1,0 +1,29 @@
+diff --git a/lucene/queries/src/java/org/apache/lucene/queries/intervals/IntervalBuilder.java b/lucene/queries/src/java/org/apache/lucene/queries/intervals/IntervalBuilder.java
+index b6e1727616c..d1a47815636 100644
+--- a/lucene/queries/src/java/org/apache/lucene/queries/intervals/IntervalBuilder.java
++++ b/lucene/queries/src/java/org/apache/lucene/queries/intervals/IntervalBuilder.java
+@@ -267,19 +267,21 @@ final class IntervalBuilder {
+               return 0;
+             }
+ 
++            int doc = -1;
++
+             @Override
+             public int docID() {
+-              return NO_MORE_DOCS;
++              return doc;
+             }
+ 
+             @Override
+             public int nextDoc() {
+-              return NO_MORE_DOCS;
++              return doc = NO_MORE_DOCS;
+             }
+ 
+             @Override
+             public int advance(int target) {
+-              return NO_MORE_DOCS;
++              return doc = NO_MORE_DOCS;
+             }
+ 
+             @Override

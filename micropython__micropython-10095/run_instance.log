@@ -1,0 +1,94 @@
+2026-02-08 18:07:06,246 - INFO - Creating container for micropython__micropython-10095...
+2026-02-08 18:07:08,267 - INFO - Container for micropython__micropython-10095 created: de3b592ce70c01dc8fbbf8a97e81b943f763a6e5a81cfb7e526967e1f8f7f62e
+2026-02-08 18:07:10,059 - INFO - Container for micropython__micropython-10095 started: de3b592ce70c01dc8fbbf8a97e81b943f763a6e5a81cfb7e526967e1f8f7f62e
+2026-02-08 18:07:10,059 - INFO - Intermediate patch for micropython__micropython-10095 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/micropython__micropython-10095/patch.diff, now applying to container...
+2026-02-08 18:07:10,267 - INFO - >>>>> Applied Patch:
+Checking patch py/bc.c...
+Applied patch py/bc.c cleanly.
+
+2026-02-08 18:07:14,175 - INFO - Git diff before:
+diff --git a/mpy-cross/main.c b/mpy-cross/main.c
+index fd326439f..23d818ea7 100644
+--- a/mpy-cross/main.c
++++ b/mpy-cross/main.c
+@@ -334,7 +334,7 @@ int main(int argc, char **argv) {
+     return main_(argc, argv);
+ }
+ 
+-uint mp_import_stat(const char *path) {
++mp_import_stat_t mp_import_stat(const char *path) {
+     (void)path;
+     return MP_IMPORT_STAT_NO_EXIST;
+ }
+diff --git a/py/bc.c b/py/bc.c
+index e002bca26..1fe8ecb00 100644
+--- a/py/bc.c
++++ b/py/bc.c
+@@ -229,6 +229,10 @@ STATIC void mp_setup_code_state_helper(mp_code_state_t *code_state, size_t n_arg
+                     MP_ERROR_TEXT("unexpected keyword argument '%q'"), MP_OBJ_QSTR_VALUE(wanted_arg_name));
+                 #endif
+             }
++            if (mp_map_lookup(mp_obj_dict_get_map(dict), kwargs[2 * i], MP_MAP_LOOKUP) != NULL) {
++                mp_raise_msg_varg(&mp_type_TypeError,
++                    MP_ERROR_TEXT("function got multiple values for argument '%q'"), MP_OBJ_QSTR_VALUE(wanted_arg_name));
++            }
+             mp_obj_dict_store(dict, kwargs[2 * i], kwargs[2 * i + 1]);
+         continue2:;
+         }
+2026-02-08 18:07:14,206 - INFO - Eval script for micropython__micropython-10095 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/micropython__micropython-10095/eval.sh; copying to container...
+2026-02-08 18:07:28,908 - INFO - Test runtime: 14.66 seconds
+2026-02-08 18:07:28,908 - INFO - Test output for micropython__micropython-10095 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/micropython__micropython-10095/test_output.txt
+2026-02-08 18:07:28,966 - INFO - Git diff after:
+diff --git a/mpy-cross/main.c b/mpy-cross/main.c
+index fd326439f..23d818ea7 100644
+--- a/mpy-cross/main.c
++++ b/mpy-cross/main.c
+@@ -334,7 +334,7 @@ int main(int argc, char **argv) {
+     return main_(argc, argv);
+ }
+ 
+-uint mp_import_stat(const char *path) {
++mp_import_stat_t mp_import_stat(const char *path) {
+     (void)path;
+     return MP_IMPORT_STAT_NO_EXIST;
+ }
+diff --git a/py/bc.c b/py/bc.c
+index e002bca26..1fe8ecb00 100644
+--- a/py/bc.c
++++ b/py/bc.c
+@@ -229,6 +229,10 @@ STATIC void mp_setup_code_state_helper(mp_code_state_t *code_state, size_t n_arg
+                     MP_ERROR_TEXT("unexpected keyword argument '%q'"), MP_OBJ_QSTR_VALUE(wanted_arg_name));
+                 #endif
+             }
++            if (mp_map_lookup(mp_obj_dict_get_map(dict), kwargs[2 * i], MP_MAP_LOOKUP) != NULL) {
++                mp_raise_msg_varg(&mp_type_TypeError,
++                    MP_ERROR_TEXT("function got multiple values for argument '%q'"), MP_OBJ_QSTR_VALUE(wanted_arg_name));
++            }
+             mp_obj_dict_store(dict, kwargs[2 * i], kwargs[2 * i + 1]);
+         continue2:;
+         }
+diff --git a/tests/basics/fun_calldblstar.py b/tests/basics/fun_calldblstar.py
+index 4a503698f..0308f42bd 100644
+--- a/tests/basics/fun_calldblstar.py
++++ b/tests/basics/fun_calldblstar.py
+@@ -20,3 +20,13 @@ class A:
+ a = A()
+ a.f(1, **{'b':2})
+ a.f(1, **{'b':val for val in range(1)})
++
++# test for duplicate keys in **kwargs not allowed
++
++def f1(**kwargs):
++    print(kwargs)
++
++try:
++    f1(**{'a': 1, 'b': 2}, **{'b': 3, 'c': 4})
++except TypeError:
++    print('TypeError')
+2026-02-08 18:07:28,966 - INFO - Git diff changed after running eval script
+2026-02-08 18:07:28,966 - INFO - Grading answer for micropython__micropython-10095...
+2026-02-08 18:07:28,966 - INFO - report: {'micropython__micropython-10095': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['basics/fun_calldblstar.py'], 'failure': []}, 'PASS_TO_PASS': {'success': ['basics/fun_defargs.py', 'basics/fun1.py', 'basics/fun_defargs2.py', 'basics/fun2.py', 'basics/fun_error.py', 'basics/fun3.py', 'basics/fun_error2.py', 'basics/fun_annotations.py', 'basics/fun_globals.py', 'basics/fun_kwargs.py', 'basics/fun_calldblstar2.py', 'basics/fun_kwonly.py', 'basics/fun_calldblstar3.py', 'basics/fun_kwonlydef.py', 'basics/fun_calldblstar4.py', 'basics/fun_kwvarargs.py', 'basics/fun_callstar.py', 'basics/fun_largestate.py', 'basics/fun_callstardblstar.py', 'basics/fun_name.py', 'basics/fun_str.py', 'basics/fun_varargs.py'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for micropython__micropython-10095: resolved: True
+2026-02-08 18:07:28,966 - INFO - Attempting to stop container sweb.eval.micropython__micropython-10095.mini-v2-final-gemini-3-pro...
+2026-02-08 18:07:45,008 - INFO - Attempting to remove container sweb.eval.micropython__micropython-10095.mini-v2-final-gemini-3-pro...
+2026-02-08 18:07:45,526 - INFO - Container sweb.eval.micropython__micropython-10095.mini-v2-final-gemini-3-pro removed.

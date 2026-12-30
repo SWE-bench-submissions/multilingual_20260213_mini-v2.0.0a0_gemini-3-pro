@@ -1,0 +1,39 @@
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 2d9c5e1..f404375 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -17,6 +17,7 @@ import platform from '../platform/index.js';
+ import fromDataURI from '../helpers/fromDataURI.js';
+ import stream from 'stream';
+ import AxiosHeaders from '../core/AxiosHeaders.js';
++import FormData from '../env/classes/FormData.js';
+ import AxiosTransformStream from '../helpers/AxiosTransformStream.js';
+ import EventEmitter from 'events';
+ import ZlibHeaderTransformStream from '../helpers/ZlibHeaderTransformStream.js';
+@@ -246,7 +247,25 @@ export default isHttpAdapterSupported && function httpAdapter(config) {
+     // support for https://www.npmjs.com/package/form-data api
+     if (utils.isFormData(data) && utils.isFunction(data.getHeaders)) {
+       headers.set(data.getHeaders());
+-    } else if (data && !utils.isStream(data)) {
++    } else if (utils.isFormData(data) && utils.isFunction(data.entries)) {
++      const formData = new FormData();
++      for (const [name, value] of data) {
++        if (utils.isString(value) || typeof value === 'number' || typeof value === 'boolean') {
++          formData.append(name, value);
++        } else {
++          formData.append(
++            name,
++            (typeof Blob !== 'undefined' && value instanceof Blob && stream.Readable.fromWeb) ?
++              stream.Readable.fromWeb(value.stream()) : value,
++            (typeof Blob !== 'undefined' && value instanceof Blob) ? { name: value.name, filename: value.name, contentType: value.type } : null
++          );
++        }
++      }
++      data = formData;
++      headers.set(data.getHeaders());
++    }
++
++    if (data && !utils.isStream(data)) {
+       if (Buffer.isBuffer(data)) {
+         // Nothing to do...
+       } else if (utils.isArrayBuffer(data)) {

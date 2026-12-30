@@ -1,0 +1,191 @@
+2026-02-08 18:07:18,309 - INFO - Creating container for mrdoob__three.js-26589...
+2026-02-08 18:07:22,810 - INFO - Container for mrdoob__three.js-26589 created: c73ff325db28647efb7576eba431ecc055d1dfe61010d1121cdff0b5e543e963
+2026-02-08 18:07:25,912 - INFO - Container for mrdoob__three.js-26589 started: c73ff325db28647efb7576eba431ecc055d1dfe61010d1121cdff0b5e543e963
+2026-02-08 18:07:25,912 - INFO - Intermediate patch for mrdoob__three.js-26589 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/mrdoob__three.js-26589/patch.diff, now applying to container...
+2026-02-08 18:07:27,925 - INFO - >>>>> Applied Patch:
+Checking patch src/objects/Line.js...
+Checking patch src/objects/Mesh.js...
+Checking patch src/objects/Points.js...
+Checking patch src/objects/Sprite.js...
+Applied patch src/objects/Line.js cleanly.
+Applied patch src/objects/Mesh.js cleanly.
+Applied patch src/objects/Points.js cleanly.
+Applied patch src/objects/Sprite.js cleanly.
+
+2026-02-08 18:07:35,051 - INFO - Git diff before:
+diff --git a/src/objects/Line.js b/src/objects/Line.js
+index e359bcfb29..5bacc1b645 100644
+--- a/src/objects/Line.js
++++ b/src/objects/Line.js
+@@ -34,7 +34,15 @@ class Line extends Object3D {
+ 
+ 		super.copy( source, recursive );
+ 
+-		this.material = source.material;
++		if ( Array.isArray( source.material ) ) {
++
++			this.material = source.material.slice();
++
++		} else {
++
++			this.material = source.material;
++
++		}
+ 		this.geometry = source.geometry;
+ 
+ 		return this;
+diff --git a/src/objects/Mesh.js b/src/objects/Mesh.js
+index 03f5290243..24fa53800d 100644
+--- a/src/objects/Mesh.js
++++ b/src/objects/Mesh.js
+@@ -65,7 +65,15 @@ class Mesh extends Object3D {
+ 
+ 		}
+ 
+-		this.material = source.material;
++		if ( Array.isArray( source.material ) ) {
++
++			this.material = source.material.slice();
++
++		} else {
++
++			this.material = source.material;
++
++		}
+ 		this.geometry = source.geometry;
+ 
+ 		return this;
+diff --git a/src/objects/Points.js b/src/objects/Points.js
+index 8da688140b..3f615fc0ca 100644
+--- a/src/objects/Points.js
++++ b/src/objects/Points.js
+@@ -32,7 +32,15 @@ class Points extends Object3D {
+ 
+ 		super.copy( source, recursive );
+ 
+-		this.material = source.material;
++		if ( Array.isArray( source.material ) ) {
++
++			this.material = source.material.slice();
++
++		} else {
++
++			this.material = source.material;
++
++		}
+ 		this.geometry = source.geometry;
+ 
+ 		return this;
+diff --git a/src/objects/Sprite.js b/src/objects/Sprite.js
+index 31e797811f..7a072562e2 100644
+--- a/src/objects/Sprite.js
++++ b/src/objects/Sprite.js
+@@ -143,7 +143,15 @@ class Sprite extends Object3D {
+ 
+ 		if ( source.center !== undefined ) this.center.copy( source.center );
+ 
+-		this.material = source.material;
++		if ( Array.isArray( source.material ) ) {
++
++			this.material = source.material.slice();
++
++		} else {
++
++			this.material = source.material;
++
++		}
+ 
+ 		return this;
+2026-02-08 18:07:35,051 - INFO - Eval script for mrdoob__three.js-26589 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/mrdoob__three.js-26589/eval.sh; copying to container...
+2026-02-08 18:07:39,563 - INFO - Test runtime: 4.47 seconds
+2026-02-08 18:07:39,564 - INFO - Test output for mrdoob__three.js-26589 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/mrdoob__three.js-26589/test_output.txt
+2026-02-08 18:07:39,611 - INFO - Git diff after:
+diff --git a/src/objects/Line.js b/src/objects/Line.js
+index e359bcfb29..5bacc1b645 100644
+--- a/src/objects/Line.js
++++ b/src/objects/Line.js
+@@ -34,7 +34,15 @@ class Line extends Object3D {
+ 
+ 		super.copy( source, recursive );
+ 
+-		this.material = source.material;
++		if ( Array.isArray( source.material ) ) {
++
++			this.material = source.material.slice();
++
++		} else {
++
++			this.material = source.material;
++
++		}
+ 		this.geometry = source.geometry;
+ 
+ 		return this;
+diff --git a/src/objects/Mesh.js b/src/objects/Mesh.js
+index 03f5290243..24fa53800d 100644
+--- a/src/objects/Mesh.js
++++ b/src/objects/Mesh.js
+@@ -65,7 +65,15 @@ class Mesh extends Object3D {
+ 
+ 		}
+ 
+-		this.material = source.material;
++		if ( Array.isArray( source.material ) ) {
++
++			this.material = source.material.slice();
++
++		} else {
++
++			this.material = source.material;
++
++		}
+ 		this.geometry = source.geometry;
+ 
+ 		return this;
+diff --git a/src/objects/Points.js b/src/objects/Points.js
+index 8da688140b..3f615fc0ca 100644
+--- a/src/objects/Points.js
++++ b/src/objects/Points.js
+@@ -32,7 +32,15 @@ class Points extends Object3D {
+ 
+ 		super.copy( source, recursive );
+ 
+-		this.material = source.material;
++		if ( Array.isArray( source.material ) ) {
++
++			this.material = source.material.slice();
++
++		} else {
++
++			this.material = source.material;
++
++		}
+ 		this.geometry = source.geometry;
+ 
+ 		return this;
+diff --git a/src/objects/Sprite.js b/src/objects/Sprite.js
+index 31e797811f..7a072562e2 100644
+--- a/src/objects/Sprite.js
++++ b/src/objects/Sprite.js
+@@ -143,7 +143,15 @@ class Sprite extends Object3D {
+ 
+ 		if ( source.center !== undefined ) this.center.copy( source.center );
+ 
+-		this.material = source.material;
++		if ( Array.isArray( source.material ) ) {
++
++			this.material = source.material.slice();
++
++		} else {
++
++			this.material = source.material;
++
++		}
+ 
+ 		return this;
+2026-02-08 18:07:39,611 - INFO - Grading answer for mrdoob__three.js-26589...
+2026-02-08 18:07:39,612 - INFO - report: {'mrdoob__three.js-26589': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['Objects > Line > copy/material', 'Objects > Mesh > copy/material', 'Objects > Points > copy/material'], 'failure': []}, 'PASS_TO_PASS': {'success': ['Objects > Line > Extending', 'Objects > Line > Instancing', 'Objects > Line > type', 'Objects > Line > isLine', 'Objects > Mesh > Extending', 'Objects > Mesh > Instancing', 'Objects > Mesh > type', 'Objects > Mesh > isMesh', 'Objects > Mesh > raycast/range', 'Objects > Points > Extending', 'Objects > Points > Instancing', 'Objects > Points > type', 'Objects > Points > isPoints'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for mrdoob__three.js-26589: resolved: True
+2026-02-08 18:07:39,612 - INFO - Attempting to stop container sweb.eval.mrdoob__three.js-26589.mini-v2-final-gemini-3-pro...
+2026-02-08 18:07:56,623 - INFO - Attempting to remove container sweb.eval.mrdoob__three.js-26589.mini-v2-final-gemini-3-pro...
+2026-02-08 18:07:59,017 - INFO - Container sweb.eval.mrdoob__three.js-26589.mini-v2-final-gemini-3-pro removed.

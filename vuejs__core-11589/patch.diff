@@ -1,0 +1,74 @@
+diff --git a/packages/reactivity/src/computed.ts b/packages/reactivity/src/computed.ts
+index bb9f9e02f..4a82d04a9 100644
+--- a/packages/reactivity/src/computed.ts
++++ b/packages/reactivity/src/computed.ts
+@@ -70,7 +70,7 @@ export class ComputedRefImpl<T = any> implements Subscriber {
+   /**
+    * @internal
+    */
+-  flags: EffectFlags = EffectFlags.DIRTY
++  flags: EffectFlags = EffectFlags.DIRTY | EffectFlags.NO_BATCH
+   /**
+    * @internal
+    */
+diff --git a/packages/reactivity/src/dep.ts b/packages/reactivity/src/dep.ts
+index 4ce73ac99..246bf770b 100644
+--- a/packages/reactivity/src/dep.ts
++++ b/packages/reactivity/src/dep.ts
+@@ -37,12 +37,9 @@ export class Dep {
+    * Doubly linked list representing the subscribing effects (head)
+    * DEV only, for invoking onTrigger hooks in correct order
+    */
+-  subsHead?: Link
++  subsHead?: Link = undefined
+ 
+   constructor(public computed?: ComputedRefImpl | undefined) {
+-    if (__DEV__) {
+-      this.subsHead = undefined
+-    }
+   }
+ 
+   track(debugInfo?: DebuggerEventExtraInfo): Link | undefined {
+@@ -145,8 +142,17 @@ export class Dep {
+           }
+         }
+       }
++      // Pass 1: FIFO for NO_BATCH
++      for (let link = this.subsHead; link; link = link.nextSub) {
++        if (link.sub.flags & EffectFlags.NO_BATCH) {
++          link.sub.notify()
++        }
++      }
++      // Pass 2: LIFO for Batched
+       for (let link = this.subs; link; link = link.prevSub) {
+-        link.sub.notify()
++        if (!(link.sub.flags & EffectFlags.NO_BATCH)) {
++          link.sub.notify()
++        }
+       }
+     } finally {
+       endBatch()
+@@ -171,7 +177,7 @@ function addSub(link: Link) {
+     if (currentTail) currentTail.nextSub = link
+   }
+ 
+-  if (__DEV__ && link.dep.subsHead === undefined) {
++  if (link.dep.subsHead === undefined) {
+     link.dep.subsHead = link
+   }
+ 
+diff --git a/packages/reactivity/src/effect.ts b/packages/reactivity/src/effect.ts
+index 6b18318dd..b4a69a9dc 100644
+--- a/packages/reactivity/src/effect.ts
++++ b/packages/reactivity/src/effect.ts
+@@ -418,6 +418,10 @@ function removeSub(link: Link) {
+     dep.subs = prevSub
+   }
+ 
++  if (dep.subsHead === link) {
++    dep.subsHead = nextSub
++  }
++
+   if (!dep.subs && dep.computed) {
+     // last subscriber removed
+     // if computed, unsubscribe it from all its deps so this computed and its

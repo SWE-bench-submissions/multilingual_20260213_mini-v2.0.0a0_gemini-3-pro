@@ -1,0 +1,25 @@
+diff --git a/src/decNumber/decNumber.c b/src/decNumber/decNumber.c
+index 5062634..b7097a2 100644
+--- a/src/decNumber/decNumber.c
++++ b/src/decNumber/decNumber.c
+@@ -6206,9 +6206,17 @@ static Int decCompare(const decNumber *lhs, const decNumber *rhs,
+     rhs=temp;
+     result=-result;
+     }
+-  compare=decUnitCompare(lhs->lsu, D2U(lhs->digits),
+-                         rhs->lsu, D2U(rhs->digits),
+-                         rhs->exponent-lhs->exponent);
++  {
++    /* Fix potential overflow when calculating exponent difference */
++    Long exp_diff = (Long)rhs->exponent - (Long)lhs->exponent;
++    if (exp_diff > 2147483647) {
++       compare = -1;
++    } else {
++       compare=decUnitCompare(lhs->lsu, D2U(lhs->digits),
++                              rhs->lsu, D2U(rhs->digits),
++                              (Int)exp_diff);
++    }
++  }
+   if (compare!=BADINT) compare*=result;      // comparison succeeded
+   return compare;
+   } // decCompare

@@ -1,0 +1,19 @@
+diff --git a/src/core/lombok/javac/handlers/HandleSuperBuilder.java b/src/core/lombok/javac/handlers/HandleSuperBuilder.java
+index 7418ac87..2f550fa4 100644
+--- a/src/core/lombok/javac/handlers/HandleSuperBuilder.java
++++ b/src/core/lombok/javac/handlers/HandleSuperBuilder.java
+@@ -1042,6 +1042,14 @@ public class HandleSuperBuilder extends JavacAnnotationHandler<SuperBuilder> {
+ 		// 2. Add class name.
+ 		usedNames.add(td.name.toString());
+ 		
++		// 3. Add superclass name.
++		if (getExtendsClause(td) != null) {
++			JCTree t = getExtendsClause(td);
++			while (t instanceof JCTypeApply) t = ((JCTypeApply) t).clazz;
++			if (t instanceof JCIdent) usedNames.add(((JCIdent)t).getName().toString());
++			else if (t instanceof JCFieldAccess) usedNames.add(((JCFieldAccess)t).getIdentifier().toString());
++		}
++		
+ 		// 3. Add used type names.
+ 		for (JCTree member : td.getMembers()) {
+ 			if (member.getKind() == com.sun.source.tree.Tree.Kind.VARIABLE && member instanceof JCVariableDecl) {

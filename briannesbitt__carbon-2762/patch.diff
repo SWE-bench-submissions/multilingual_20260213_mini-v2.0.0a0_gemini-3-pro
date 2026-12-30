@@ -1,0 +1,55 @@
+diff --git a/src/Carbon/CarbonInterval.php b/src/Carbon/CarbonInterval.php
+index e3ee01d1..c7bcbb5a 100644
+--- a/src/Carbon/CarbonInterval.php
++++ b/src/Carbon/CarbonInterval.php
+@@ -310,6 +310,34 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+         ];
+     }
+ 
++    private function fixCascade()
++    {
++        $factors = static::getCascadeFactors();
++        $allowed = [];
++
++        foreach ($factors as $source => [$factor, $target]) {
++            $allowed[] = static::standardizeUnit($source);
++            $allowed[] = static::standardizeUnit($target);
++        }
++
++        $allowed = array_unique($allowed);
++
++        if ($this->d !== 0 && !\in_array('dayz', $allowed)) {
++            $this->h += $this->d * 24;
++            $this->d = 0;
++        }
++
++        if ($this->h !== 0 && !\in_array('hours', $allowed)) {
++            $this->i += $this->h * 60;
++            $this->h = 0;
++        }
++
++        if ($this->i !== 0 && !\in_array('minutes', $allowed)) {
++            $this->s += $this->i * 60;
++            $this->i = 0;
++        }
++    }
++
+     private static function standardizeUnit($unit)
+     {
+         $unit = rtrim($unit, 'sz').'s';
+@@ -370,6 +398,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+             parent::__construct(static::getDateIntervalSpec($years));
+             $this->f = $years->f;
+             self::copyNegativeUnits($years, $this);
++            $this->fixCascade();
+ 
+             return;
+         }
+@@ -406,6 +435,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+         if ($microseconds !== null) {
+             $this->f = $microseconds / Carbon::MICROSECONDS_PER_SECOND;
+         }
++        $this->fixCascade();
+     }
+ 
+     /**

@@ -1,0 +1,14 @@
+diff --git a/src/diff/props.js b/src/diff/props.js
+index 5221f843..3311967b 100644
+--- a/src/diff/props.js
++++ b/src/diff/props.js
+@@ -114,7 +114,8 @@ export function setProperty(dom, name, value, oldValue, isSvg) {
+ 		name !== 'download' &&
+ 		name !== 'href' &&
+ 		!isSvg &&
+-		name in dom
++		name in dom &&
++		(name !== 'contentEditable' || value != null && value !== '')
+ 	) {
+ 		dom[name] = value == null ? '' : value;
+ 	} else if (typeof value != 'function' && name !== 'dangerouslySetInnerHTML') {

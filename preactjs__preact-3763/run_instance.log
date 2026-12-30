@@ -1,0 +1,75 @@
+2026-02-08 18:09:42,452 - INFO - Creating container for preactjs__preact-3763...
+2026-02-08 18:09:52,550 - INFO - Container for preactjs__preact-3763 created: 094d139e49a0d8679053b10f8c807321d11fabbf294bcaf2c6d8c1ba11905ebf
+2026-02-08 18:09:55,170 - INFO - Container for preactjs__preact-3763 started: 094d139e49a0d8679053b10f8c807321d11fabbf294bcaf2c6d8c1ba11905ebf
+2026-02-08 18:09:55,170 - INFO - Intermediate patch for preactjs__preact-3763 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/preactjs__preact-3763/patch.diff, now applying to container...
+2026-02-08 18:09:57,009 - INFO - >>>>> Applied Patch:
+Checking patch src/diff/index.js...
+Applied patch src/diff/index.js cleanly.
+
+2026-02-08 18:09:57,263 - INFO - Git diff before:
+diff --git a/package-lock.json b/package-lock.json
+index f8dae7b2..de441a32 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -5,6 +5,7 @@
+ 	"requires": true,
+ 	"packages": {
+ 		"": {
++			"name": "preact",
+ 			"version": "10.11.1",
+ 			"license": "MIT",
+ 			"devDependencies": {
+diff --git a/src/diff/index.js b/src/diff/index.js
+index fc564d3b..7d19cbb9 100644
+--- a/src/diff/index.js
++++ b/src/diff/index.js
+@@ -110,10 +110,7 @@ export function diff(
+ 			oldProps = c.props;
+ 			oldState = c.state;
+ 
+-			for (tmp = 0; tmp < c._stateCallbacks.length; tmp++) {
+-				c._renderCallbacks.push(c._stateCallbacks[tmp]);
+-				c._stateCallbacks = [];
+-			}
++			while ((tmp = c._stateCallbacks.shift())) c._renderCallbacks.push(tmp);
+ 
+ 			// Invoke pre-render lifecycle methods
+ 			if (isNew) {
+2026-02-08 18:09:57,264 - INFO - Eval script for preactjs__preact-3763 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/preactjs__preact-3763/eval.sh; copying to container...
+2026-02-08 18:10:01,716 - INFO - Test runtime: 4.42 seconds
+2026-02-08 18:10:01,716 - INFO - Test output for preactjs__preact-3763 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/preactjs__preact-3763/test_output.txt
+2026-02-08 18:10:01,777 - INFO - Git diff after:
+diff --git a/package-lock.json b/package-lock.json
+index f8dae7b2..de441a32 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -5,6 +5,7 @@
+ 	"requires": true,
+ 	"packages": {
+ 		"": {
++			"name": "preact",
+ 			"version": "10.11.1",
+ 			"license": "MIT",
+ 			"devDependencies": {
+diff --git a/src/diff/index.js b/src/diff/index.js
+index fc564d3b..7d19cbb9 100644
+--- a/src/diff/index.js
++++ b/src/diff/index.js
+@@ -110,10 +110,7 @@ export function diff(
+ 			oldProps = c.props;
+ 			oldState = c.state;
+ 
+-			for (tmp = 0; tmp < c._stateCallbacks.length; tmp++) {
+-				c._renderCallbacks.push(c._stateCallbacks[tmp]);
+-				c._stateCallbacks = [];
+-			}
++			while ((tmp = c._stateCallbacks.shift())) c._renderCallbacks.push(tmp);
+ 
+ 			// Invoke pre-render lifecycle methods
+ 			if (isNew) {
+2026-02-08 18:10:01,778 - INFO - Grading answer for preactjs__preact-3763...
+2026-02-08 18:10:01,778 - INFO - report: {'preactjs__preact-3763': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['Lifecycle methods > #componentDidMount > supports multiple setState callbacks'], 'failure': []}, 'PASS_TO_PASS': {'success': ['Lifecycle methods > #componentDidMount > is invoked after refs are set'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for preactjs__preact-3763: resolved: True
+2026-02-08 18:10:01,778 - INFO - Attempting to stop container sweb.eval.preactjs__preact-3763.mini-v2-final-gemini-3-pro...
+2026-02-08 18:10:39,454 - INFO - Attempting to remove container sweb.eval.preactjs__preact-3763.mini-v2-final-gemini-3-pro...
+2026-02-08 18:10:43,948 - INFO - Container sweb.eval.preactjs__preact-3763.mini-v2-final-gemini-3-pro removed.

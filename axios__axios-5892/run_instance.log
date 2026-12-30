@@ -1,0 +1,45 @@
+2026-02-08 17:47:42,395 - INFO - Creating container for axios__axios-5892...
+2026-02-08 17:47:55,660 - INFO - Container for axios__axios-5892 created: 8b997460e015f6b9f96562fd9df4c3f83d210c34576abd79c41016323c87ccc2
+2026-02-08 17:47:56,867 - INFO - Container for axios__axios-5892 started: 8b997460e015f6b9f96562fd9df4c3f83d210c34576abd79c41016323c87ccc2
+2026-02-08 17:47:56,867 - INFO - Intermediate patch for axios__axios-5892 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/axios__axios-5892/patch.diff, now applying to container...
+2026-02-08 17:48:00,522 - INFO - >>>>> Applied Patch:
+Checking patch lib/adapters/http.js...
+Applied patch lib/adapters/http.js cleanly.
+
+2026-02-08 17:48:00,777 - INFO - Git diff before:
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 888b78d..5668a66 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -471,7 +471,7 @@ export default isHttpAdapterSupported && function httpAdapter(config) {
+           delete res.headers['content-encoding'];
+         }
+ 
+-        switch (res.headers['content-encoding']) {
++        switch (res.headers['content-encoding'] && res.headers['content-encoding'].toLowerCase()) {
+         /*eslint default-case:0*/
+         case 'gzip':
+         case 'x-gzip':
+2026-02-08 17:48:00,777 - INFO - Eval script for axios__axios-5892 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/axios__axios-5892/eval.sh; copying to container...
+2026-02-08 17:48:13,157 - INFO - Test runtime: 12.30 seconds
+2026-02-08 17:48:13,157 - INFO - Test output for axios__axios-5892 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/axios__axios-5892/test_output.txt
+2026-02-08 17:48:13,207 - INFO - Git diff after:
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 888b78d..5668a66 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -471,7 +471,7 @@ export default isHttpAdapterSupported && function httpAdapter(config) {
+           delete res.headers['content-encoding'];
+         }
+ 
+-        switch (res.headers['content-encoding']) {
++        switch (res.headers['content-encoding'] && res.headers['content-encoding'].toLowerCase()) {
+         /*eslint default-case:0*/
+         case 'gzip':
+         case 'x-gzip':
+2026-02-08 17:48:13,207 - INFO - Grading answer for axios__axios-5892...
+2026-02-08 17:48:13,207 - INFO - report: {'axios__axios-5892': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['supports http with nodejs compression algorithms GZIP decompression should support decompression', 'supports http with nodejs compression algorithms GZIP decompression should not fail if response content-length header is missing (GZIP)', 'supports http with nodejs compression algorithms GZIP decompression should not fail with chunked responses (without Content-Length header)'], 'failure': []}, 'PASS_TO_PASS': {'success': ['supports http with nodejs compression should support transparent gunzip', 'supports http with nodejs compression should support gunzip error handling', 'supports http with nodejs compression should support disabling automatic decompression of response data', 'supports http with nodejs compression algorithms gzip decompression should support decompression', 'supports http with nodejs compression algorithms gzip decompression should not fail if response content-length header is missing (gzip)', 'supports http with nodejs compression algorithms gzip decompression should not fail with chunked responses (without Content-Length header)', 'supports http with nodejs compression algorithms gzip decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)', 'supports http with nodejs compression algorithms gzip decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)', 'supports http with nodejs compression algorithms GZIP decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)', 'supports http with nodejs compression algorithms GZIP decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)', 'supports http with nodejs compression algorithms compress decompression should support decompression', 'supports http with nodejs compression algorithms compress decompression should not fail if response content-length header is missing (compress)', 'supports http with nodejs compression algorithms compress decompression should not fail with chunked responses (without Content-Length header)', 'supports http with nodejs compression algorithms compress decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)', 'supports http with nodejs compression algorithms compress decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)', 'supports http with nodejs compression algorithms deflate decompression should support decompression', 'supports http with nodejs compression algorithms deflate decompression should not fail if response content-length header is missing (deflate)', 'supports http with nodejs compression algorithms deflate decompression should not fail with chunked responses (without Content-Length header)', 'supports http with nodejs compression algorithms deflate decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)', 'supports http with nodejs compression algorithms deflate decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)', 'supports http with nodejs compression algorithms deflate-raw decompression should support decompression', 'supports http with nodejs compression algorithms deflate-raw decompression should not fail if response content-length header is missing (deflate)', 'supports http with nodejs compression algorithms deflate-raw decompression should not fail with chunked responses (without Content-Length header)', 'supports http with nodejs compression algorithms deflate-raw decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)', 'supports http with nodejs compression algorithms deflate-raw decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)', 'supports http with nodejs compression algorithms br decompression should support decompression', 'supports http with nodejs compression algorithms br decompression should not fail if response content-length header is missing (br)', 'supports http with nodejs compression algorithms br decompression should not fail with chunked responses (without Content-Length header)', 'supports http with nodejs compression algorithms br decompression should not fail with an empty response without content-length header (Z_BUF_ERROR)', 'supports http with nodejs compression algorithms br decompression should not fail with an empty response with content-length header (Z_BUF_ERROR)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for axios__axios-5892: resolved: True
+2026-02-08 17:48:13,207 - INFO - Attempting to stop container sweb.eval.axios__axios-5892.mini-v2-final-gemini-3-pro...
+2026-02-08 17:48:45,499 - INFO - Attempting to remove container sweb.eval.axios__axios-5892.mini-v2-final-gemini-3-pro...
+2026-02-08 17:48:52,067 - INFO - Container sweb.eval.axios__axios-5892.mini-v2-final-gemini-3-pro removed.

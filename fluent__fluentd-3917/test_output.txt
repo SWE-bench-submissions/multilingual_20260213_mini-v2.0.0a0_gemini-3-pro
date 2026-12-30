@@ -1,0 +1,79 @@
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git checkout c0f1db966a2809a13de217b0ec0adc9a29decc79 test/test_config.rb
+Updated 0 paths from 098f84ac
++ git apply --verbose --reject -
+Checking patch test/test_config.rb...
+Applied patch test/test_config.rb cleanly.
+>>>>> Start Test Output
++ echo '>>>>> Start Test Output'
++ bundle exec ruby test/test_config.rb -v
+/testbed/lib/fluent/compat/parser.rb:28: warning: csv was loaded from the standard library, but will no longer be part of the default gems starting from Ruby 3.4.0.
+You can add csv to your Gemfile or gemspec to silence this warning.
+Loaded suite test/test_config
+Started
+ConfigTest: 
+  test_check_not_fetchd:				.: (0.000549)
+  test_include:						F
+===============================================================================
+Failure: test_include(ConfigTest)
+test/test_config.rb:84:in `test_include'
+     81:     assert_equal 'root_config', c['k1']
+     82:     assert_equal 'relative_path_include', c['k2']
+     83:     assert_equal 'relative_include_in_included_file', c['k3']
+  => 84:     assert_equal 'absolute_path_include', c['k4']
+     85:     assert_equal 'uri_include', c['k5']
+     86:     assert_equal 'wildcard_include_1', c['k6']
+     87:     assert_equal 'wildcard_include_2', c['k7']
+<"absolute_path_include"> expected but was
+<nil>
+
+diff:
+? "absolute_path_include"
+? ni                     
+? ?????    -----------------
+===============================================================================
+: (0.007282)
+  test_inline:						.: (0.290870)
+  .build: 
+    test: read config:					.: (0.000389)
+    test: read config with additional_config:		.: (0.000330)
+    test: read config with encoding:			.: (0.310128)
+  yaml config: 
+    test_check_not_fetchd:				.: (0.036300)
+    test_included:					.: (0.014309)
+    test_included_glob:					E
+===============================================================================
+Error: test_included_glob(ConfigTest::yaml config): NoMethodError: undefined method `keys' for an instance of Array
+/testbed/lib/fluent/config/yaml_parser/parser.rb:109:in `block in included_sections_build'
+/testbed/lib/fluent/config/yaml_parser/parser.rb:108:in `each'
+/testbed/lib/fluent/config/yaml_parser/parser.rb:108:in `each_entry'
+/testbed/lib/fluent/config/yaml_parser/parser.rb:108:in `included_sections_build'
+/testbed/lib/fluent/config/yaml_parser/parser.rb:63:in `block in config_build'
+/testbed/lib/fluent/config/yaml_parser/parser.rb:42:in `each'
+/testbed/lib/fluent/config/yaml_parser/parser.rb:42:in `config_build'
+/testbed/lib/fluent/config/yaml_parser/parser.rb:30:in `build'
+test/test_config.rb:19:in `read_config'
+test/test_config.rb:268:in `test_included_glob'
+     265:             $type: memory
+     266:             flush_interval: 1s
+     267:       EOS
+  => 268:       root_conf = read_config("#{TMP_DIR}/config.yaml", use_yaml: true)
+     269:       tcp_source_conf = root_conf.elements.first
+     270:       dummy_source_conf = root_conf.elements[1]
+     271:       parse_tcp_conf = tcp_source_conf.elements.first
+===============================================================================
+: (0.003325)
+
+Finished in 0.664230355 seconds.
+-------------------------------------------------------------------------------
+9 tests, 24 assertions, 1 failures, 1 errors, 0 pendings, 0 omissions, 0 notifications
+77.7778% passed
+-------------------------------------------------------------------------------
+13.55 tests/s, 36.13 assertions/s
++ sync
++ echo '>>>>> End Test Output'
++ git checkout c0f1db966a2809a13de217b0ec0adc9a29decc79 test/test_config.rb
+>>>>> End Test Output
+Updated 1 path from 098f84ac

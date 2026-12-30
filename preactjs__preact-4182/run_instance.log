@@ -1,0 +1,53 @@
+2026-02-08 18:09:47,085 - INFO - Creating container for preactjs__preact-4182...
+2026-02-08 18:09:53,065 - INFO - Container for preactjs__preact-4182 created: a7188ae39ea50f71c9d4776b6a9e1bff2b275afaffe3cf367e27f6a8b48ffe48
+2026-02-08 18:09:55,915 - INFO - Container for preactjs__preact-4182 started: a7188ae39ea50f71c9d4776b6a9e1bff2b275afaffe3cf367e27f6a8b48ffe48
+2026-02-08 18:09:55,916 - INFO - Intermediate patch for preactjs__preact-4182 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/preactjs__preact-4182/patch.diff, now applying to container...
+2026-02-08 18:09:57,017 - INFO - >>>>> Applied Patch:
+Checking patch src/diff/index.js...
+Applied patch src/diff/index.js cleanly.
+
+2026-02-08 18:09:57,115 - INFO - Git diff before:
+diff --git a/src/diff/index.js b/src/diff/index.js
+index a76c1f62..29ddc76d 100644
+--- a/src/diff/index.js
++++ b/src/diff/index.js
+@@ -271,6 +271,12 @@ export function diff(
+ 				excessDomChildren[excessDomChildren.indexOf(oldDom)] = null;
+ 				// ^ could possibly be simplified to:
+ 				// excessDomChildren.length = 0;
++			} else {
++				if (oldVNode._dom) {
++					newVNode._dom = oldVNode._dom;
++					oldVNode._children[0]._dom = oldVNode._dom;
++				}
++				newVNode._children = oldVNode._children;
+ 			}
+ 			options._catchError(e, newVNode, oldVNode);
+ 		}
+2026-02-08 18:09:57,115 - INFO - Eval script for preactjs__preact-4182 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/preactjs__preact-4182/eval.sh; copying to container...
+2026-02-08 18:10:04,214 - INFO - Test runtime: 7.06 seconds
+2026-02-08 18:10:04,214 - INFO - Test output for preactjs__preact-4182 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/preactjs__preact-4182/test_output.txt
+2026-02-08 18:10:04,248 - INFO - Git diff after:
+diff --git a/src/diff/index.js b/src/diff/index.js
+index a76c1f62..29ddc76d 100644
+--- a/src/diff/index.js
++++ b/src/diff/index.js
+@@ -271,6 +271,12 @@ export function diff(
+ 				excessDomChildren[excessDomChildren.indexOf(oldDom)] = null;
+ 				// ^ could possibly be simplified to:
+ 				// excessDomChildren.length = 0;
++			} else {
++				if (oldVNode._dom) {
++					newVNode._dom = oldVNode._dom;
++					oldVNode._children[0]._dom = oldVNode._dom;
++				}
++				newVNode._children = oldVNode._children;
+ 			}
+ 			options._catchError(e, newVNode, oldVNode);
+ 		}
+2026-02-08 18:10:04,248 - INFO - Grading answer for preactjs__preact-4182...
+2026-02-08 18:10:04,249 - INFO - report: {'preactjs__preact-4182': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['errorBoundary > should not duplicate in lists where an item throws and the parent catches and returns a differing type'], 'failure': []}, 'PASS_TO_PASS': {'success': ['errorBoundary > catches errors', 'errorBoundary > calls the errorBoundary callback', 'errorBoundary > returns error', 'errorBoundary > does not leave a stale closure', 'errorBoundary > does not invoke old effects when a cleanup callback throws an error and is handled'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for preactjs__preact-4182: resolved: True
+2026-02-08 18:10:04,249 - INFO - Attempting to stop container sweb.eval.preactjs__preact-4182.mini-v2-final-gemini-3-pro...
+2026-02-08 18:10:39,457 - INFO - Attempting to remove container sweb.eval.preactjs__preact-4182.mini-v2-final-gemini-3-pro...
+2026-02-08 18:10:43,948 - INFO - Container sweb.eval.preactjs__preact-4182.mini-v2-final-gemini-3-pro removed.

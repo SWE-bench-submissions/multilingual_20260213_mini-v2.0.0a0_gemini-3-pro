@@ -1,0 +1,15 @@
+diff --git a/py/bc.c b/py/bc.c
+index e002bca26..1fe8ecb00 100644
+--- a/py/bc.c
++++ b/py/bc.c
+@@ -229,6 +229,10 @@ STATIC void mp_setup_code_state_helper(mp_code_state_t *code_state, size_t n_arg
+                     MP_ERROR_TEXT("unexpected keyword argument '%q'"), MP_OBJ_QSTR_VALUE(wanted_arg_name));
+                 #endif
+             }
++            if (mp_map_lookup(mp_obj_dict_get_map(dict), kwargs[2 * i], MP_MAP_LOOKUP) != NULL) {
++                mp_raise_msg_varg(&mp_type_TypeError,
++                    MP_ERROR_TEXT("function got multiple values for argument '%q'"), MP_OBJ_QSTR_VALUE(wanted_arg_name));
++            }
+             mp_obj_dict_store(dict, kwargs[2 * i], kwargs[2 * i + 1]);
+         continue2:;
+         }

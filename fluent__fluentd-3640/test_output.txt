@@ -1,0 +1,131 @@
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git checkout 8ced42ce86edf5a5c73e009cfd093e6c3fcc7e2d test/plugin_helper/test_retry_state.rb
+Updated 0 paths from 6817a4c6
++ git apply --verbose --reject -
+Checking patch test/plugin_helper/test_retry_state.rb...
+Applied patch test/plugin_helper/test_retry_state.rb cleanly.
+>>>>> Start Test Output
++ echo '>>>>> Start Test Output'
++ bundle exec ruby test/plugin_helper/test_retry_state.rb -v -n '/exponential backoff/'
+/testbed/lib/fluent/compat/parser.rb:28: warning: csv was loaded from the standard library, but will no longer be part of the default gems starting from Ruby 3.4.0.
+You can add csv to your Gemfile or gemspec to silence this warning.
+Loaded suite test/plugin_helper/test_retry_state
+Started
+RetryStateHelperTest: 
+  test: exponential backoff forever without randomization:	F
+===============================================================================
+Failure: test: exponential backoff forever without randomization(RetryStateHelperTest)
+test/plugin_helper/test_retry_state.rb:205:in `block in <class:RetryStateHelperTest>'
+     202:     while i < 300
+     203:       s.step
+     204:       assert_equal i, s.steps
+  => 205:       assert_equal (dummy_current_time + 0.1 * (2 ** (i - 1))), s.next_time
+     206:       assert !s.limit?
+     207:       i += 1
+     208:     end
+<2026-02-08 17:58:29 11042059829950873466337/70368744177664000000000 +0000> expected but was
+<2026-02-08 17:58:29 9039467123858636928481/35184372088832000000000 +0000>
+
+diff:
+? 2026-02-08 17:58:29        1             10    4  20598   29950873466337/70368744177664000000000 +0000
+?                     9039467 2385863692848 /3518 37     883                                            
+?                     +++++++ +++++++++++++ ? ++  -- +++ ----------------------------               
+===============================================================================
+: (0.018384)
+  test: exponential backoff retries with secondary:	F
+===============================================================================
+Failure: test: exponential backoff retries with secondary(RetryStateHelperTest)
+test/plugin_helper/test_retry_state.rb:352:in `block in <class:RetryStateHelperTest>'
+     349: 
+     350:       s.step
+     351:       assert_equal i, s.steps
+  => 352:       assert_equal (s.current_time + 1 * (2 ** (i - 1))), s.next_time
+     353:       assert !s.limit?
+     354:       i += 1
+     355:     end
+<2026-02-08 17:58:31.075235067 +0000> expected but was
+<2026-02-08 17:58:32.075235067 +0000>
+
+diff:
+? 2026-02-08 17:58:31.075235067 +0000
+?                   2                
+?                   ?                
+===============================================================================
+: (0.002718)
+  test: exponential backoff retries with secondary and max_steps:	.: (0.000197)
+  test: exponential backoff retries with secondary and specified threshold:	.: (0.000085)
+  test: exponential backoff with max_interval:		F
+===============================================================================
+Failure: test: exponential backoff with max_interval(RetryStateHelperTest)
+test/plugin_helper/test_retry_state.rb:227:in `block in <class:RetryStateHelperTest>'
+     224:     while i < 11
+     225:       s.step
+     226:       assert_equal i, s.steps
+  => 227:       assert_equal (dummy_current_time + 0.1 * (2 ** (i - 1))), s.next_time, "start:#{dummy_current_time}, i:#{i}"
+     228:       i += 1
+     229:     end
+     230: 
+start:2026-02-08 17:58:29 +0000, i:1
+<2026-02-08 17:58:29 12545002012390629701089/70368744177664000000000 +0000> expected but was
+<2026-02-08 17:58:29 9790938215078515045857/35184372088832000000000 +0000>
+
+diff:
+? 2026-02-08 17:58:29         125       4500         201   2390629701089/70368744177664000000000 +0000
+?                     97909382   0785150  857/3518437  8883                                           
+?                     ++++++++ - +++++++  ??  ? ---------------------------               
+===============================================================================
+: (0.004205)
+  test: exponential backoff with max_steps:		F
+===============================================================================
+Failure: test: exponential backoff with max_steps(RetryStateHelperTest)
+test/plugin_helper/test_retry_state.rb:296:in `block in <class:RetryStateHelperTest>'
+     293:     override_current_time(s, s.next_time)
+     294:     s.step
+     295:     assert_equal 1, s.steps
+  => 296:     assert_equal (s.current_time + 1), s.next_time
+     297: 
+     298:     override_current_time(s, s.next_time)
+     299:     s.step
+<2026-02-08 17:58:31.082560682 +0000> expected but was
+<2026-02-08 17:58:32.082560682 +0000>
+
+diff:
+? 2026-02-08 17:58:31.082560682 +0000
+?                   2                
+?                   ?                
+===============================================================================
+: (0.004089)
+  test: exponential backoff with shorter timeout:	F
+===============================================================================
+Failure: test: exponential backoff with shorter timeout(RetryStateHelperTest)
+test/plugin_helper/test_retry_state.rb:257:in `block in <class:RetryStateHelperTest>'
+     254:     override_current_time(s, s.next_time)
+     255:     s.step
+     256:     assert_equal 1, s.steps
+  => 257:     assert_equal (s.current_time + 1), s.next_time
+     258: 
+     259:     override_current_time(s, s.next_time)
+     260:     s.step
+<2026-02-08 17:58:31.086663345 +0000> expected but was
+<2026-02-08 17:58:32.086663345 +0000>
+
+diff:
+? 2026-02-08 17:58:31.086663345 +0000
+?                   2                
+?                   ?                
+===============================================================================
+: (0.002773)
+
+Finished in 0.03283456 seconds.
+-------------------------------------------------------------------------------
+7 tests, 36 assertions, 5 failures, 0 errors, 0 pendings, 0 omissions, 0 notifications
+28.5714% passed
+-------------------------------------------------------------------------------
+213.19 tests/s, 1096.41 assertions/s
++ sync
+>>>>> End Test Output
++ echo '>>>>> End Test Output'
++ git checkout 8ced42ce86edf5a5c73e009cfd093e6c3fcc7e2d test/plugin_helper/test_retry_state.rb
+Updated 1 path from 6817a4c6

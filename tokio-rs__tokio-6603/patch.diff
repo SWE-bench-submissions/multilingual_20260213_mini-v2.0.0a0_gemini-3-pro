@@ -1,0 +1,20 @@
+diff --git a/tokio/src/sync/mpsc/list.rs b/tokio/src/sync/mpsc/list.rs
+index 90d9b828..a646abdf 100644
+--- a/tokio/src/sync/mpsc/list.rs
++++ b/tokio/src/sync/mpsc/list.rs
+@@ -240,9 +240,12 @@ impl<T> fmt::Debug for Tx<T> {
+ 
+ impl<T> Rx<T> {
+     pub(crate) fn is_empty(&self, tx: &Tx<T>) -> bool {
+-        let block = unsafe { self.head.as_ref() };
+-        if block.has_value(self.index) {
+-            return false;
++        let head_block = unsafe { self.head.as_ref() };
++
++        if head_block.is_at_index(block::start_index(self.index)) {
++            if head_block.has_value(self.index) {
++                return false;
++            }
+         }
+ 
+         // It is possible that a block has no value "now" but the list is still not empty.

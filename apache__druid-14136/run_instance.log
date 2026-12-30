@@ -1,0 +1,63 @@
+2026-02-08 17:39:47,784 - INFO - Creating container for apache__druid-14136...
+2026-02-08 17:39:52,340 - INFO - Container for apache__druid-14136 created: 3aeee7f17865acc037412b7e9378cd62a1752c21ba7ac842d8628c8b3066b039
+2026-02-08 17:39:54,183 - INFO - Container for apache__druid-14136 started: 3aeee7f17865acc037412b7e9378cd62a1752c21ba7ac842d8628c8b3066b039
+2026-02-08 17:39:54,183 - INFO - Intermediate patch for apache__druid-14136 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/apache__druid-14136/patch.diff, now applying to container...
+2026-02-08 17:39:54,948 - INFO - >>>>> Applied Patch:
+Checking patch processing/src/main/java/org/apache/druid/timeline/VersionedIntervalTimeline.java...
+Applied patch processing/src/main/java/org/apache/druid/timeline/VersionedIntervalTimeline.java cleanly.
+
+2026-02-08 17:39:56,494 - INFO - Git diff before:
+diff --git a/processing/src/main/java/org/apache/druid/timeline/VersionedIntervalTimeline.java b/processing/src/main/java/org/apache/druid/timeline/VersionedIntervalTimeline.java
+index dc7c2520c3..746e820def 100644
+--- a/processing/src/main/java/org/apache/druid/timeline/VersionedIntervalTimeline.java
++++ b/processing/src/main/java/org/apache/druid/timeline/VersionedIntervalTimeline.java
+@@ -753,7 +753,7 @@ public class VersionedIntervalTimeline<VersionType, ObjectType extends Overshado
+     }
+ 
+     TimelineObjectHolder<VersionType, ObjectType> firstEntry = retVal.get(0);
+-    if (interval.overlaps(firstEntry.getInterval()) &&
++    if (
+         interval.getStart().isAfter(firstEntry.getInterval().getStart())) {
+       retVal.set(
+           0,
+@@ -767,7 +767,7 @@ public class VersionedIntervalTimeline<VersionType, ObjectType extends Overshado
+     }
+ 
+     TimelineObjectHolder<VersionType, ObjectType> lastEntry = retVal.get(retVal.size() - 1);
+-    if (interval.overlaps(lastEntry.getInterval()) && interval.getEnd().isBefore(lastEntry.getInterval().getEnd())) {
++    if (interval.getEnd().isBefore(lastEntry.getInterval().getEnd())) {
+       retVal.set(
+           retVal.size() - 1,
+           new TimelineObjectHolder<>(
+2026-02-08 17:39:56,494 - INFO - Eval script for apache__druid-14136 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/apache__druid-14136/eval.sh; copying to container...
+2026-02-08 17:47:56,519 - INFO - Test runtime: 479.97 seconds
+2026-02-08 17:47:56,519 - INFO - Test output for apache__druid-14136 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/apache__druid-14136/test_output.txt
+2026-02-08 17:47:56,576 - INFO - Git diff after:
+diff --git a/processing/src/main/java/org/apache/druid/timeline/VersionedIntervalTimeline.java b/processing/src/main/java/org/apache/druid/timeline/VersionedIntervalTimeline.java
+index dc7c2520c3..746e820def 100644
+--- a/processing/src/main/java/org/apache/druid/timeline/VersionedIntervalTimeline.java
++++ b/processing/src/main/java/org/apache/druid/timeline/VersionedIntervalTimeline.java
+@@ -753,7 +753,7 @@ public class VersionedIntervalTimeline<VersionType, ObjectType extends Overshado
+     }
+ 
+     TimelineObjectHolder<VersionType, ObjectType> firstEntry = retVal.get(0);
+-    if (interval.overlaps(firstEntry.getInterval()) &&
++    if (
+         interval.getStart().isAfter(firstEntry.getInterval().getStart())) {
+       retVal.set(
+           0,
+@@ -767,7 +767,7 @@ public class VersionedIntervalTimeline<VersionType, ObjectType extends Overshado
+     }
+ 
+     TimelineObjectHolder<VersionType, ObjectType> lastEntry = retVal.get(retVal.size() - 1);
+-    if (interval.overlaps(lastEntry.getInterval()) && interval.getEnd().isBefore(lastEntry.getInterval().getEnd())) {
++    if (interval.getEnd().isBefore(lastEntry.getInterval().getEnd())) {
+       retVal.set(
+           retVal.size() - 1,
+           new TimelineObjectHolder<>(
+2026-02-08 17:47:56,576 - INFO - Grading answer for apache__druid-14136...
+2026-02-08 17:47:56,579 - INFO - report: {'apache__druid-14136': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['org.apache.druid.timeline.VersionedIntervalTimelineTest#testOverlapSecondContainsFirstZeroLengthInterval'], 'failure': ['org.apache.druid.timeline.VersionedIntervalTimelineTest#testOverlapSecondContainsFirstZeroLengthInterval2', 'org.apache.druid.timeline.VersionedIntervalTimelineTest#testOverlapSecondContainsFirstZeroLengthInterval3']}, 'PASS_TO_PASS': {'success': [], 'failure': ['org.apache.druid.timeline.VersionedIntervalTimelineTest#testOverlapFirstContainsSecond', 'org.apache.druid.timeline.VersionedIntervalTimelineTest#testOverlapSecondContainsFirst']}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for apache__druid-14136: resolved: False
+2026-02-08 17:47:56,579 - INFO - Attempting to stop container sweb.eval.apache__druid-14136.mini-v2-final-gemini-3-pro...
+2026-02-08 17:48:23,055 - INFO - Attempting to remove container sweb.eval.apache__druid-14136.mini-v2-final-gemini-3-pro...
+2026-02-08 17:48:25,304 - INFO - Container sweb.eval.apache__druid-14136.mini-v2-final-gemini-3-pro removed.

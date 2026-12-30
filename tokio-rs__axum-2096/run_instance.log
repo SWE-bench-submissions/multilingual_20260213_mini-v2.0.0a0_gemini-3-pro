@@ -1,0 +1,181 @@
+2026-02-08 18:16:47,023 - INFO - Creating container for tokio-rs__axum-2096...
+2026-02-08 18:16:56,344 - INFO - Container for tokio-rs__axum-2096 created: f98d2a345a977bcc6353a7bfa64e999f5fe1d3045581df6b7366a2063116dc98
+2026-02-08 18:16:59,243 - INFO - Container for tokio-rs__axum-2096 started: f98d2a345a977bcc6353a7bfa64e999f5fe1d3045581df6b7366a2063116dc98
+2026-02-08 18:16:59,243 - INFO - Intermediate patch for tokio-rs__axum-2096 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/tokio-rs__axum-2096/patch.diff, now applying to container...
+2026-02-08 18:17:01,031 - INFO - >>>>> Applied Patch:
+Checking patch axum/src/routing/mod.rs...
+Checking patch axum/src/routing/path_router.rs...
+Applied patch axum/src/routing/mod.rs cleanly.
+Applied patch axum/src/routing/path_router.rs cleanly.
+
+2026-02-08 18:17:01,549 - INFO - Git diff before:
+diff --git a/axum/src/routing/mod.rs b/axum/src/routing/mod.rs
+index eaf489b5..0946e42c 100644
+--- a/axum/src/routing/mod.rs
++++ b/axum/src/routing/mod.rs
+@@ -195,20 +195,16 @@ where
+         panic_on_err!(self.path_router.merge(path_router));
+ 
+         match (self.default_fallback, default_fallback) {
+-            // both have the default fallback
+-            // use the one from other
+             (true, true) => {
+-                self.fallback_router = other_fallback;
++                panic_on_err!(self.fallback_router.merge_fallbacks(other_fallback, true));
+             }
+-            // self has default fallback, other has a custom fallback
+             (true, false) => {
+-                self.fallback_router = other_fallback;
++                panic_on_err!(self.fallback_router.merge_fallbacks(other_fallback, true));
+                 self.default_fallback = false;
+             }
+-            // self has a custom fallback, other has a default
+-            // nothing to do
+-            (false, true) => {}
+-            // both have a custom fallback, not allowed
++            (false, true) => {
++                panic_on_err!(self.fallback_router.merge_fallbacks(other_fallback, false));
++            }
+             (false, false) => {
+                 panic!("Cannot merge two `Router`s that both have a fallback")
+             }
+diff --git a/axum/src/routing/path_router.rs b/axum/src/routing/path_router.rs
+index 432066ac..f0734119 100644
+--- a/axum/src/routing/path_router.rs
++++ b/axum/src/routing/path_router.rs
+@@ -136,6 +136,7 @@ where
+                 .route_id_to_path
+                 .get(&id)
+                 .expect("no path for route id. This is a bug in axum. Please file an issue");
++
+             match route {
+                 Endpoint::MethodRouter(method_router) => self.route(path, method_router)?,
+                 Endpoint::Route(route) => self.route_service(path, route)?,
+@@ -145,6 +146,37 @@ where
+         Ok(())
+     }
+ 
++    pub(super) fn merge_fallbacks(
++        &mut self,
++        other: PathRouter<S, IS_FALLBACK>,
++        overwrite_root: bool,
++    ) -> Result<(), Cow<'static, str>> {
++        let PathRouter {
++            routes,
++            node,
++            prev_route_id: _,
++        } = other;
++
++        for (id, route) in routes {
++            let path = node
++                .route_id_to_path
++                .get(&id)
++                .expect("no path for route id. This is a bug in axum. Please file an issue");
++
++            if IS_FALLBACK && (&**path == "/" || &**path == &format!("/*{FALLBACK_PARAM}")) {
++                if overwrite_root {
++                    self.replace_endpoint(path, route);
++                }
++            } else {
++                match route {
++                    Endpoint::MethodRouter(method_router) => self.route(path, method_router)?,
++                    Endpoint::Route(route) => self.route_service(path, route)?,
++                }
++            }
++        }
++
++        Ok(())
++    }
+     pub(super) fn nest(
+         &mut self,
+         path: &str,
+2026-02-08 18:17:01,549 - INFO - Eval script for tokio-rs__axum-2096 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/tokio-rs__axum-2096/eval.sh; copying to container...
+2026-02-08 18:18:53,537 - INFO - Test runtime: 111.94 seconds
+2026-02-08 18:18:53,537 - INFO - Test output for tokio-rs__axum-2096 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/tokio-rs__axum-2096/test_output.txt
+2026-02-08 18:18:53,585 - INFO - Git diff after:
+diff --git a/axum/src/routing/mod.rs b/axum/src/routing/mod.rs
+index eaf489b5..0946e42c 100644
+--- a/axum/src/routing/mod.rs
++++ b/axum/src/routing/mod.rs
+@@ -195,20 +195,16 @@ where
+         panic_on_err!(self.path_router.merge(path_router));
+ 
+         match (self.default_fallback, default_fallback) {
+-            // both have the default fallback
+-            // use the one from other
+             (true, true) => {
+-                self.fallback_router = other_fallback;
++                panic_on_err!(self.fallback_router.merge_fallbacks(other_fallback, true));
+             }
+-            // self has default fallback, other has a custom fallback
+             (true, false) => {
+-                self.fallback_router = other_fallback;
++                panic_on_err!(self.fallback_router.merge_fallbacks(other_fallback, true));
+                 self.default_fallback = false;
+             }
+-            // self has a custom fallback, other has a default
+-            // nothing to do
+-            (false, true) => {}
+-            // both have a custom fallback, not allowed
++            (false, true) => {
++                panic_on_err!(self.fallback_router.merge_fallbacks(other_fallback, false));
++            }
+             (false, false) => {
+                 panic!("Cannot merge two `Router`s that both have a fallback")
+             }
+diff --git a/axum/src/routing/path_router.rs b/axum/src/routing/path_router.rs
+index 432066ac..f0734119 100644
+--- a/axum/src/routing/path_router.rs
++++ b/axum/src/routing/path_router.rs
+@@ -136,6 +136,7 @@ where
+                 .route_id_to_path
+                 .get(&id)
+                 .expect("no path for route id. This is a bug in axum. Please file an issue");
++
+             match route {
+                 Endpoint::MethodRouter(method_router) => self.route(path, method_router)?,
+                 Endpoint::Route(route) => self.route_service(path, route)?,
+@@ -145,6 +146,37 @@ where
+         Ok(())
+     }
+ 
++    pub(super) fn merge_fallbacks(
++        &mut self,
++        other: PathRouter<S, IS_FALLBACK>,
++        overwrite_root: bool,
++    ) -> Result<(), Cow<'static, str>> {
++        let PathRouter {
++            routes,
++            node,
++            prev_route_id: _,
++        } = other;
++
++        for (id, route) in routes {
++            let path = node
++                .route_id_to_path
++                .get(&id)
++                .expect("no path for route id. This is a bug in axum. Please file an issue");
++
++            if IS_FALLBACK && (&**path == "/" || &**path == &format!("/*{FALLBACK_PARAM}")) {
++                if overwrite_root {
++                    self.replace_endpoint(path, route);
++                }
++            } else {
++                match route {
++                    Endpoint::MethodRouter(method_router) => self.route(path, method_router)?,
++                    Endpoint::Route(route) => self.route_service(path, route)?,
++                }
++            }
++        }
++
++        Ok(())
++    }
+     pub(super) fn nest(
+         &mut self,
+         path: &str,
+2026-02-08 18:18:53,585 - INFO - Grading answer for tokio-rs__axum-2096...
+2026-02-08 18:18:53,585 - INFO - report: {'tokio-rs__axum-2096': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['routing::tests::fallback::issue_2072', 'routing::tests::fallback::issue_2072_outer_fallback_after_merge', 'routing::tests::fallback::merge_router_with_fallback_into_nested_router_with_fallback', 'routing::tests::fallback::merging_nested_router_with_fallback_into_router_with_fallback'], 'failure': []}, 'PASS_TO_PASS': {'success': ['routing::method_routing::tests::fallback_accessing_state', 'routing::tests::fallback::deeply_nested_inherit_from_top', 'routing::tests::fallback::deeply_nested_inherit_from_middle', 'routing::tests::fallback::also_inherits_default_layered_fallback', 'routing::tests::fallback::doesnt_inherit_fallback_if_overriden', 'routing::tests::fallback::fallback_accessing_state', 'routing::tests::fallback::deeply_nested_inherit_from_middle_with_nest_service', 'routing::tests::fallback::doesnt_panic_if_used_with_nested_router', 'routing::tests::fallback::basic', 'routing::tests::fallback::merge_empty_into_router_with_fallback', 'routing::tests::fallback::nest_fallback_on_inner', 'routing::tests::fallback::merge_router_with_fallback_into_empty', 'routing::tests::fallback::nest', 'routing::tests::fallback::issue_2072_outer_fallback_before_merge', 'routing::tests::fallback::with_middleware_on_inner_fallback', 'routing::tests::fallback::or', 'routing::tests::fallback::nested_router_inherits_fallback'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for tokio-rs__axum-2096: resolved: True
+2026-02-08 18:18:53,586 - INFO - Attempting to stop container sweb.eval.tokio-rs__axum-2096.mini-v2-final-gemini-3-pro...
+2026-02-08 18:19:14,332 - INFO - Attempting to remove container sweb.eval.tokio-rs__axum-2096.mini-v2-final-gemini-3-pro...
+2026-02-08 18:19:15,582 - INFO - Container sweb.eval.tokio-rs__axum-2096.mini-v2-final-gemini-3-pro removed.

@@ -1,0 +1,53 @@
+2026-02-08 18:13:57,954 - INFO - Creating container for redis__redis-12272...
+2026-02-08 18:14:02,158 - INFO - Container for redis__redis-12272 created: 90b1c6e02310a6a79ab68046e6c4aa3190cc53c9ddc2dd05dacb5aa974e9c6cc
+2026-02-08 18:14:02,702 - INFO - Container for redis__redis-12272 started: 90b1c6e02310a6a79ab68046e6c4aa3190cc53c9ddc2dd05dacb5aa974e9c6cc
+2026-02-08 18:14:02,702 - INFO - Intermediate patch for redis__redis-12272 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/redis__redis-12272/patch.diff, now applying to container...
+2026-02-08 18:14:02,819 - INFO - >>>>> Applied Patch:
+Checking patch src/t_string.c...
+Applied patch src/t_string.c cleanly.
+
+2026-02-08 18:14:03,148 - INFO - Git diff before:
+diff --git a/src/t_string.c b/src/t_string.c
+index ce095ca65..d62f452f8 100644
+--- a/src/t_string.c
++++ b/src/t_string.c
+@@ -507,10 +507,9 @@ void getrangeCommand(client *c) {
+     if (start < 0) start = strlen+start;
+     if (end < 0) end = strlen+end;
+     if (start < 0) start = 0;
+-    if (end < 0) end = 0;
+-    if ((unsigned long long)end >= strlen) end = strlen-1;
++    if (end >= 0 && (unsigned long long)end >= strlen) end = strlen-1;
+ 
+-    /* Precondition: end >= 0 && end < strlen, so the only condition where
++    /* Precondition: end < strlen if end >= 0, so the only condition where
+      * nothing can be returned is: start > end. */
+     if (start > end || strlen == 0) {
+         addReply(c,shared.emptybulk);
+2026-02-08 18:14:03,148 - INFO - Eval script for redis__redis-12272 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/redis__redis-12272/eval.sh; copying to container...
+2026-02-08 18:15:59,385 - INFO - Test runtime: 116.18 seconds
+2026-02-08 18:15:59,385 - INFO - Test output for redis__redis-12272 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/redis__redis-12272/test_output.txt
+2026-02-08 18:15:59,431 - INFO - Git diff after:
+diff --git a/src/t_string.c b/src/t_string.c
+index ce095ca65..d62f452f8 100644
+--- a/src/t_string.c
++++ b/src/t_string.c
+@@ -507,10 +507,9 @@ void getrangeCommand(client *c) {
+     if (start < 0) start = strlen+start;
+     if (end < 0) end = strlen+end;
+     if (start < 0) start = 0;
+-    if (end < 0) end = 0;
+-    if ((unsigned long long)end >= strlen) end = strlen-1;
++    if (end >= 0 && (unsigned long long)end >= strlen) end = strlen-1;
+ 
+-    /* Precondition: end >= 0 && end < strlen, so the only condition where
++    /* Precondition: end < strlen if end >= 0, so the only condition where
+      * nothing can be returned is: start > end. */
+     if (start > end || strlen == 0) {
+         addReply(c,shared.emptybulk);
+2026-02-08 18:15:59,431 - INFO - Grading answer for redis__redis-12272...
+2026-02-08 18:15:59,432 - INFO - report: {'redis__redis-12272': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['GETRANGE against string value', 'GETRANGE against integer-encoded value'], 'failure': []}, 'PASS_TO_PASS': {'success': ['SETRANGE against non-existing key', 'SETRANGE against string-encoded key', 'SETRANGE against integer-encoded key', 'SETRANGE against key with wrong type', 'SETRANGE with out of range offset', 'GETRANGE against non-existing key', 'GETRANGE against wrong key type', 'GETRANGE fuzzing', 'GETRANGE with huge ranges, Github issue #1844', 'SETRANGE with huge offset'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for redis__redis-12272: resolved: True
+2026-02-08 18:15:59,432 - INFO - Attempting to stop container sweb.eval.redis__redis-12272.mini-v2-final-gemini-3-pro...
+2026-02-08 18:16:17,401 - INFO - Attempting to remove container sweb.eval.redis__redis-12272.mini-v2-final-gemini-3-pro...
+2026-02-08 18:16:19,651 - INFO - Container sweb.eval.redis__redis-12272.mini-v2-final-gemini-3-pro removed.

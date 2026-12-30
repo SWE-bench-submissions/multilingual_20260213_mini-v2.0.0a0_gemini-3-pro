@@ -1,0 +1,28 @@
+diff --git a/lib/fluent/plugin_helper/server.rb b/lib/fluent/plugin_helper/server.rb
+index f3aff0f0..f4a68c36 100644
+--- a/lib/fluent/plugin_helper/server.rb
++++ b/lib/fluent/plugin_helper/server.rb
+@@ -708,7 +708,7 @@ module Fluent
+ 
+                 return true
+               end
+-            rescue Errno::EPIPE, Errno::ECONNRESET, Errno::ETIMEDOUT, Errno::ECONNREFUSED, Errno::EHOSTUNREACH => e
++            rescue Errno::ENOTCONN, Errno::EPIPE, Errno::ECONNRESET, Errno::ETIMEDOUT, Errno::ECONNREFUSED, Errno::EHOSTUNREACH => e
+               peeraddr = (@_handler_socket.peeraddr rescue PEERADDR_FAILED)
+               @log.trace "unexpected error before accepting TLS connection",
+                          addr: peeraddr[3], host: peeraddr[2], port: peeraddr[1], error: e
+diff --git a/lib/fluent/rpc.rb b/lib/fluent/rpc.rb
+index 53b899ad..d558657d 100644
+--- a/lib/fluent/rpc.rb
++++ b/lib/fluent/rpc.rb
+@@ -21,6 +21,10 @@ module Fluent
+     class Server
+       def initialize(endpoint, log)
+         bind, port = endpoint.split(':')
++        if endpoint.start_with?('[') && endpoint.include?(']:')
++          bind, port = endpoint.split(']:')
++          bind = bind.delete('[]')
++        end
+         @bind = bind
+         @port = port
+         @log = log

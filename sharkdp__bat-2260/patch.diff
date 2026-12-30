@@ -1,0 +1,70 @@
+diff --git a/src/syntax_mapping.rs b/src/syntax_mapping.rs
+index dc5df832..9d6f95a5 100644
+--- a/src/syntax_mapping.rs
++++ b/src/syntax_mapping.rs
+@@ -191,8 +191,9 @@ impl<'a> SyntaxMapping<'a> {
+     }
+ 
+     pub(crate) fn get_syntax_for(&self, path: impl AsRef<Path>) -> Option<MappingTarget<'a>> {
++        let path = path.as_ref();
+         let candidate = Candidate::new(&path);
+-        let candidate_filename = path.as_ref().file_name().map(Candidate::new);
++        let candidate_filename = path.file_name().map(Candidate::new);
+         for (ref glob, ref syntax) in self.mappings.iter().rev() {
+             if glob.is_match_candidate(&candidate)
+                 || candidate_filename
+@@ -202,6 +203,13 @@ impl<'a> SyntaxMapping<'a> {
+                 return Some(*syntax);
+             }
+         }
++
++        if let Some(path_str) = path.to_str() {
++            if let Some(stripped_path_str) = self.ignored_suffixes.strip_suffix(path_str) {
++                return self.get_syntax_for(stripped_path_str);
++            }
++        }
++
+         None
+     }
+ 
+@@ -255,3 +263,15 @@ fn builtin_mappings() {
+         Some(MappingTarget::MapToUnknown)
+     );
+ }
++
++#[test]
++fn ignored_suffix() {
++    let mut map = SyntaxMapping::empty();
++    map.insert("*.demo", MappingTarget::MapTo("YAML")).ok();
++    map.insert_ignored_suffix(".example");
++
++    assert_eq!(
++        map.get_syntax_for("foo.demo.example"),
++        Some(MappingTarget::MapTo("YAML"))
++    );
++}
+diff --git a/src/syntax_mapping/ignored_suffixes.rs b/src/syntax_mapping/ignored_suffixes.rs
+index 3daf06e8..264c2b65 100644
+--- a/src/syntax_mapping/ignored_suffixes.rs
++++ b/src/syntax_mapping/ignored_suffixes.rs
+@@ -40,7 +40,7 @@ impl<'a> IgnoredSuffixes<'a> {
+         self.values.push(suffix)
+     }
+ 
+-    pub fn strip_suffix(&self, file_name: &'a str) -> Option<&'a str> {
++    pub fn strip_suffix<'b>(&self, file_name: &'b str) -> Option<&'b str> {
+         for suffix in self.values.iter() {
+             if let Some(stripped_file_name) = file_name.strip_suffix(suffix) {
+                 return Some(stripped_file_name);
+@@ -51,9 +51,9 @@ impl<'a> IgnoredSuffixes<'a> {
+ 
+     /// If we find an ignored suffix on the file name, e.g. '~', we strip it and
+     /// then try again without it.
+-    pub fn try_with_stripped_suffix<T, F>(&self, file_name: &'a OsStr, func: F) -> Result<Option<T>>
++    pub fn try_with_stripped_suffix<'b, T, F>(&self, file_name: &'b OsStr, func: F) -> Result<Option<T>>
+     where
+-        F: Fn(&'a OsStr) -> Result<Option<T>>,
++        F: Fn(&'b OsStr) -> Result<Option<T>>,
+     {
+         if let Some(file_str) = Path::new(file_name).to_str() {
+             if let Some(stripped_file_name) = self.strip_suffix(file_str) {

@@ -1,0 +1,167 @@
+diff --git a/src/uu/cksum/src/cksum.rs b/src/uu/cksum/src/cksum.rs
+index 0c807c8c4..87ee0e52f 100644
+--- a/src/uu/cksum/src/cksum.rs
++++ b/src/uu/cksum/src/cksum.rs
+@@ -5,7 +5,7 @@
+ 
+ // spell-checker:ignore (ToDO) fname, algo
+ use clap::{crate_version, value_parser, Arg, ArgAction, Command};
+-use std::ffi::OsStr;
++use std::ffi::{OsStr, OsString};
+ use std::fs::File;
+ use std::io::{self, stdin, stdout, BufReader, Read, Write};
+ use std::iter;
+@@ -209,11 +209,11 @@ fn prompt_asterisk(tag: bool, binary: bool, had_reset: bool) -> bool {
+  * Don't do it with clap because if it struggling with the --overrides_with
+  * marking the value as set even if not present
+  */
+-fn had_reset(args: &[String]) -> bool {
++fn had_reset(args: &[OsString]) -> bool {
+     // Indices where "--binary" or "-b", "--tag", and "--untagged" are found
+-    let binary_index = args.iter().position(|x| x == "--binary" || x == "-b");
+-    let tag_index = args.iter().position(|x| x == "--tag");
+-    let untagged_index = args.iter().position(|x| x == "--untagged");
++    let binary_index = args.iter().position(|x| *x == OsStr::new("--binary") || *x == OsStr::new("-b"));
++    let tag_index = args.iter().position(|x| *x == OsStr::new("--tag"));
++    let untagged_index = args.iter().position(|x| *x == OsStr::new("--untagged"));
+ 
+     // Check if all arguments are present and in the correct order
+     match (binary_index, tag_index, untagged_index) {
+@@ -227,15 +227,14 @@ fn had_reset(args: &[String]) -> bool {
+  * We handle this in this function to make sure they are self contained
+  * and "easier" to understand
+  */
+-fn handle_tag_text_binary_flags(matches: &clap::ArgMatches) -> UResult<(bool, bool)> {
++fn handle_tag_text_binary_flags(matches: &clap::ArgMatches, args: &[OsString]) -> UResult<(bool, bool)> {
+     let untagged: bool = matches.get_flag(options::UNTAGGED);
+     let tag: bool = matches.get_flag(options::TAG);
+     let tag: bool = tag || !untagged;
+ 
+     let binary_flag: bool = matches.get_flag(options::BINARY);
+ 
+-    let args: Vec<String> = std::env::args().collect();
+-    let had_reset = had_reset(&args);
++    let had_reset = had_reset(args);
+ 
+     let asterisk: bool = prompt_asterisk(tag, binary_flag, had_reset);
+ 
+@@ -244,7 +243,8 @@ fn handle_tag_text_binary_flags(matches: &clap::ArgMatches) -> UResult<(bool, bo
+ 
+ #[uucore::main]
+ pub fn uumain(args: impl uucore::Args) -> UResult<()> {
+-    let matches = uu_app().try_get_matches_from(args)?;
++    let args_vec: Vec<OsString> = args.collect();
++    let matches = uu_app().try_get_matches_from(&args_vec)?;
+ 
+     let check = matches.get_flag(options::CHECK);
+ 
+@@ -298,7 +298,7 @@ pub fn uumain(args: impl uucore::Args) -> UResult<()> {
+ 
+         // Execute the checksum validation based on the presence of files or the use of stdin
+ 
+-        let files = matches.get_many::<String>(options::FILE).map_or_else(
++        let files = matches.get_many::<OsString>(options::FILE).map_or_else(
+             || iter::once(OsStr::new("-")).collect::<Vec<_>>(),
+             |files| files.map(OsStr::new).collect::<Vec<_>>(),
+         );
+@@ -315,7 +315,7 @@ pub fn uumain(args: impl uucore::Args) -> UResult<()> {
+         );
+     }
+ 
+-    let (tag, asterisk) = handle_tag_text_binary_flags(&matches)?;
++    let (tag, asterisk) = handle_tag_text_binary_flags(&matches, &args_vec)?;
+ 
+     let algo = detect_algo(algo_name, length)?;
+ 
+@@ -337,7 +337,7 @@ pub fn uumain(args: impl uucore::Args) -> UResult<()> {
+         asterisk,
+     };
+ 
+-    match matches.get_many::<String>(options::FILE) {
++    match matches.get_many::<OsString>(options::FILE) {
+         Some(files) => cksum(opts, files.map(OsStr::new))?,
+         None => cksum(opts, iter::once(OsStr::new("-")))?,
+     };
+@@ -354,6 +354,7 @@ pub fn uu_app() -> Command {
+         .args_override_self(true)
+         .arg(
+             Arg::new(options::FILE)
++                .value_parser(clap::value_parser!(OsString))
+                 .hide(true)
+                 .action(clap::ArgAction::Append)
+                 .value_hint(clap::ValueHint::FilePath),
+@@ -474,56 +475,56 @@ mod tests {
+     fn test_had_reset() {
+         let args = ["--binary", "--tag", "--untagged"]
+             .iter()
+-            .map(|&s| s.to_string())
+-            .collect::<Vec<String>>();
++            .map(std::ffi::OsString::from)
++            .collect::<Vec<std::ffi::OsString>>();
+         assert!(had_reset(&args));
+ 
+         let args = ["-b", "--tag", "--untagged"]
+             .iter()
+-            .map(|&s| s.to_string())
+-            .collect::<Vec<String>>();
++            .map(std::ffi::OsString::from)
++            .collect::<Vec<std::ffi::OsString>>();
+         assert!(had_reset(&args));
+ 
+         let args = ["-b", "--binary", "--tag", "--untagged"]
+             .iter()
+-            .map(|&s| s.to_string())
+-            .collect::<Vec<String>>();
++            .map(std::ffi::OsString::from)
++            .collect::<Vec<std::ffi::OsString>>();
+         assert!(had_reset(&args));
+ 
+         let args = ["--untagged", "--tag", "--binary"]
+             .iter()
+-            .map(|&s| s.to_string())
+-            .collect::<Vec<String>>();
++            .map(std::ffi::OsString::from)
++            .collect::<Vec<std::ffi::OsString>>();
+         assert!(!had_reset(&args));
+ 
+         let args = ["--untagged", "--tag", "-b"]
+             .iter()
+-            .map(|&s| s.to_string())
+-            .collect::<Vec<String>>();
++            .map(std::ffi::OsString::from)
++            .collect::<Vec<std::ffi::OsString>>();
+         assert!(!had_reset(&args));
+ 
+         let args = ["--binary", "--tag"]
+             .iter()
+-            .map(|&s| s.to_string())
+-            .collect::<Vec<String>>();
++            .map(std::ffi::OsString::from)
++            .collect::<Vec<std::ffi::OsString>>();
+         assert!(!had_reset(&args));
+ 
+         let args = ["--tag", "--untagged"]
+             .iter()
+-            .map(|&s| s.to_string())
+-            .collect::<Vec<String>>();
++            .map(std::ffi::OsString::from)
++            .collect::<Vec<std::ffi::OsString>>();
+         assert!(!had_reset(&args));
+ 
+         let args = ["--text", "--untagged"]
+             .iter()
+-            .map(|&s| s.to_string())
+-            .collect::<Vec<String>>();
++            .map(std::ffi::OsString::from)
++            .collect::<Vec<std::ffi::OsString>>();
+         assert!(!had_reset(&args));
+ 
+         let args = ["--binary", "--untagged"]
+             .iter()
+-            .map(|&s| s.to_string())
+-            .collect::<Vec<String>>();
++            .map(std::ffi::OsString::from)
++            .collect::<Vec<std::ffi::OsString>>();
+         assert!(!had_reset(&args));
+     }
+ 

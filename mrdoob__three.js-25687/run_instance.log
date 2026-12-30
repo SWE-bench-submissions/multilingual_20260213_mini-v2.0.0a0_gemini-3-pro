@@ -1,0 +1,69 @@
+2026-02-08 18:07:16,441 - INFO - Creating container for mrdoob__three.js-25687...
+2026-02-08 18:07:22,213 - INFO - Container for mrdoob__three.js-25687 created: d440f7f20e892c2420c32e2a3799e43b8f316c892644c2657b52e77de1e394ea
+2026-02-08 18:07:25,278 - INFO - Container for mrdoob__three.js-25687 started: d440f7f20e892c2420c32e2a3799e43b8f316c892644c2657b52e77de1e394ea
+2026-02-08 18:07:25,278 - INFO - Intermediate patch for mrdoob__three.js-25687 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/mrdoob__three.js-25687/patch.diff, now applying to container...
+2026-02-08 18:07:25,712 - INFO - >>>>> Applied Patch:
+Checking patch src/core/Object3D.js...
+Checking patch src/loaders/ObjectLoader.js...
+Applied patch src/core/Object3D.js cleanly.
+Applied patch src/loaders/ObjectLoader.js cleanly.
+
+2026-02-08 18:07:32,953 - INFO - Git diff before:
+diff --git a/src/core/Object3D.js b/src/core/Object3D.js
+index d22e714c5e..bd80658be7 100644
+--- a/src/core/Object3D.js
++++ b/src/core/Object3D.js
+@@ -720,6 +720,7 @@ class Object3D extends EventDispatcher {
+ 		object.matrix = this.matrix.toArray();
+ 
+ 		if ( this.matrixAutoUpdate === false ) object.matrixAutoUpdate = false;
++		if ( ! this.up.equals( Object3D.DEFAULT_UP ) ) object.up = this.up.toArray();
+ 
+ 		// object specific properties
+ 
+diff --git a/src/loaders/ObjectLoader.js b/src/loaders/ObjectLoader.js
+index 64ba5d4680..abce219e80 100644
+--- a/src/loaders/ObjectLoader.js
++++ b/src/loaders/ObjectLoader.js
+@@ -962,6 +962,7 @@ class ObjectLoader extends Loader {
+ 			if ( data.scale !== undefined ) object.scale.fromArray( data.scale );
+ 
+ 		}
++		if ( data.up !== undefined ) object.up.fromArray( data.up );
+ 
+ 		if ( data.castShadow !== undefined ) object.castShadow = data.castShadow;
+ 		if ( data.receiveShadow !== undefined ) object.receiveShadow = data.receiveShadow;
+2026-02-08 18:07:32,954 - INFO - Eval script for mrdoob__three.js-25687 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/mrdoob__three.js-25687/eval.sh; copying to container...
+2026-02-08 18:07:36,228 - INFO - Test runtime: 3.23 seconds
+2026-02-08 18:07:36,229 - INFO - Test output for mrdoob__three.js-25687 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/mrdoob__three.js-25687/test_output.txt
+2026-02-08 18:07:36,284 - INFO - Git diff after:
+diff --git a/src/core/Object3D.js b/src/core/Object3D.js
+index d22e714c5e..bd80658be7 100644
+--- a/src/core/Object3D.js
++++ b/src/core/Object3D.js
+@@ -720,6 +720,7 @@ class Object3D extends EventDispatcher {
+ 		object.matrix = this.matrix.toArray();
+ 
+ 		if ( this.matrixAutoUpdate === false ) object.matrixAutoUpdate = false;
++		if ( ! this.up.equals( Object3D.DEFAULT_UP ) ) object.up = this.up.toArray();
+ 
+ 		// object specific properties
+ 
+diff --git a/src/loaders/ObjectLoader.js b/src/loaders/ObjectLoader.js
+index 64ba5d4680..abce219e80 100644
+--- a/src/loaders/ObjectLoader.js
++++ b/src/loaders/ObjectLoader.js
+@@ -962,6 +962,7 @@ class ObjectLoader extends Loader {
+ 			if ( data.scale !== undefined ) object.scale.fromArray( data.scale );
+ 
+ 		}
++		if ( data.up !== undefined ) object.up.fromArray( data.up );
+ 
+ 		if ( data.castShadow !== undefined ) object.castShadow = data.castShadow;
+ 		if ( data.receiveShadow !== undefined ) object.receiveShadow = data.receiveShadow;
+2026-02-08 18:07:36,284 - INFO - Grading answer for mrdoob__three.js-25687...
+2026-02-08 18:07:36,285 - INFO - report: {'mrdoob__three.js-25687': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['Core > Object3D > toJSON']}, 'PASS_TO_PASS': {'success': ['Core > Object3D > clone', 'Core > Object3D > copy'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for mrdoob__three.js-25687: resolved: False
+2026-02-08 18:07:36,285 - INFO - Attempting to stop container sweb.eval.mrdoob__three.js-25687.mini-v2-final-gemini-3-pro...
+2026-02-08 18:07:54,607 - INFO - Attempting to remove container sweb.eval.mrdoob__three.js-25687.mini-v2-final-gemini-3-pro...
+2026-02-08 18:07:56,414 - INFO - Container sweb.eval.mrdoob__three.js-25687.mini-v2-final-gemini-3-pro removed.

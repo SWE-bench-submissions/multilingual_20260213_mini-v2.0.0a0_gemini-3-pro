@@ -1,0 +1,71 @@
+diff --git a/src/Fixer/Casing/ConstantCaseFixer.php b/src/Fixer/Casing/ConstantCaseFixer.php
+index 14501aaf4..697c10d47 100644
+--- a/src/Fixer/Casing/ConstantCaseFixer.php
++++ b/src/Fixer/Casing/ConstantCaseFixer.php
+@@ -92,6 +92,7 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+                 $this->isNeighbourAccepted($tokens, $tokens->getPrevMeaningfulToken($index))
+                 && $this->isNeighbourAccepted($tokens, $tokens->getNextMeaningfulToken($index))
+                 && !$this->isEnumCaseName($tokens, $index)
++                && !$this->isClassConstant($tokens, $index)
+             ) {
+                 $tokens[$index] = new Token([$token->getId(), $fixFunction($token->getContent())]);
+             }
+@@ -152,4 +153,58 @@ private function isEnumCaseName(Tokens $tokens, int $index): bool
+ 
+         return null !== $prevIndex && $tokens[$prevIndex]->isGivenKind(T_ENUM);
+     }
++
++    private function isClassConstant(Tokens $tokens, int $index): bool
++    {
++        $prevIndex = $tokens->getPrevMeaningfulToken($index);
++
++        if (null === $prevIndex) {
++            return false;
++        }
++
++        $i = $prevIndex;
++
++        while ($this->isTypeToken($tokens, $i)) {
++            $prev = $tokens->getPrevMeaningfulToken($i);
++
++            if (null === $prev) {
++                return false;
++            }
++
++            $i = $prev;
++        }
++
++        return $tokens[$i]->isGivenKind(T_CONST);
++    }
++
++    private function isTypeToken(Tokens $tokens, int $index): bool
++    {
++        $token = $tokens[$index];
++
++        if ($token->isGivenKind([T_STRING, T_NS_SEPARATOR, T_ARRAY, T_CALLABLE, T_STATIC])) {
++            return true;
++        }
++
++        if ($token->equalsAny(['?', '|', '&', '(', ')'])) {
++            return true;
++        }
++
++        if (defined('PhpCsFixer\Tokenizer\CT::T_TYPE_ALTERNATION') && $token->isGivenKind(CT::T_TYPE_ALTERNATION)) {
++            return true;
++        }
++
++        if (defined('PhpCsFixer\Tokenizer\CT::T_TYPE_INTERSECTION') && $token->isGivenKind(CT::T_TYPE_INTERSECTION)) {
++            return true;
++        }
++
++        if (defined('PhpCsFixer\Tokenizer\CT::T_DISJUNCTIVE_NORMAL_FORM_TYPE_PARENTHESIS_OPEN') && $token->isGivenKind(CT::T_DISJUNCTIVE_NORMAL_FORM_TYPE_PARENTHESIS_OPEN)) {
++            return true;
++        }
++
++        if (defined('PhpCsFixer\Tokenizer\CT::T_DISJUNCTIVE_NORMAL_FORM_TYPE_PARENTHESIS_CLOSE') && $token->isGivenKind(CT::T_DISJUNCTIVE_NORMAL_FORM_TYPE_PARENTHESIS_CLOSE)) {
++            return true;
++        }
++
++        return false;
++    }
+ }

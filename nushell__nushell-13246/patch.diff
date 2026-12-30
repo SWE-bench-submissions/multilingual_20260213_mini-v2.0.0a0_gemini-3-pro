@@ -1,0 +1,28 @@
+diff --git a/crates/nu-command/src/filters/find.rs b/crates/nu-command/src/filters/find.rs
+index dfdef6696..87f0f3fc5 100644
+--- a/crates/nu-command/src/filters/find.rs
++++ b/crates/nu-command/src/filters/find.rs
+@@ -457,9 +457,11 @@ fn find_with_rest_and_highlight(
+ 
+                 let mut output: Vec<Value> = vec![];
+                 for line in lines {
+-                    let line = line?.to_lowercase();
+-                    for term in &terms {
+-                        if line.contains(term) {
++                    let line = line?;
++                    let line_lower = line.to_lowercase();
++
++                    if let Some(term) = terms.iter().find(|term| line_lower.contains(term.as_str())) {
++                        if !invert {
+                             output.push(Value::string(
+                                 highlight_search_string(
+                                     &line,
+@@ -470,6 +472,8 @@ fn find_with_rest_and_highlight(
+                                 span,
+                             ))
+                         }
++                    } else if invert {
++                        output.push(Value::string(line, span))
+                     }
+                 }
+                 Ok(Value::list(output, span).into_pipeline_data())

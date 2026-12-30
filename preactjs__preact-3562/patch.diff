@@ -1,0 +1,38 @@
+diff --git a/compat/src/render.js b/compat/src/render.js
+index fa1544bb..4a420451 100644
+--- a/compat/src/render.js
++++ b/compat/src/render.js
+@@ -149,6 +149,8 @@ options.vnode = vnode => {
+ 				!onChangeInputType(props.type)
+ 			) {
+ 				i = 'oninput';
++			} else if (/^oninput$/i.test(i)) {
++				i = 'oninput';
+ 			} else if (/^onfocus$/i.test(i)) {
+ 				i = 'onfocusin';
+ 			} else if (/^onblur$/i.test(i)) {
+@@ -161,7 +163,23 @@ options.vnode = vnode => {
+ 				value = undefined;
+ 			}
+ 
+-			normalizedProps[i] = value;
++			if (
++				i in normalizedProps &&
++				i.startsWith('on') &&
++				normalizedProps[i]
++			) {
++				const val = normalizedProps[i];
++				if (typeof val === 'function' && typeof value === 'function') {
++					normalizedProps[i] = function(e) {
++						val.call(this, e);
++						value.call(this, e);
++					};
++				} else if (value) {
++					normalizedProps[i] = value;
++				}
++			} else {
++				normalizedProps[i] = value;
++			}
+ 		}
+ 
+ 		// Add support for array select values: <select multiple value={[]} />

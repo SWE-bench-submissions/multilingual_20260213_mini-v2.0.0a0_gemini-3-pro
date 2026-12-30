@@ -1,0 +1,219 @@
+2026-02-08 17:57:36,993 - INFO - Creating container for faker-ruby__faker-2705...
+2026-02-08 17:57:43,783 - INFO - Container for faker-ruby__faker-2705 created: 20e7d8d9b081da48ff49f3e13fd6040c27a25fc577eb5ea0ef5864ef88cc4f09
+2026-02-08 17:57:47,890 - INFO - Container for faker-ruby__faker-2705 started: 20e7d8d9b081da48ff49f3e13fd6040c27a25fc577eb5ea0ef5864ef88cc4f09
+2026-02-08 17:57:47,890 - INFO - Intermediate patch for faker-ruby__faker-2705 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/faker-ruby__faker-2705/patch.diff, now applying to container...
+2026-02-08 17:57:51,993 - INFO - >>>>> Applied Patch:
+/tmp/patch.diff:21: trailing whitespace.
+      
+/tmp/patch.diff:26: trailing whitespace.
+      
+/tmp/patch.diff:33: trailing whitespace.
+      
+/tmp/patch.diff:39: trailing whitespace.
+      
+/tmp/patch.diff:44: trailing whitespace.
+      
+Checking patch lib/faker/default/internet.rb...
+Applied patch lib/faker/default/internet.rb cleanly.
+warning: squelched 9 whitespace errors
+warning: 14 lines add whitespace errors.
+
+2026-02-08 17:57:52,330 - INFO - Git diff before:
+diff --git a/lib/faker/default/internet.rb b/lib/faker/default/internet.rb
+index 275a1070..acdb8688 100644
+--- a/lib/faker/default/internet.rb
++++ b/lib/faker/default/internet.rb
+@@ -131,6 +131,7 @@ module Faker
+       # @param max_length [Integer] The maximum length of the password
+       # @param mix_case [Boolean] Toggles if uppercased letters are allowed. If true, at least one will be added.
+       # @param special_characters [Boolean] Toggles if special characters are allowed. If true, at least one will be added.
++      # @param numeric [Boolean] Toggles if numeric characters are allowed. If true, at least one will be added.
+       #
+       # @return [String]
+       #
+@@ -146,51 +147,62 @@ module Faker
+       #   Faker::Internet.password(min_length: 10, max_length: 20, mix_case: true, special_characters: true) #=> "*%NkOnJsH4"
+       #
+       # @faker.version 2.1.3
+-      def password(min_length: 8, max_length: 16, mix_case: true, special_characters: false)
++      def password(min_length: 8, max_length: 16, mix_case: true, special_characters: false, numeric: true)
+         raise ArgumentError, 'max_length must be more than min_length' if max_length < min_length
+-
++      
+         character_types = []
+-        required_min_length = 0
+-
++        required_min_length = 1
++      
+         if mix_case
+           character_types << :mix_case
+-          required_min_length += 2
++          required_min_length += 1
+         end
+-
++      
+         if special_characters
+           character_types << :special_characters
+           required_min_length += 1
+         end
+-
++      
++        if numeric
++          character_types << :numeric
++          required_min_length += 1
++        end
++      
+         raise ArgumentError, "min_length should be at least #{required_min_length} to enable #{character_types.join(', ')} configuration" if min_length < required_min_length
+-
++      
+         target_length = rand(min_length..max_length)
+-
++      
+         password = []
+         character_bag = []
+-
++      
+         # use lower_chars by default and add upper_chars if mix_case
+         lower_chars = ('a'..'z').to_a
+-        password << lower_chars[rand(lower_chars.count - 1)]
++        password << lower_chars[rand(lower_chars.count)]
+         character_bag += lower_chars
+-
++      
+         if character_types.include?(:mix_case)
+           upper_chars = ('A'..'Z').to_a
+-          password << upper_chars[rand(upper_chars.count - 1)]
++          password << upper_chars[rand(upper_chars.count)]
+           character_bag += upper_chars
+         end
+-
++      
+         if character_types.include?(:special_characters)
+           special_chars = %w[! @ # $ % ^ & *]
+-          password << special_chars[rand(special_chars.count - 1)]
++          password << special_chars[rand(special_chars.count)]
+           character_bag += special_chars
+         end
+-
+-        password << character_bag[rand(character_bag.count - 1)] while password.length < target_length
+-
++      
++        if character_types.include?(:numeric)
++          numeric_chars = ('0'..'9').to_a
++          password << numeric_chars[rand(numeric_chars.count)]
++          character_bag += numeric_chars
++        end
++      
++        password << character_bag[rand(character_bag.count)] while password.length < target_length
++      
+         shuffle(password).join
+       end
+-
++      
+       ##
+       # Returns the domain name
+       #
+2026-02-08 17:57:52,331 - INFO - Eval script for faker-ruby__faker-2705 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/faker-ruby__faker-2705/eval.sh; copying to container...
+2026-02-08 17:58:01,202 - INFO - Test runtime: 8.82 seconds
+2026-02-08 17:58:01,203 - INFO - Test output for faker-ruby__faker-2705 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/faker-ruby__faker-2705/test_output.txt
+2026-02-08 17:58:01,237 - INFO - Git diff after:
+diff --git a/lib/faker/default/internet.rb b/lib/faker/default/internet.rb
+index 275a1070..acdb8688 100644
+--- a/lib/faker/default/internet.rb
++++ b/lib/faker/default/internet.rb
+@@ -131,6 +131,7 @@ module Faker
+       # @param max_length [Integer] The maximum length of the password
+       # @param mix_case [Boolean] Toggles if uppercased letters are allowed. If true, at least one will be added.
+       # @param special_characters [Boolean] Toggles if special characters are allowed. If true, at least one will be added.
++      # @param numeric [Boolean] Toggles if numeric characters are allowed. If true, at least one will be added.
+       #
+       # @return [String]
+       #
+@@ -146,51 +147,62 @@ module Faker
+       #   Faker::Internet.password(min_length: 10, max_length: 20, mix_case: true, special_characters: true) #=> "*%NkOnJsH4"
+       #
+       # @faker.version 2.1.3
+-      def password(min_length: 8, max_length: 16, mix_case: true, special_characters: false)
++      def password(min_length: 8, max_length: 16, mix_case: true, special_characters: false, numeric: true)
+         raise ArgumentError, 'max_length must be more than min_length' if max_length < min_length
+-
++      
+         character_types = []
+-        required_min_length = 0
+-
++        required_min_length = 1
++      
+         if mix_case
+           character_types << :mix_case
+-          required_min_length += 2
++          required_min_length += 1
+         end
+-
++      
+         if special_characters
+           character_types << :special_characters
+           required_min_length += 1
+         end
+-
++      
++        if numeric
++          character_types << :numeric
++          required_min_length += 1
++        end
++      
+         raise ArgumentError, "min_length should be at least #{required_min_length} to enable #{character_types.join(', ')} configuration" if min_length < required_min_length
+-
++      
+         target_length = rand(min_length..max_length)
+-
++      
+         password = []
+         character_bag = []
+-
++      
+         # use lower_chars by default and add upper_chars if mix_case
+         lower_chars = ('a'..'z').to_a
+-        password << lower_chars[rand(lower_chars.count - 1)]
++        password << lower_chars[rand(lower_chars.count)]
+         character_bag += lower_chars
+-
++      
+         if character_types.include?(:mix_case)
+           upper_chars = ('A'..'Z').to_a
+-          password << upper_chars[rand(upper_chars.count - 1)]
++          password << upper_chars[rand(upper_chars.count)]
+           character_bag += upper_chars
+         end
+-
++      
+         if character_types.include?(:special_characters)
+           special_chars = %w[! @ # $ % ^ & *]
+-          password << special_chars[rand(special_chars.count - 1)]
++          password << special_chars[rand(special_chars.count)]
+           character_bag += special_chars
+         end
+-
+-        password << character_bag[rand(character_bag.count - 1)] while password.length < target_length
+-
++      
++        if character_types.include?(:numeric)
++          numeric_chars = ('0'..'9').to_a
++          password << numeric_chars[rand(numeric_chars.count)]
++          character_bag += numeric_chars
++        end
++      
++        password << character_bag[rand(character_bag.count)] while password.length < target_length
++      
+         shuffle(password).join
+       end
+-
++      
+       ##
+       # Returns the domain name
+       #
+2026-02-08 17:58:01,237 - INFO - Grading answer for faker-ruby__faker-2705...
+2026-02-08 17:58:01,238 - INFO - report: {'faker-ruby__faker-2705': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_password'], 'failure': []}, 'PASS_TO_PASS': {'success': ['test_password_could_achieve_max_length', 'test_password_with_max_length_less_than_min_length', 'test_password_with_mixed_case', 'test_password_with_special_chars', 'test_password_with_special_chars_and_mixed_case', 'test_password_without_mixed_case', 'test_password_without_special_chars'], 'failure': ['test_deterministic_password_with_compatible_min_length_and_requirements', 'test_password_max_with_integer_arg', 'test_password_with_compatible_min_length_and_requirements', 'test_password_with_integer_arg', 'test_password_with_invalid_min_length_for_mix_case_and_special_characters', 'test_password_with_min_length_and_max_length', 'test_password_with_min_length_eq_1_without_mix_case', 'test_password_with_special_chars_and_mixed_case_on_3chars_password']}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for faker-ruby__faker-2705: resolved: False
+2026-02-08 17:58:01,238 - INFO - Attempting to stop container sweb.eval.faker-ruby__faker-2705.mini-v2-final-gemini-3-pro...
+2026-02-08 17:58:19,781 - INFO - Attempting to remove container sweb.eval.faker-ruby__faker-2705.mini-v2-final-gemini-3-pro...
+2026-02-08 17:58:20,132 - INFO - Container sweb.eval.faker-ruby__faker-2705.mini-v2-final-gemini-3-pro removed.

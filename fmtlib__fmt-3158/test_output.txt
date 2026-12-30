@@ -1,0 +1,298 @@
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git checkout 80f8d34427d40ec5e7ce3b10ededc46bd4bd5759 test/ranges-test.cc
+Updated 0 paths from 4c72dd5e
++ git apply --verbose --reject -
+Checking patch test/ranges-test.cc...
+Applied patch test/ranges-test.cc cleanly.
++ mkdir -p build
++ cmake -B build -S .
+-- CMake version: 3.22.1
+-- Module support is disabled.
+-- Version: 9.1.1
+-- Build type: Release
+-- CXX_STANDARD: 11
+-- Required features: cxx_variadic_templates
+-- Target 'doc' disabled (requires doxygen)
+-- FMT_PEDANTIC: OFF
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /testbed/build
+++ nproc
++ cmake --build build --parallel 32 --target ranges-test
+Consolidate compiler generated dependencies of target gtest
+Consolidate compiler generated dependencies of target fmt
+[ 16%] Built target gtest
+[ 41%] Built target fmt
+Consolidate compiler generated dependencies of target test-main
+[ 75%] Built target test-main
+Consolidate compiler generated dependencies of target ranges-test
+[ 83%] Building CXX object test/CMakeFiles/ranges-test.dir/ranges-test.cc.o
+[ 91%] Building CXX object test/CMakeFiles/ranges-test.dir/ranges-odr-test.cc.o
+In file included from /testbed/test/ranges-test.cc:12:
+/testbed/include/fmt/ranges.h: In instantiation of 'decltype (ctx.out()) fmt::v9::range_formatter<T, Char, typename std::enable_if<fmt::v9::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, fmt::v9::disjunction<std::integral_constant<bool, ((! std::is_base_of<fmt::v9::detail::unformattable, decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>()))>::value) && (! fmt::v9::detail::has_fallback_formatter<T, Char>::value))>, fmt::v9::detail::has_fallback_formatter<T, Char> > >::value, void>::type>::format(R&&, FormatContext&) const [with R = const non_const_only_range<int>&; FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; T = int; Char = char; typename std::enable_if<fmt::v9::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, fmt::v9::disjunction<std::integral_constant<bool, ((! std::is_base_of<fmt::v9::detail::unformattable, decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>()))>::value) && (! fmt::v9::detail::has_fallback_formatter<T, Char>::value))>, fmt::v9::detail::has_fallback_formatter<T, Char> > >::value, void>::type = void; typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type = int; typename std::remove_reference<_Tp>::type = int; decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>())) = int; typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type = fmt::v9::appender; fmt::v9::detail::has_fallback_formatter<T, Char> = std::integral_constant<bool, false>; decltype (ctx.out()) = fmt::v9::appender]':
+/testbed/include/fmt/ranges.h:570:30:   required from 'decltype (ctx.out()) fmt::v9::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v9::range_format::sequence) || (K == fmt::v9::range_format::map)) || (K == fmt::v9::range_format::set)), void>::type>::format(Range&&, FormatContext&) const [with Range = const non_const_only_range<int>&; FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; fmt::v9::range_format K = fmt::v9::range_format::sequence; R = non_const_only_range<int>; Char = char; typename std::enable_if<(((K == fmt::v9::range_format::sequence) || (K == fmt::v9::range_format::map)) || (K == fmt::v9::range_format::set)), void>::type = void; decltype (ctx.out()) = fmt::v9::appender]'
+/testbed/include/fmt/core.h:1335:28:   required from 'static void fmt::v9::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = non_const_only_range<int>; Formatter = fmt::v9::formatter<non_const_only_range<int>, char, void>; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; typename Context::parse_context_type = fmt::v9::basic_format_parse_context<char>]'
+/testbed/include/fmt/core.h:1314:19:   required from 'fmt::v9::detail::value<Context>::value(T&) [with T = const non_const_only_range<int>; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>]'
+/testbed/include/fmt/core.h:1776:14:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_value(T&&) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; T = non_const_only_range<int>&]'
+/testbed/include/fmt/core.h:1793:29:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_arg(T&&) [with bool IS_PACKED = true; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; fmt::v9::detail::type <anonymous> = fmt::v9::detail::type::custom_type; T = non_const_only_range<int>&; typename std::enable_if<IS_PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/core.h:1917:77:   required from 'fmt::v9::format_arg_store<Context, Args>::format_arg_store(T&& ...) [with T = {non_const_only_range<int>&}; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {non_const_only_range<int>}]'
+/testbed/include/fmt/core.h:1934:31:   required from 'constexpr fmt::v9::format_arg_store<Context, typename std::remove_cv<typename std::remove_reference<Args>::type>::type ...> fmt::v9::make_format_args(Args&& ...) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {non_const_only_range<int>&}]'
+/testbed/include/fmt/core.h:3224:44:   required from 'std::string fmt::v9::format(fmt::v9::format_string<T ...>, T&& ...) [with T = {non_const_only_range<int>&}; std::string = std::__cxx11::basic_string<char>; fmt::v9::format_string<T ...> = fmt::v9::basic_format_string<char, non_const_only_range<int>&>]'
+/testbed/test/ranges-test.cc:228:3:   required from here
+/testbed/include/fmt/ranges.h:506:34: error: no matching function for call to 'range_begin(const non_const_only_range<int>&)'
+  506 |     auto it = detail::range_begin(range);
+      |               ~~~~~~~~~~~~~~~~~~~^~~~~~~
+/testbed/include/fmt/ranges.h:107:6: note: candidate: 'template<class T, long unsigned int N> const T* fmt::v9::detail::range_begin(const T (&)[N])'
+  107 | auto range_begin(const T (&arr)[N]) -> const T* {
+      |      ^~~~~~~~~~~
+/testbed/include/fmt/ranges.h:107:6: note:   template argument deduction/substitution failed:
+/testbed/include/fmt/ranges.h:506:34: note:   mismatched types 'const T [N]' and 'const non_const_only_range<int>'
+  506 |     auto it = detail::range_begin(range);
+      |               ~~~~~~~~~~~~~~~~~~~^~~~~~~
+/testbed/include/fmt/ranges.h:125:6: note: candidate: 'template<class T> decltype (static_cast<T&&>(rng).begin()) fmt::v9::detail::range_begin(T&&)'
+  125 | auto range_begin(T&& rng) FMT_DECLTYPE_RETURN(static_cast<T&&>(rng).begin());
+      |      ^~~~~~~~~~~
+/testbed/include/fmt/ranges.h:125:6: note:   template argument deduction/substitution failed:
+/testbed/include/fmt/ranges.h: In substitution of 'template<class T> decltype (static_cast<T&&>(rng).begin()) fmt::v9::detail::range_begin(T&&) [with T = const non_const_only_range<int>&]':
+/testbed/include/fmt/ranges.h:506:34:   required from 'decltype (ctx.out()) fmt::v9::range_formatter<T, Char, typename std::enable_if<fmt::v9::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, fmt::v9::disjunction<std::integral_constant<bool, ((! std::is_base_of<fmt::v9::detail::unformattable, decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>()))>::value) && (! fmt::v9::detail::has_fallback_formatter<T, Char>::value))>, fmt::v9::detail::has_fallback_formatter<T, Char> > >::value, void>::type>::format(R&&, FormatContext&) const [with R = const non_const_only_range<int>&; FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; T = int; Char = char; typename std::enable_if<fmt::v9::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, fmt::v9::disjunction<std::integral_constant<bool, ((! std::is_base_of<fmt::v9::detail::unformattable, decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>()))>::value) && (! fmt::v9::detail::has_fallback_formatter<T, Char>::value))>, fmt::v9::detail::has_fallback_formatter<T, Char> > >::value, void>::type = void; typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type = int; typename std::remove_reference<_Tp>::type = int; decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>())) = int; typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type = fmt::v9::appender; fmt::v9::detail::has_fallback_formatter<T, Char> = std::integral_constant<bool, false>; decltype (ctx.out()) = fmt::v9::appender]'
+/testbed/include/fmt/ranges.h:570:30:   required from 'decltype (ctx.out()) fmt::v9::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v9::range_format::sequence) || (K == fmt::v9::range_format::map)) || (K == fmt::v9::range_format::set)), void>::type>::format(Range&&, FormatContext&) const [with Range = const non_const_only_range<int>&; FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; fmt::v9::range_format K = fmt::v9::range_format::sequence; R = non_const_only_range<int>; Char = char; typename std::enable_if<(((K == fmt::v9::range_format::sequence) || (K == fmt::v9::range_format::map)) || (K == fmt::v9::range_format::set)), void>::type = void; decltype (ctx.out()) = fmt::v9::appender]'
+/testbed/include/fmt/core.h:1335:28:   required from 'static void fmt::v9::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = non_const_only_range<int>; Formatter = fmt::v9::formatter<non_const_only_range<int>, char, void>; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; typename Context::parse_context_type = fmt::v9::basic_format_parse_context<char>]'
+/testbed/include/fmt/core.h:1314:19:   required from 'fmt::v9::detail::value<Context>::value(T&) [with T = const non_const_only_range<int>; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>]'
+/testbed/include/fmt/core.h:1776:14:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_value(T&&) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; T = non_const_only_range<int>&]'
+/testbed/include/fmt/core.h:1793:29:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_arg(T&&) [with bool IS_PACKED = true; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; fmt::v9::detail::type <anonymous> = fmt::v9::detail::type::custom_type; T = non_const_only_range<int>&; typename std::enable_if<IS_PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/core.h:1917:77:   required from 'fmt::v9::format_arg_store<Context, Args>::format_arg_store(T&& ...) [with T = {non_const_only_range<int>&}; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {non_const_only_range<int>}]'
+/testbed/include/fmt/core.h:1934:31:   required from 'constexpr fmt::v9::format_arg_store<Context, typename std::remove_cv<typename std::remove_reference<Args>::type>::type ...> fmt::v9::make_format_args(Args&& ...) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {non_const_only_range<int>&}]'
+/testbed/include/fmt/core.h:3224:44:   required from 'std::string fmt::v9::format(fmt::v9::format_string<T ...>, T&& ...) [with T = {non_const_only_range<int>&}; std::string = std::__cxx11::basic_string<char>; fmt::v9::format_string<T ...> = fmt::v9::basic_format_string<char, non_const_only_range<int>&>]'
+/testbed/test/ranges-test.cc:228:3:   required from here
+/testbed/include/fmt/ranges.h:125:74: error: passing 'const non_const_only_range<int>' as 'this' argument discards qualifiers [-fpermissive]
+  125 | auto range_begin(T&& rng) FMT_DECLTYPE_RETURN(static_cast<T&&>(rng).begin());
+      |                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+/testbed/include/fmt/ranges.h:100:16: note: in definition of macro 'FMT_DECLTYPE_RETURN'
+  100 |     ->decltype(val) { return val; } \
+      |                ^~~
+/testbed/test/ranges-test.cc:200:18: note:   in call to 'non_const_only_range<T>::const_iterator non_const_only_range<T>::begin() [with T = int; non_const_only_range<T>::const_iterator = std::vector<int>::const_iterator]'
+  200 |   const_iterator begin() { return vec.begin(); }
+      |                  ^~~~~
+In file included from /testbed/test/ranges-test.cc:12:
+/testbed/include/fmt/ranges.h: In instantiation of 'decltype (ctx.out()) fmt::v9::range_formatter<T, Char, typename std::enable_if<fmt::v9::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, fmt::v9::disjunction<std::integral_constant<bool, ((! std::is_base_of<fmt::v9::detail::unformattable, decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>()))>::value) && (! fmt::v9::detail::has_fallback_formatter<T, Char>::value))>, fmt::v9::detail::has_fallback_formatter<T, Char> > >::value, void>::type>::format(R&&, FormatContext&) const [with R = const non_const_only_range<int>&; FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; T = int; Char = char; typename std::enable_if<fmt::v9::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, fmt::v9::disjunction<std::integral_constant<bool, ((! std::is_base_of<fmt::v9::detail::unformattable, decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>()))>::value) && (! fmt::v9::detail::has_fallback_formatter<T, Char>::value))>, fmt::v9::detail::has_fallback_formatter<T, Char> > >::value, void>::type = void; typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type = int; typename std::remove_reference<_Tp>::type = int; decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>())) = int; typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type = fmt::v9::appender; fmt::v9::detail::has_fallback_formatter<T, Char> = std::integral_constant<bool, false>; decltype (ctx.out()) = fmt::v9::appender]':
+/testbed/include/fmt/ranges.h:570:30:   required from 'decltype (ctx.out()) fmt::v9::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v9::range_format::sequence) || (K == fmt::v9::range_format::map)) || (K == fmt::v9::range_format::set)), void>::type>::format(Range&&, FormatContext&) const [with Range = const non_const_only_range<int>&; FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; fmt::v9::range_format K = fmt::v9::range_format::sequence; R = non_const_only_range<int>; Char = char; typename std::enable_if<(((K == fmt::v9::range_format::sequence) || (K == fmt::v9::range_format::map)) || (K == fmt::v9::range_format::set)), void>::type = void; decltype (ctx.out()) = fmt::v9::appender]'
+/testbed/include/fmt/core.h:1335:28:   required from 'static void fmt::v9::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = non_const_only_range<int>; Formatter = fmt::v9::formatter<non_const_only_range<int>, char, void>; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; typename Context::parse_context_type = fmt::v9::basic_format_parse_context<char>]'
+/testbed/include/fmt/core.h:1314:19:   required from 'fmt::v9::detail::value<Context>::value(T&) [with T = const non_const_only_range<int>; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>]'
+/testbed/include/fmt/core.h:1776:14:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_value(T&&) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; T = non_const_only_range<int>&]'
+/testbed/include/fmt/core.h:1793:29:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_arg(T&&) [with bool IS_PACKED = true; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; fmt::v9::detail::type <anonymous> = fmt::v9::detail::type::custom_type; T = non_const_only_range<int>&; typename std::enable_if<IS_PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/core.h:1917:77:   required from 'fmt::v9::format_arg_store<Context, Args>::format_arg_store(T&& ...) [with T = {non_const_only_range<int>&}; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {non_const_only_range<int>}]'
+/testbed/include/fmt/core.h:1934:31:   required from 'constexpr fmt::v9::format_arg_store<Context, typename std::remove_cv<typename std::remove_reference<Args>::type>::type ...> fmt::v9::make_format_args(Args&& ...) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {non_const_only_range<int>&}]'
+/testbed/include/fmt/core.h:3224:44:   required from 'std::string fmt::v9::format(fmt::v9::format_string<T ...>, T&& ...) [with T = {non_const_only_range<int>&}; std::string = std::__cxx11::basic_string<char>; fmt::v9::format_string<T ...> = fmt::v9::basic_format_string<char, non_const_only_range<int>&>]'
+/testbed/test/ranges-test.cc:228:3:   required from here
+/testbed/include/fmt/ranges.h:132:6: note: candidate: 'template<class T> fmt::v9::enable_if_t<(! fmt::v9::detail::has_member_fn_begin_end_t<T&&>::value), decltype (begin(static_cast<T&&>(rng)))> fmt::v9::detail::range_begin(T&&)'
+  132 | auto range_begin(T&& rng)
+      |      ^~~~~~~~~~~
+/testbed/include/fmt/ranges.h:132:6: note:   template argument deduction/substitution failed:
+/testbed/include/fmt/ranges.h: In substitution of 'template<class T> fmt::v9::enable_if_t<(! fmt::v9::detail::has_member_fn_begin_end_t<T&&>::value), decltype (begin(static_cast<T&&>(rng)))> fmt::v9::detail::range_begin(T&&) [with T = const non_const_only_range<int>&]':
+/testbed/include/fmt/ranges.h:506:34:   required from 'decltype (ctx.out()) fmt::v9::range_formatter<T, Char, typename std::enable_if<fmt::v9::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, fmt::v9::disjunction<std::integral_constant<bool, ((! std::is_base_of<fmt::v9::detail::unformattable, decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>()))>::value) && (! fmt::v9::detail::has_fallback_formatter<T, Char>::value))>, fmt::v9::detail::has_fallback_formatter<T, Char> > >::value, void>::type>::format(R&&, FormatContext&) const [with R = const non_const_only_range<int>&; FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; T = int; Char = char; typename std::enable_if<fmt::v9::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, fmt::v9::disjunction<std::integral_constant<bool, ((! std::is_base_of<fmt::v9::detail::unformattable, decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>()))>::value) && (! fmt::v9::detail::has_fallback_formatter<T, Char>::value))>, fmt::v9::detail::has_fallback_formatter<T, Char> > >::value, void>::type = void; typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type = int; typename std::remove_reference<_Tp>::type = int; decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>())) = int; typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type = fmt::v9::appender; fmt::v9::detail::has_fallback_formatter<T, Char> = std::integral_constant<bool, false>; decltype (ctx.out()) = fmt::v9::appender]'
+/testbed/include/fmt/ranges.h:570:30:   required from 'decltype (ctx.out()) fmt::v9::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v9::range_format::sequence) || (K == fmt::v9::range_format::map)) || (K == fmt::v9::range_format::set)), void>::type>::format(Range&&, FormatContext&) const [with Range = const non_const_only_range<int>&; FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; fmt::v9::range_format K = fmt::v9::range_format::sequence; R = non_const_only_range<int>; Char = char; typename std::enable_if<(((K == fmt::v9::range_format::sequence) || (K == fmt::v9::range_format::map)) || (K == fmt::v9::range_format::set)), void>::type = void; decltype (ctx.out()) = fmt::v9::appender]'
+/testbed/include/fmt/core.h:1335:28:   required from 'static void fmt::v9::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = non_const_only_range<int>; Formatter = fmt::v9::formatter<non_const_only_range<int>, char, void>; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; typename Context::parse_context_type = fmt::v9::basic_format_parse_context<char>]'
+/testbed/include/fmt/core.h:1314:19:   required from 'fmt::v9::detail::value<Context>::value(T&) [with T = const non_const_only_range<int>; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>]'
+/testbed/include/fmt/core.h:1776:14:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_value(T&&) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; T = non_const_only_range<int>&]'
+/testbed/include/fmt/core.h:1793:29:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_arg(T&&) [with bool IS_PACKED = true; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; fmt::v9::detail::type <anonymous> = fmt::v9::detail::type::custom_type; T = non_const_only_range<int>&; typename std::enable_if<IS_PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/core.h:1917:77:   required from 'fmt::v9::format_arg_store<Context, Args>::format_arg_store(T&& ...) [with T = {non_const_only_range<int>&}; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {non_const_only_range<int>}]'
+/testbed/include/fmt/core.h:1934:31:   required from 'constexpr fmt::v9::format_arg_store<Context, typename std::remove_cv<typename std::remove_reference<Args>::type>::type ...> fmt::v9::make_format_args(Args&& ...) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {non_const_only_range<int>&}]'
+/testbed/include/fmt/core.h:3224:44:   required from 'std::string fmt::v9::format(fmt::v9::format_string<T ...>, T&& ...) [with T = {non_const_only_range<int>&}; std::string = std::__cxx11::basic_string<char>; fmt::v9::format_string<T ...> = fmt::v9::basic_format_string<char, non_const_only_range<int>&>]'
+/testbed/test/ranges-test.cc:228:3:   required from here
+/testbed/include/fmt/ranges.h:134:34: error: 'begin' was not declared in this scope
+  134 |                    decltype(begin(static_cast<T&&>(rng)))> {
+      |                             ~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+/testbed/include/fmt/ranges.h:134:34: note: suggested alternatives:
+In file included from /usr/include/c++/11/array:41,
+                 from /usr/include/c++/11/tuple:39,
+                 from /testbed/include/fmt/ranges.h:16,
+                 from /testbed/test/ranges-test.cc:12:
+/usr/include/c++/11/bits/range_access.h:90:5: note:   'std::begin'
+   90 |     begin(_Tp (&__arr)[_Nm]) noexcept
+      |     ^~~~~
+/testbed/test/ranges-test.cc:86:6: note:   'adl::begin'
+   86 | auto begin(const box& b) -> const int* { return &b.value; }
+      |      ^~~~~
+In file included from /testbed/test/ranges-test.cc:12:
+/testbed/include/fmt/ranges.h: In instantiation of 'decltype (ctx.out()) fmt::v9::range_formatter<T, Char, typename std::enable_if<fmt::v9::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, fmt::v9::disjunction<std::integral_constant<bool, ((! std::is_base_of<fmt::v9::detail::unformattable, decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>()))>::value) && (! fmt::v9::detail::has_fallback_formatter<T, Char>::value))>, fmt::v9::detail::has_fallback_formatter<T, Char> > >::value, void>::type>::format(R&&, FormatContext&) const [with R = const non_const_only_range<int>&; FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; T = int; Char = char; typename std::enable_if<fmt::v9::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, fmt::v9::disjunction<std::integral_constant<bool, ((! std::is_base_of<fmt::v9::detail::unformattable, decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>()))>::value) && (! fmt::v9::detail::has_fallback_formatter<T, Char>::value))>, fmt::v9::detail::has_fallback_formatter<T, Char> > >::value, void>::type = void; typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type = int; typename std::remove_reference<_Tp>::type = int; decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>())) = int; typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type = fmt::v9::appender; fmt::v9::detail::has_fallback_formatter<T, Char> = std::integral_constant<bool, false>; decltype (ctx.out()) = fmt::v9::appender]':
+/testbed/include/fmt/ranges.h:570:30:   required from 'decltype (ctx.out()) fmt::v9::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v9::range_format::sequence) || (K == fmt::v9::range_format::map)) || (K == fmt::v9::range_format::set)), void>::type>::format(Range&&, FormatContext&) const [with Range = const non_const_only_range<int>&; FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; fmt::v9::range_format K = fmt::v9::range_format::sequence; R = non_const_only_range<int>; Char = char; typename std::enable_if<(((K == fmt::v9::range_format::sequence) || (K == fmt::v9::range_format::map)) || (K == fmt::v9::range_format::set)), void>::type = void; decltype (ctx.out()) = fmt::v9::appender]'
+/testbed/include/fmt/core.h:1335:28:   required from 'static void fmt::v9::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = non_const_only_range<int>; Formatter = fmt::v9::formatter<non_const_only_range<int>, char, void>; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; typename Context::parse_context_type = fmt::v9::basic_format_parse_context<char>]'
+/testbed/include/fmt/core.h:1314:19:   required from 'fmt::v9::detail::value<Context>::value(T&) [with T = const non_const_only_range<int>; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>]'
+/testbed/include/fmt/core.h:1776:14:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_value(T&&) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; T = non_const_only_range<int>&]'
+/testbed/include/fmt/core.h:1793:29:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_arg(T&&) [with bool IS_PACKED = true; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; fmt::v9::detail::type <anonymous> = fmt::v9::detail::type::custom_type; T = non_const_only_range<int>&; typename std::enable_if<IS_PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/core.h:1917:77:   required from 'fmt::v9::format_arg_store<Context, Args>::format_arg_store(T&& ...) [with T = {non_const_only_range<int>&}; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {non_const_only_range<int>}]'
+/testbed/include/fmt/core.h:1934:31:   required from 'constexpr fmt::v9::format_arg_store<Context, typename std::remove_cv<typename std::remove_reference<Args>::type>::type ...> fmt::v9::make_format_args(Args&& ...) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {non_const_only_range<int>&}]'
+/testbed/include/fmt/core.h:3224:44:   required from 'std::string fmt::v9::format(fmt::v9::format_string<T ...>, T&& ...) [with T = {non_const_only_range<int>&}; std::string = std::__cxx11::basic_string<char>; fmt::v9::format_string<T ...> = fmt::v9::basic_format_string<char, non_const_only_range<int>&>]'
+/testbed/test/ranges-test.cc:228:3:   required from here
+/testbed/include/fmt/ranges.h:507:33: error: no matching function for call to 'range_end(const non_const_only_range<int>&)'
+  507 |     auto end = detail::range_end(range);
+      |                ~~~~~~~~~~~~~~~~~^~~~~~~
+/testbed/include/fmt/ranges.h:111:6: note: candidate: 'template<class T, long unsigned int N> const T* fmt::v9::detail::range_end(const T (&)[N])'
+  111 | auto range_end(const T (&arr)[N]) -> const T* {
+      |      ^~~~~~~~~
+/testbed/include/fmt/ranges.h:111:6: note:   template argument deduction/substitution failed:
+/testbed/include/fmt/ranges.h:507:33: note:   mismatched types 'const T [N]' and 'const non_const_only_range<int>'
+  507 |     auto end = detail::range_end(range);
+      |                ~~~~~~~~~~~~~~~~~^~~~~~~
+/testbed/include/fmt/ranges.h:127:6: note: candidate: 'template<class T> decltype (static_cast<T&&>(rng).end()) fmt::v9::detail::range_end(T&&)'
+  127 | auto range_end(T&& rng) FMT_DECLTYPE_RETURN(static_cast<T&&>(rng).end());
+      |      ^~~~~~~~~
+/testbed/include/fmt/ranges.h:127:6: note:   template argument deduction/substitution failed:
+/testbed/include/fmt/ranges.h: In substitution of 'template<class T> decltype (static_cast<T&&>(rng).end()) fmt::v9::detail::range_end(T&&) [with T = const non_const_only_range<int>&]':
+/testbed/include/fmt/ranges.h:507:33:   required from 'decltype (ctx.out()) fmt::v9::range_formatter<T, Char, typename std::enable_if<fmt::v9::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, fmt::v9::disjunction<std::integral_constant<bool, ((! std::is_base_of<fmt::v9::detail::unformattable, decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>()))>::value) && (! fmt::v9::detail::has_fallback_formatter<T, Char>::value))>, fmt::v9::detail::has_fallback_formatter<T, Char> > >::value, void>::type>::format(R&&, FormatContext&) const [with R = const non_const_only_range<int>&; FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; T = int; Char = char; typename std::enable_if<fmt::v9::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, fmt::v9::disjunction<std::integral_constant<bool, ((! std::is_base_of<fmt::v9::detail::unformattable, decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>()))>::value) && (! fmt::v9::detail::has_fallback_formatter<T, Char>::value))>, fmt::v9::detail::has_fallback_formatter<T, Char> > >::value, void>::type = void; typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type = int; typename std::remove_reference<_Tp>::type = int; decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>())) = int; typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type = fmt::v9::appender; fmt::v9::detail::has_fallback_formatter<T, Char> = std::integral_constant<bool, false>; decltype (ctx.out()) = fmt::v9::appender]'
+/testbed/include/fmt/ranges.h:570:30:   required from 'decltype (ctx.out()) fmt::v9::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v9::range_format::sequence) || (K == fmt::v9::range_format::map)) || (K == fmt::v9::range_format::set)), void>::type>::format(Range&&, FormatContext&) const [with Range = const non_const_only_range<int>&; FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; fmt::v9::range_format K = fmt::v9::range_format::sequence; R = non_const_only_range<int>; Char = char; typename std::enable_if<(((K == fmt::v9::range_format::sequence) || (K == fmt::v9::range_format::map)) || (K == fmt::v9::range_format::set)), void>::type = void; decltype (ctx.out()) = fmt::v9::appender]'
+/testbed/include/fmt/core.h:1335:28:   required from 'static void fmt::v9::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = non_const_only_range<int>; Formatter = fmt::v9::formatter<non_const_only_range<int>, char, void>; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; typename Context::parse_context_type = fmt::v9::basic_format_parse_context<char>]'
+/testbed/include/fmt/core.h:1314:19:   required from 'fmt::v9::detail::value<Context>::value(T&) [with T = const non_const_only_range<int>; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>]'
+/testbed/include/fmt/core.h:1776:14:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_value(T&&) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; T = non_const_only_range<int>&]'
+/testbed/include/fmt/core.h:1793:29:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_arg(T&&) [with bool IS_PACKED = true; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; fmt::v9::detail::type <anonymous> = fmt::v9::detail::type::custom_type; T = non_const_only_range<int>&; typename std::enable_if<IS_PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/core.h:1917:77:   required from 'fmt::v9::format_arg_store<Context, Args>::format_arg_store(T&& ...) [with T = {non_const_only_range<int>&}; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {non_const_only_range<int>}]'
+/testbed/include/fmt/core.h:1934:31:   required from 'constexpr fmt::v9::format_arg_store<Context, typename std::remove_cv<typename std::remove_reference<Args>::type>::type ...> fmt::v9::make_format_args(Args&& ...) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {non_const_only_range<int>&}]'
+/testbed/include/fmt/core.h:3224:44:   required from 'std::string fmt::v9::format(fmt::v9::format_string<T ...>, T&& ...) [with T = {non_const_only_range<int>&}; std::string = std::__cxx11::basic_string<char>; fmt::v9::format_string<T ...> = fmt::v9::basic_format_string<char, non_const_only_range<int>&>]'
+/testbed/test/ranges-test.cc:228:3:   required from here
+/testbed/include/fmt/ranges.h:127:70: error: passing 'const non_const_only_range<int>' as 'this' argument discards qualifiers [-fpermissive]
+  127 | auto range_end(T&& rng) FMT_DECLTYPE_RETURN(static_cast<T&&>(rng).end());
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~^~
+/testbed/include/fmt/ranges.h:100:16: note: in definition of macro 'FMT_DECLTYPE_RETURN'
+  100 |     ->decltype(val) { return val; } \
+      |                ^~~
+/testbed/test/ranges-test.cc:201:18: note:   in call to 'non_const_only_range<T>::const_iterator non_const_only_range<T>::end() [with T = int; non_const_only_range<T>::const_iterator = std::vector<int>::const_iterator]'
+  201 |   const_iterator end() { return vec.end(); }
+      |                  ^~~
+In file included from /testbed/test/ranges-test.cc:12:
+/testbed/include/fmt/ranges.h: In instantiation of 'decltype (ctx.out()) fmt::v9::range_formatter<T, Char, typename std::enable_if<fmt::v9::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, fmt::v9::disjunction<std::integral_constant<bool, ((! std::is_base_of<fmt::v9::detail::unformattable, decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>()))>::value) && (! fmt::v9::detail::has_fallback_formatter<T, Char>::value))>, fmt::v9::detail::has_fallback_formatter<T, Char> > >::value, void>::type>::format(R&&, FormatContext&) const [with R = const non_const_only_range<int>&; FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; T = int; Char = char; typename std::enable_if<fmt::v9::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, fmt::v9::disjunction<std::integral_constant<bool, ((! std::is_base_of<fmt::v9::detail::unformattable, decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>()))>::value) && (! fmt::v9::detail::has_fallback_formatter<T, Char>::value))>, fmt::v9::detail::has_fallback_formatter<T, Char> > >::value, void>::type = void; typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type = int; typename std::remove_reference<_Tp>::type = int; decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>())) = int; typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type = fmt::v9::appender; fmt::v9::detail::has_fallback_formatter<T, Char> = std::integral_constant<bool, false>; decltype (ctx.out()) = fmt::v9::appender]':
+/testbed/include/fmt/ranges.h:570:30:   required from 'decltype (ctx.out()) fmt::v9::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v9::range_format::sequence) || (K == fmt::v9::range_format::map)) || (K == fmt::v9::range_format::set)), void>::type>::format(Range&&, FormatContext&) const [with Range = const non_const_only_range<int>&; FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; fmt::v9::range_format K = fmt::v9::range_format::sequence; R = non_const_only_range<int>; Char = char; typename std::enable_if<(((K == fmt::v9::range_format::sequence) || (K == fmt::v9::range_format::map)) || (K == fmt::v9::range_format::set)), void>::type = void; decltype (ctx.out()) = fmt::v9::appender]'
+/testbed/include/fmt/core.h:1335:28:   required from 'static void fmt::v9::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = non_const_only_range<int>; Formatter = fmt::v9::formatter<non_const_only_range<int>, char, void>; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; typename Context::parse_context_type = fmt::v9::basic_format_parse_context<char>]'
+/testbed/include/fmt/core.h:1314:19:   required from 'fmt::v9::detail::value<Context>::value(T&) [with T = const non_const_only_range<int>; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>]'
+/testbed/include/fmt/core.h:1776:14:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_value(T&&) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; T = non_const_only_range<int>&]'
+/testbed/include/fmt/core.h:1793:29:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_arg(T&&) [with bool IS_PACKED = true; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; fmt::v9::detail::type <anonymous> = fmt::v9::detail::type::custom_type; T = non_const_only_range<int>&; typename std::enable_if<IS_PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/core.h:1917:77:   required from 'fmt::v9::format_arg_store<Context, Args>::format_arg_store(T&& ...) [with T = {non_const_only_range<int>&}; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {non_const_only_range<int>}]'
+/testbed/include/fmt/core.h:1934:31:   required from 'constexpr fmt::v9::format_arg_store<Context, typename std::remove_cv<typename std::remove_reference<Args>::type>::type ...> fmt::v9::make_format_args(Args&& ...) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {non_const_only_range<int>&}]'
+/testbed/include/fmt/core.h:3224:44:   required from 'std::string fmt::v9::format(fmt::v9::format_string<T ...>, T&& ...) [with T = {non_const_only_range<int>&}; std::string = std::__cxx11::basic_string<char>; fmt::v9::format_string<T ...> = fmt::v9::basic_format_string<char, non_const_only_range<int>&>]'
+/testbed/test/ranges-test.cc:228:3:   required from here
+/testbed/include/fmt/ranges.h:138:6: note: candidate: 'template<class T> fmt::v9::enable_if_t<(! fmt::v9::detail::has_member_fn_begin_end_t<T&&>::value), decltype (end(static_cast<T&&>(rng)))> fmt::v9::detail::range_end(T&&)'
+  138 | auto range_end(T&& rng) -> enable_if_t<!has_member_fn_begin_end_t<T&&>::value,
+      |      ^~~~~~~~~
+/testbed/include/fmt/ranges.h:138:6: note:   template argument deduction/substitution failed:
+/testbed/include/fmt/ranges.h: In substitution of 'template<class T> fmt::v9::enable_if_t<(! fmt::v9::detail::has_member_fn_begin_end_t<T&&>::value), decltype (end(static_cast<T&&>(rng)))> fmt::v9::detail::range_end(T&&) [with T = const non_const_only_range<int>&]':
+/testbed/include/fmt/ranges.h:507:33:   required from 'decltype (ctx.out()) fmt::v9::range_formatter<T, Char, typename std::enable_if<fmt::v9::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, fmt::v9::disjunction<std::integral_constant<bool, ((! std::is_base_of<fmt::v9::detail::unformattable, decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>()))>::value) && (! fmt::v9::detail::has_fallback_formatter<T, Char>::value))>, fmt::v9::detail::has_fallback_formatter<T, Char> > >::value, void>::type>::format(R&&, FormatContext&) const [with R = const non_const_only_range<int>&; FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; T = int; Char = char; typename std::enable_if<fmt::v9::conjunction<std::is_same<T, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type>, fmt::v9::disjunction<std::integral_constant<bool, ((! std::is_base_of<fmt::v9::detail::unformattable, decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>()))>::value) && (! fmt::v9::detail::has_fallback_formatter<T, Char>::value))>, fmt::v9::detail::has_fallback_formatter<T, Char> > >::value, void>::type = void; typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type = int; typename std::remove_reference<_Tp>::type = int; decltype (fmt::v9::detail::arg_mapper<fmt::v9::basic_format_context<typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type, Char> >().map(declval<T>())) = int; typename std::conditional<std::is_same<Char, char>::value, fmt::v9::appender, std::back_insert_iterator<fmt::v9::detail::buffer<T> > >::type = fmt::v9::appender; fmt::v9::detail::has_fallback_formatter<T, Char> = std::integral_constant<bool, false>; decltype (ctx.out()) = fmt::v9::appender]'
+/testbed/include/fmt/ranges.h:570:30:   required from 'decltype (ctx.out()) fmt::v9::detail::range_default_formatter<K, R, Char, typename std::enable_if<(((K == fmt::v9::range_format::sequence) || (K == fmt::v9::range_format::map)) || (K == fmt::v9::range_format::set)), void>::type>::format(Range&&, FormatContext&) const [with Range = const non_const_only_range<int>&; FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; fmt::v9::range_format K = fmt::v9::range_format::sequence; R = non_const_only_range<int>; Char = char; typename std::enable_if<(((K == fmt::v9::range_format::sequence) || (K == fmt::v9::range_format::map)) || (K == fmt::v9::range_format::set)), void>::type = void; decltype (ctx.out()) = fmt::v9::appender]'
+/testbed/include/fmt/core.h:1335:28:   required from 'static void fmt::v9::detail::value<Context>::format_custom_arg(void*, typename Context::parse_context_type&, Context&) [with T = non_const_only_range<int>; Formatter = fmt::v9::formatter<non_const_only_range<int>, char, void>; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; typename Context::parse_context_type = fmt::v9::basic_format_parse_context<char>]'
+/testbed/include/fmt/core.h:1314:19:   required from 'fmt::v9::detail::value<Context>::value(T&) [with T = const non_const_only_range<int>; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>]'
+/testbed/include/fmt/core.h:1776:14:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_value(T&&) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; T = non_const_only_range<int>&]'
+/testbed/include/fmt/core.h:1793:29:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_arg(T&&) [with bool IS_PACKED = true; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; fmt::v9::detail::type <anonymous> = fmt::v9::detail::type::custom_type; T = non_const_only_range<int>&; typename std::enable_if<IS_PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/core.h:1917:77:   required from 'fmt::v9::format_arg_store<Context, Args>::format_arg_store(T&& ...) [with T = {non_const_only_range<int>&}; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {non_const_only_range<int>}]'
+/testbed/include/fmt/core.h:1934:31:   required from 'constexpr fmt::v9::format_arg_store<Context, typename std::remove_cv<typename std::remove_reference<Args>::type>::type ...> fmt::v9::make_format_args(Args&& ...) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {non_const_only_range<int>&}]'
+/testbed/include/fmt/core.h:3224:44:   required from 'std::string fmt::v9::format(fmt::v9::format_string<T ...>, T&& ...) [with T = {non_const_only_range<int>&}; std::string = std::__cxx11::basic_string<char>; fmt::v9::format_string<T ...> = fmt::v9::basic_format_string<char, non_const_only_range<int>&>]'
+/testbed/test/ranges-test.cc:228:3:   required from here
+/testbed/include/fmt/ranges.h:139:52: error: 'end' was not declared in this scope
+  139 |                                        decltype(end(static_cast<T&&>(rng)))> {
+      |                                                 ~~~^~~~~~~~~~~~~~~~~~~~~~~
+/testbed/include/fmt/ranges.h:139:52: note: suggested alternatives:
+In file included from /usr/include/c++/11/array:41,
+                 from /usr/include/c++/11/tuple:39,
+                 from /testbed/include/fmt/ranges.h:16,
+                 from /testbed/test/ranges-test.cc:12:
+/usr/include/c++/11/bits/range_access.h:100:5: note:   'std::end'
+  100 |     end(_Tp (&__arr)[_Nm]) noexcept
+      |     ^~~
+/testbed/test/ranges-test.cc:88:6: note:   'adl::end'
+   88 | auto end(const box& b) -> const int* { return &b.value + 1; }
+      |      ^~~
+gmake[3]: *** [test/CMakeFiles/ranges-test.dir/build.make:76: test/CMakeFiles/ranges-test.dir/ranges-test.cc.o] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:562: test/CMakeFiles/ranges-test.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:569: test/CMakeFiles/ranges-test.dir/rule] Error 2
+gmake: *** [Makefile:381: ranges-test] Error 2
+>>>>> Start Test Output
++ echo '>>>>> Start Test Output'
++ ctest --test-dir build -V -R ranges-test
+Internal ctest changing into directory: /testbed/build
+UpdateCTestConfiguration  from :/testbed/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/testbed/build/DartConfiguration.tcl
+Test project /testbed/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 13
+    Start 13: ranges-test
+
+13: Test command: /testbed/build/bin/ranges-test
+13: Test timeout computed to be: 10000000
+13: [==========] Running 25 tests from 2 test suites.
+13: [----------] Global test environment set-up.
+13: [----------] 24 tests from ranges_test
+13: [ RUN      ] ranges_test.format_array
+13: [       OK ] ranges_test.format_array (0 ms)
+13: [ RUN      ] ranges_test.format_2d_array
+13: [       OK ] ranges_test.format_2d_array (0 ms)
+13: [ RUN      ] ranges_test.format_array_of_literals
+13: [       OK ] ranges_test.format_array_of_literals (0 ms)
+13: [ RUN      ] ranges_test.format_vector
+13: [       OK ] ranges_test.format_vector (0 ms)
+13: [ RUN      ] ranges_test.format_vector2
+13: [       OK ] ranges_test.format_vector2 (0 ms)
+13: [ RUN      ] ranges_test.format_map
+13: [       OK ] ranges_test.format_map (0 ms)
+13: [ RUN      ] ranges_test.format_set
+13: [       OK ] ranges_test.format_set (0 ms)
+13: [ RUN      ] ranges_test.format_adl_begin_end
+13: [       OK ] ranges_test.format_adl_begin_end (0 ms)
+13: [ RUN      ] ranges_test.format_pair
+13: [       OK ] ranges_test.format_pair (0 ms)
+13: [ RUN      ] ranges_test.format_tuple
+13: [       OK ] ranges_test.format_tuple (0 ms)
+13: [ RUN      ] ranges_test.format_struct
+13: [       OK ] ranges_test.format_struct (0 ms)
+13: [ RUN      ] ranges_test.format_to
+13: [       OK ] ranges_test.format_to (0 ms)
+13: [ RUN      ] ranges_test.path_like
+13: [       OK ] ranges_test.path_like (0 ms)
+13: [ RUN      ] ranges_test.range
+13: [       OK ] ranges_test.range (0 ms)
+13: [ RUN      ] ranges_test.enum_range
+13: [       OK ] ranges_test.enum_range (0 ms)
+13: [ RUN      ] ranges_test.unformattable_range
+13: [       OK ] ranges_test.unformattable_range (0 ms)
+13: [ RUN      ] ranges_test.join_tuple
+13: [       OK ] ranges_test.join_tuple (0 ms)
+13: [ RUN      ] ranges_test.join_initializer_list
+13: [       OK ] ranges_test.join_initializer_list (0 ms)
+13: [ RUN      ] ranges_test.join_sentinel
+13: [       OK ] ranges_test.join_sentinel (0 ms)
+13: [ RUN      ] ranges_test.join_range
+13: [       OK ] ranges_test.join_range (0 ms)
+13: [ RUN      ] ranges_test.is_printable
+13: [       OK ] ranges_test.is_printable (0 ms)
+13: [ RUN      ] ranges_test.escape_string
+13: [       OK ] ranges_test.escape_string (0 ms)
+13: [ RUN      ] ranges_test.range_of_range_of_mixed_const
+13: [       OK ] ranges_test.range_of_range_of_mixed_const (0 ms)
+13: [ RUN      ] ranges_test.vector_char
+13: [       OK ] ranges_test.vector_char (0 ms)
+13: [----------] 24 tests from ranges_test (0 ms total)
+13: 
+13: [----------] 1 test from ranges_odr_test
+13: [ RUN      ] ranges_odr_test.format_vector
+13: [       OK ] ranges_odr_test.format_vector (0 ms)
+13: [----------] 1 test from ranges_odr_test (0 ms total)
+13: 
+13: [----------] Global test environment tear-down
+13: [==========] 25 tests from 2 test suites ran. (0 ms total)
+13: [  PASSED  ] 25 tests.
+1/1 Test #13: ranges-test ......................   Passed    0.09 sec
+
+The following tests passed:
+	ranges-test
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.09 sec
++ sync
++ echo '>>>>> End Test Output'
++ git checkout 80f8d34427d40ec5e7ce3b10ededc46bd4bd5759 test/ranges-test.cc
+>>>>> End Test Output
+Updated 1 path from 4c72dd5e

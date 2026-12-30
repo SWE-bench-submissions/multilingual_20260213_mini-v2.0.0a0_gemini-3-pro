@@ -1,0 +1,97 @@
+2026-02-08 17:39:47,769 - INFO - Creating container for apache__druid-13704...
+2026-02-08 17:39:51,487 - INFO - Container for apache__druid-13704 created: c5851737c9eca95b50fa3debf206444cce52b24bfc6caca8c3cf1162a6a34204
+2026-02-08 17:39:53,744 - INFO - Container for apache__druid-13704 started: c5851737c9eca95b50fa3debf206444cce52b24bfc6caca8c3cf1162a6a34204
+2026-02-08 17:39:53,745 - INFO - Intermediate patch for apache__druid-13704 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/apache__druid-13704/patch.diff, now applying to container...
+2026-02-08 17:39:54,732 - INFO - >>>>> Applied Patch:
+Checking patch processing/src/main/java/org/apache/druid/query/aggregation/post/ArithmeticPostAggregator.java...
+Applied patch processing/src/main/java/org/apache/druid/query/aggregation/post/ArithmeticPostAggregator.java cleanly.
+
+2026-02-08 17:39:56,202 - INFO - Git diff before:
+diff --git a/pom.xml b/pom.xml
+index fed48a176d..16a45f9871 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -1511,7 +1511,7 @@
+                                 <projectName>Apache Druid</projectName>
+                             </properties>
+                             <resourceBundles>
+-                                <resourceBundle>org.apache.apache.resources:apache-jar-resource-bundle:1.5-SNAPSHOT</resourceBundle>
++                                <resourceBundle>org.apache.apache.resources:apache-jar-resource-bundle:1.5</resourceBundle>
+                             </resourceBundles>
+                         </configuration>
+                     </execution>
+diff --git a/processing/src/main/java/org/apache/druid/query/aggregation/post/ArithmeticPostAggregator.java b/processing/src/main/java/org/apache/druid/query/aggregation/post/ArithmeticPostAggregator.java
+index d79682dbff..a4b5488905 100644
+--- a/processing/src/main/java/org/apache/druid/query/aggregation/post/ArithmeticPostAggregator.java
++++ b/processing/src/main/java/org/apache/druid/query/aggregation/post/ArithmeticPostAggregator.java
+@@ -203,6 +203,7 @@ public class ArithmeticPostAggregator implements PostAggregator
+         return false;
+       case MINUS:
+       case DIV:
++      case POW:
+       case QUOTIENT:
+         return true;
+       default:
+@@ -240,6 +241,13 @@ public class ArithmeticPostAggregator implements PostAggregator
+         return (rhs == 0.0) ? 0 : (lhs / rhs);
+       }
+     },
++    POW("pow") {
++      @Override
++      public double compute(double lhs, double rhs)
++      {
++        return Math.pow(lhs, rhs);
++      }
++    },
+     QUOTIENT("quotient") {
+       @Override
+       public double compute(double lhs, double rhs)
+2026-02-08 17:39:56,202 - INFO - Eval script for apache__druid-13704 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/apache__druid-13704/eval.sh; copying to container...
+2026-02-08 17:43:12,374 - INFO - Test runtime: 196.11 seconds
+2026-02-08 17:43:12,374 - INFO - Test output for apache__druid-13704 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/apache__druid-13704/test_output.txt
+2026-02-08 17:43:12,421 - INFO - Git diff after:
+diff --git a/pom.xml b/pom.xml
+index fed48a176d..16a45f9871 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -1511,7 +1511,7 @@
+                                 <projectName>Apache Druid</projectName>
+                             </properties>
+                             <resourceBundles>
+-                                <resourceBundle>org.apache.apache.resources:apache-jar-resource-bundle:1.5-SNAPSHOT</resourceBundle>
++                                <resourceBundle>org.apache.apache.resources:apache-jar-resource-bundle:1.5</resourceBundle>
+                             </resourceBundles>
+                         </configuration>
+                     </execution>
+diff --git a/processing/src/main/java/org/apache/druid/query/aggregation/post/ArithmeticPostAggregator.java b/processing/src/main/java/org/apache/druid/query/aggregation/post/ArithmeticPostAggregator.java
+index d79682dbff..a4b5488905 100644
+--- a/processing/src/main/java/org/apache/druid/query/aggregation/post/ArithmeticPostAggregator.java
++++ b/processing/src/main/java/org/apache/druid/query/aggregation/post/ArithmeticPostAggregator.java
+@@ -203,6 +203,7 @@ public class ArithmeticPostAggregator implements PostAggregator
+         return false;
+       case MINUS:
+       case DIV:
++      case POW:
+       case QUOTIENT:
+         return true;
+       default:
+@@ -240,6 +241,13 @@ public class ArithmeticPostAggregator implements PostAggregator
+         return (rhs == 0.0) ? 0 : (lhs / rhs);
+       }
+     },
++    POW("pow") {
++      @Override
++      public double compute(double lhs, double rhs)
++      {
++        return Math.pow(lhs, rhs);
++      }
++    },
+     QUOTIENT("quotient") {
+       @Override
+       public double compute(double lhs, double rhs)
+2026-02-08 17:43:12,422 - INFO - Grading answer for apache__druid-13704...
+2026-02-08 17:43:12,422 - INFO - report: {'apache__druid-13704': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['org.apache.druid.query.aggregation.post.ArithmeticPostAggregatorTest#testPow'], 'failure': []}, 'PASS_TO_PASS': {'success': ['org.apache.druid.query.aggregation.post.ArithmeticPostAggregatorTest#testDiv', 'org.apache.druid.query.aggregation.post.ArithmeticPostAggregatorTest#testQuotient'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for apache__druid-13704: resolved: True
+2026-02-08 17:43:12,422 - INFO - Attempting to stop container sweb.eval.apache__druid-13704.mini-v2-final-gemini-3-pro...
+2026-02-08 17:43:55,068 - INFO - Attempting to remove container sweb.eval.apache__druid-13704.mini-v2-final-gemini-3-pro...
+2026-02-08 17:43:56,180 - INFO - Container sweb.eval.apache__druid-13704.mini-v2-final-gemini-3-pro removed.

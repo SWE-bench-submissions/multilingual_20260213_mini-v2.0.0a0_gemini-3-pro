@@ -1,0 +1,24 @@
+diff --git a/src/PhpSpreadsheet/Reader/Ods/FormulaTranslator.php b/src/PhpSpreadsheet/Reader/Ods/FormulaTranslator.php
+index 27862d7a5..c822baece 100644
+--- a/src/PhpSpreadsheet/Reader/Ods/FormulaTranslator.php
++++ b/src/PhpSpreadsheet/Reader/Ods/FormulaTranslator.php
+@@ -15,6 +15,9 @@ class FormulaTranslator
+         //  and assume that the second worksheet reference is the same as the first
+         $excelAddress = (string) preg_replace(
+             [
++                '/\$?\'((?:[^\']|\'\')*)\'\.([^\.]+):\$?\'((?:[^\']|\'\')*)\'\.([^\.]+)/miu', // Quoted Cell range reference 3-d
++                '/\$?\'((?:[^\']|\'\')*)\'\.([^\.]+):\.([^\.]+)/miu', // Quoted Cell range reference in another sheet
++                '/\$?\'((?:[^\']|\'\')*)\'\.([^\.]+)/miu', // Quoted Cell reference in another sheet
+                 '/\$?([^\.]+)\.([^\.]+):\$?([^\.]+)\.([^\.]+)/miu',
+                 '/\$?([^\.]+)\.([^\.]+):\.([^\.]+)/miu', // Cell range reference in another sheet
+                 '/\$?([^\.]+)\.([^\.]+)/miu', // Cell reference in another sheet
+@@ -22,6 +25,9 @@ class FormulaTranslator
+                 '/\.([^\.]+)/miu', // Simple cell reference
+             ],
+             [
++                "'$1'!$2:$4",
++                "'$1'!$2:$3",
++                "'$1'!$2",
+                 '$1!$2:$4',
+                 '$1!$2:$3',
+                 '$1!$2',

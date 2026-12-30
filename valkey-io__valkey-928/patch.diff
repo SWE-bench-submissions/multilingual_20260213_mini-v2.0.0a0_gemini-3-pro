@@ -1,0 +1,13 @@
+diff --git a/src/cluster_legacy.c b/src/cluster_legacy.c
+index 33ef7054e..e3fdd6e83 100644
+--- a/src/cluster_legacy.c
++++ b/src/cluster_legacy.c
+@@ -6283,7 +6283,7 @@ void clusterCommandSetSlot(client *c) {
+      * This ensures that all replicas have the latest topology information, enabling
+      * a reliable slot ownership transfer even if the primary node went down during
+      * the process. */
+-    if (nodeIsPrimary(myself) && myself->num_replicas != 0 && !c->flag.replication_done) {
++    if (server.cluster_allow_replica_migration && nodeIsPrimary(myself) && myself->num_replicas != 0 && !c->flag.replication_done) {
+         /* Iterate through the list of replicas to check if there are any running
+          * version 7.2 or older. Replicas running on these versions do
+          * not support the CLUSTER SETSLOT command on replicas. If such a replica

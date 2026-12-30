@@ -1,0 +1,48 @@
+diff --git a/src/diff/children.js b/src/diff/children.js
+index a2d59c2f..6b985104 100644
+--- a/src/diff/children.js
++++ b/src/diff/children.js
+@@ -53,7 +53,7 @@ export function diffChildren(
+ 		// If this newVNode is being reused (e.g. <div>{reuse}{reuse}</div>) in the same diff,
+ 		// or we are rendering a component (e.g. setState) copy the oldVNodes so it can have
+ 		// it's own DOM & etc. pointers
+-		else if (typeof childVNode == 'string' || typeof childVNode == 'number') {
++		else if (typeof childVNode == 'string' || typeof childVNode == 'number' || typeof childVNode == 'bigint') {
+ 			childVNode = newParentVNode._children[i] = createVNode(
+ 				null,
+ 				childVNode,
+diff --git a/src/index.d.ts b/src/index.d.ts
+index d2d80e63..00c52bb2 100644
+--- a/src/index.d.ts
++++ b/src/index.d.ts
+@@ -50,7 +50,7 @@ declare namespace preact {
+ 		| number
+ 		| boolean
+ 		| null
+-		| undefined;
++		| undefined | bigint;
+ 	type ComponentChildren = ComponentChild[] | ComponentChild;
+ 
+ 	interface Attributes {
+@@ -279,7 +279,7 @@ declare namespace preact {
+ 	function createRef<T = any>(): RefObject<T>;
+ 	function toChildArray(
+ 		children: ComponentChildren
+-	): Array<VNode | string | number>;
++	): Array<VNode | string | number | bigint>;
+ 	function isValidElement(vnode: any): vnode is VNode;
+ 
+ 	//
+diff --git a/src/internal.d.ts b/src/internal.d.ts
+index a1014112..08a8db3a 100644
+--- a/src/internal.d.ts
++++ b/src/internal.d.ts
+@@ -47,7 +47,7 @@ export type ComponentChild =
+ 	| number
+ 	| boolean
+ 	| null
+-	| undefined;
++	| undefined | bigint;
+ export type ComponentChildren = ComponentChild[] | ComponentChild;
+ 
+ export interface FunctionComponent<P = {}> extends preact.FunctionComponent<P> {

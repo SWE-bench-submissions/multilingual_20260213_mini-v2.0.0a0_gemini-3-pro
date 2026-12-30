@@ -1,0 +1,26 @@
+diff --git a/src/diff/index.js b/src/diff/index.js
+index a545a320..9a9a4e44 100644
+--- a/src/diff/index.js
++++ b/src/diff/index.js
+@@ -438,7 +438,7 @@ function diffElementNodes(
+ 			if (
+ 				'value' in newProps &&
+ 				(i = newProps.value) !== undefined &&
+-				i !== dom.value
++				i !== dom.value || (dom.tagName === 'PROGRESS' && i === 0)
+ 			) {
+ 				setProperty(dom, 'value', i, oldProps.value, false);
+ 			}
+diff --git a/src/diff/props.js b/src/diff/props.js
+index 0d98cf14..50e2f038 100644
+--- a/src/diff/props.js
++++ b/src/diff/props.js
+@@ -114,7 +114,7 @@ export function setProperty(dom, name, value, oldValue, isSvg) {
+ 		name !== 'download' &&
+ 		name !== 'href' &&
+ 		!isSvg &&
+-		name in dom
++		name in dom && (name !== 'value' || dom.tagName !== 'PROGRESS')
+ 	) {
+ 		dom[name] = value == null ? '' : value;
+ 	} else if (typeof value != 'function' && name !== 'dangerouslySetInnerHTML') {

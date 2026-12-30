@@ -1,0 +1,31 @@
+diff --git a/include/fmt/ranges.h b/include/fmt/ranges.h
+index 2105a668..9ba0d3e4 100644
+--- a/include/fmt/ranges.h
++++ b/include/fmt/ranges.h
+@@ -375,11 +375,11 @@ struct formatter<TupleT, Char,
+ 
+ template <typename T, typename Char> struct is_range {
+   static constexpr const bool value =
+-      detail::is_range_<T>::value && !detail::is_std_string_like<T>::value &&
+-      !std::is_convertible<T, std::basic_string<Char>>::value &&
+-      !std::is_convertible<T, detail::std_string_view<Char>>::value;
++      detail::is_range_<T>::value &&
++      !std::is_base_of<detail::std_string_view<Char>, remove_cvref_t<T>>::value &&
++      !std::is_base_of<basic_string_view<Char>, remove_cvref_t<T>>::value &&
++      !std::is_convertible<T, std::basic_string<Char>>::value;
+ };
+-
+ namespace detail {
+ template <typename Context> struct range_mapper {
+   using mapper = arg_mapper<Context>;
+@@ -564,8 +564,8 @@ struct range_default_formatter<
+     return underlying_.parse(ctx);
+   }
+ 
+-  template <typename FormatContext>
+-  auto format(range_type& range, FormatContext& ctx) const
++  template <typename Range, typename FormatContext>
++  auto format(Range&& range, FormatContext& ctx) const
+       -> decltype(ctx.out()) {
+     return underlying_.format(range, ctx);
+   }

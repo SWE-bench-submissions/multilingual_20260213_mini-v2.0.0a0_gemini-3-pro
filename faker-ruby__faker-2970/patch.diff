@@ -1,0 +1,13 @@
+diff --git a/lib/faker/default/internet.rb b/lib/faker/default/internet.rb
+index 688b9f89..6e056ae7 100644
+--- a/lib/faker/default/internet.rb
++++ b/lib/faker/default/internet.rb
+@@ -68,7 +68,7 @@ module Faker
+             names = specifier&.gsub("'", '')&.split
+             shuffled_names = shuffle(names)
+ 
+-            return shuffled_names.join(sample(separators)).downcase
++            return shuffled_names.map { |name| name.gsub(/[._]/, "") }.join(sample(separators)).downcase
+           when Integer
+             # If specifier is Integer and has large value, Argument error exception is raised to overcome memory full error
+             raise ArgumentError, 'Given argument is too large' if specifier > 10**6

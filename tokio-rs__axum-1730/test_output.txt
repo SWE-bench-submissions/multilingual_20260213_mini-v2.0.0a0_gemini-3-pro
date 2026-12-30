@@ -1,0 +1,45 @@
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git checkout b4204e223dc96df3d51fc8893f32d37b66be7005 axum-macros/tests/debug_handler/fail/wrong_return_type.stderr axum-macros/tests/from_request/fail/generic_without_via.stderr axum-macros/tests/from_request/fail/generic_without_via_rejection.stderr axum-macros/tests/from_request/fail/override_rejection_on_enum_without_via.stderr axum-macros/tests/typed_path/fail/not_deserialize.stderr axum/src/routing/tests/mod.rs
+Updated 0 paths from 10e7bd91
++ git apply --verbose --reject -
+Checking patch axum-macros/tests/debug_handler/fail/wrong_return_type.stderr...
+Checking patch axum-macros/tests/from_request/fail/generic_without_via.stderr...
+Checking patch axum-macros/tests/from_request/fail/generic_without_via_rejection.stderr...
+Checking patch axum-macros/tests/from_request/fail/override_rejection_on_enum_without_via.stderr...
+Checking patch axum-macros/tests/typed_path/fail/not_deserialize.stderr...
+Checking patch axum/src/routing/tests/mod.rs...
+Applied patch axum-macros/tests/debug_handler/fail/wrong_return_type.stderr cleanly.
+Applied patch axum-macros/tests/from_request/fail/generic_without_via.stderr cleanly.
+Applied patch axum-macros/tests/from_request/fail/generic_without_via_rejection.stderr cleanly.
+Applied patch axum-macros/tests/from_request/fail/override_rejection_on_enum_without_via.stderr cleanly.
+Applied patch axum-macros/tests/typed_path/fail/not_deserialize.stderr cleanly.
+Applied patch axum/src/routing/tests/mod.rs cleanly.
+>>>>> Start Test Output
++ echo '>>>>> Start Test Output'
++ RUSTFLAGS=-Awarnings
++ cargo test --package axum --lib -- routing::tests::mod state
+warning: /testbed/axum-extra/Cargo.toml: `default_features` is deprecated in favor of `default-features` and will not work in the 2024 edition
+(in the `tower` dependency)
+   Compiling axum-core v0.3.2 (/testbed/axum-core)
+   Compiling axum v0.6.5 (/testbed/axum)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 51s
+     Running unittests src/lib.rs (target/debug/deps/axum-19c91b01e7b984e0)
+
+running 7 tests
+test routing::method_routing::tests::accessing_state ... ok
+test routing::method_routing::tests::merge_accessing_state ... ok
+test routing::method_routing::tests::fallback_accessing_state ... ok
+test routing::tests::extract_state ... ok
+test routing::tests::fallback::fallback_accessing_state ... ok
+test routing::tests::explicitly_set_state ... ok
+test handler::tests::with_layer_that_changes_request_body_and_state ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 261 filtered out; finished in 0.00s
+
++ sync
+>>>>> End Test Output
++ echo '>>>>> End Test Output'
++ git checkout b4204e223dc96df3d51fc8893f32d37b66be7005 axum-macros/tests/debug_handler/fail/wrong_return_type.stderr axum-macros/tests/from_request/fail/generic_without_via.stderr axum-macros/tests/from_request/fail/generic_without_via_rejection.stderr axum-macros/tests/from_request/fail/override_rejection_on_enum_without_via.stderr axum-macros/tests/typed_path/fail/not_deserialize.stderr axum/src/routing/tests/mod.rs
+Updated 6 paths from 10e7bd91

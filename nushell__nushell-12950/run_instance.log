@@ -1,0 +1,53 @@
+2026-02-08 18:07:20,753 - INFO - Creating container for nushell__nushell-12950...
+2026-02-08 18:07:25,284 - INFO - Container for nushell__nushell-12950 created: ba4bf38b1e5299d3b402324bf3ee35ee2d0b04f546a418ebfb0cb619be757438
+2026-02-08 18:07:27,867 - INFO - Container for nushell__nushell-12950 started: ba4bf38b1e5299d3b402324bf3ee35ee2d0b04f546a418ebfb0cb619be757438
+2026-02-08 18:07:27,867 - INFO - Intermediate patch for nushell__nushell-12950 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/nushell__nushell-12950/patch.diff, now applying to container...
+2026-02-08 18:07:29,127 - INFO - >>>>> Applied Patch:
+Checking patch crates/nu-command/src/system/run_external.rs...
+Applied patch crates/nu-command/src/system/run_external.rs cleanly.
+
+2026-02-08 18:07:30,012 - INFO - Git diff before:
+diff --git a/crates/nu-command/src/system/run_external.rs b/crates/nu-command/src/system/run_external.rs
+index 15bf6ebfd..455d8ecbd 100644
+--- a/crates/nu-command/src/system/run_external.rs
++++ b/crates/nu-command/src/system/run_external.rs
+@@ -314,7 +314,11 @@ fn expand_glob(arg: &str, cwd: &Path, span: Span) -> Result<Vec<String>, ShellEr
+         // Strip PWD from the resulting paths if possible.
+         let path_stripped = path.strip_prefix(cwd).unwrap_or(&path);
+         let path_string = path_stripped.to_string_lossy().to_string();
+-        result.push(path_string);
++        if path_string.is_empty() {
++            result.push(".".to_string());
++        } else {
++            result.push(path_string);
++        }
+     }
+ 
+     if result.is_empty() {
+2026-02-08 18:07:30,012 - INFO - Eval script for nushell__nushell-12950 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/nushell__nushell-12950/eval.sh; copying to container...
+2026-02-08 18:09:26,763 - INFO - Test runtime: 116.70 seconds
+2026-02-08 18:09:26,764 - INFO - Test output for nushell__nushell-12950 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/nushell__nushell-12950/test_output.txt
+2026-02-08 18:09:26,816 - INFO - Git diff after:
+diff --git a/crates/nu-command/src/system/run_external.rs b/crates/nu-command/src/system/run_external.rs
+index 15bf6ebfd..455d8ecbd 100644
+--- a/crates/nu-command/src/system/run_external.rs
++++ b/crates/nu-command/src/system/run_external.rs
+@@ -314,7 +314,11 @@ fn expand_glob(arg: &str, cwd: &Path, span: Span) -> Result<Vec<String>, ShellEr
+         // Strip PWD from the resulting paths if possible.
+         let path_stripped = path.strip_prefix(cwd).unwrap_or(&path);
+         let path_string = path_stripped.to_string_lossy().to_string();
+-        result.push(path_string);
++        if path_string.is_empty() {
++            result.push(".".to_string());
++        } else {
++            result.push(path_string);
++        }
+     }
+ 
+     if result.is_empty() {
+2026-02-08 18:09:26,816 - INFO - Grading answer for nushell__nushell-12950...
+2026-02-08 18:09:26,817 - INFO - report: {'nushell__nushell-12950': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['shell::pipeline::commands::external::pass_dot_as_external_arguments'], 'failure': []}, 'PASS_TO_PASS': {'success': ['shell::pipeline::commands::external::correctly_escape_external_arguments'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for nushell__nushell-12950: resolved: True
+2026-02-08 18:09:26,817 - INFO - Attempting to stop container sweb.eval.nushell__nushell-12950.mini-v2-final-gemini-3-pro...
+2026-02-08 18:09:48,261 - INFO - Attempting to remove container sweb.eval.nushell__nushell-12950.mini-v2-final-gemini-3-pro...
+2026-02-08 18:09:51,435 - INFO - Container sweb.eval.nushell__nushell-12950.mini-v2-final-gemini-3-pro removed.

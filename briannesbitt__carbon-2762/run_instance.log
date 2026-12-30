@@ -1,0 +1,129 @@
+2026-02-08 17:49:52,836 - INFO - Creating container for briannesbitt__carbon-2762...
+2026-02-08 17:50:02,210 - INFO - Container for briannesbitt__carbon-2762 created: 232cde067ddf1dcd6c2f966d309166f8e7619d36175434600fd7e0cfa35c8969
+2026-02-08 17:50:02,714 - INFO - Container for briannesbitt__carbon-2762 started: 232cde067ddf1dcd6c2f966d309166f8e7619d36175434600fd7e0cfa35c8969
+2026-02-08 17:50:02,714 - INFO - Intermediate patch for briannesbitt__carbon-2762 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/briannesbitt__carbon-2762/patch.diff, now applying to container...
+2026-02-08 17:50:05,709 - INFO - >>>>> Applied Patch:
+Checking patch src/Carbon/CarbonInterval.php...
+Applied patch src/Carbon/CarbonInterval.php cleanly.
+
+2026-02-08 17:50:06,141 - INFO - Git diff before:
+diff --git a/src/Carbon/CarbonInterval.php b/src/Carbon/CarbonInterval.php
+index e3ee01d1..c7bcbb5a 100644
+--- a/src/Carbon/CarbonInterval.php
++++ b/src/Carbon/CarbonInterval.php
+@@ -310,6 +310,34 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+         ];
+     }
+ 
++    private function fixCascade()
++    {
++        $factors = static::getCascadeFactors();
++        $allowed = [];
++
++        foreach ($factors as $source => [$factor, $target]) {
++            $allowed[] = static::standardizeUnit($source);
++            $allowed[] = static::standardizeUnit($target);
++        }
++
++        $allowed = array_unique($allowed);
++
++        if ($this->d !== 0 && !\in_array('dayz', $allowed)) {
++            $this->h += $this->d * 24;
++            $this->d = 0;
++        }
++
++        if ($this->h !== 0 && !\in_array('hours', $allowed)) {
++            $this->i += $this->h * 60;
++            $this->h = 0;
++        }
++
++        if ($this->i !== 0 && !\in_array('minutes', $allowed)) {
++            $this->s += $this->i * 60;
++            $this->i = 0;
++        }
++    }
++
+     private static function standardizeUnit($unit)
+     {
+         $unit = rtrim($unit, 'sz').'s';
+@@ -370,6 +398,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+             parent::__construct(static::getDateIntervalSpec($years));
+             $this->f = $years->f;
+             self::copyNegativeUnits($years, $this);
++            $this->fixCascade();
+ 
+             return;
+         }
+@@ -406,6 +435,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+         if ($microseconds !== null) {
+             $this->f = $microseconds / Carbon::MICROSECONDS_PER_SECOND;
+         }
++        $this->fixCascade();
+     }
+ 
+     /**
+2026-02-08 17:50:06,141 - INFO - Eval script for briannesbitt__carbon-2762 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/briannesbitt__carbon-2762/eval.sh; copying to container...
+2026-02-08 17:50:08,105 - INFO - Test runtime: 1.92 seconds
+2026-02-08 17:50:08,105 - INFO - Test output for briannesbitt__carbon-2762 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/briannesbitt__carbon-2762/test_output.txt
+2026-02-08 17:50:08,158 - INFO - Git diff after:
+diff --git a/src/Carbon/CarbonInterval.php b/src/Carbon/CarbonInterval.php
+index e3ee01d1..c7bcbb5a 100644
+--- a/src/Carbon/CarbonInterval.php
++++ b/src/Carbon/CarbonInterval.php
+@@ -310,6 +310,34 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+         ];
+     }
+ 
++    private function fixCascade()
++    {
++        $factors = static::getCascadeFactors();
++        $allowed = [];
++
++        foreach ($factors as $source => [$factor, $target]) {
++            $allowed[] = static::standardizeUnit($source);
++            $allowed[] = static::standardizeUnit($target);
++        }
++
++        $allowed = array_unique($allowed);
++
++        if ($this->d !== 0 && !\in_array('dayz', $allowed)) {
++            $this->h += $this->d * 24;
++            $this->d = 0;
++        }
++
++        if ($this->h !== 0 && !\in_array('hours', $allowed)) {
++            $this->i += $this->h * 60;
++            $this->h = 0;
++        }
++
++        if ($this->i !== 0 && !\in_array('minutes', $allowed)) {
++            $this->s += $this->i * 60;
++            $this->i = 0;
++        }
++    }
++
+     private static function standardizeUnit($unit)
+     {
+         $unit = rtrim($unit, 'sz').'s';
+@@ -370,6 +398,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+             parent::__construct(static::getDateIntervalSpec($years));
+             $this->f = $years->f;
+             self::copyNegativeUnits($years, $this);
++            $this->fixCascade();
+ 
+             return;
+         }
+@@ -406,6 +435,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+         if ($microseconds !== null) {
+             $this->f = $microseconds / Carbon::MICROSECONDS_PER_SECOND;
+         }
++        $this->fixCascade();
+     }
+ 
+     /**
+2026-02-08 17:50:08,158 - INFO - Grading answer for briannesbitt__carbon-2762...
+2026-02-08 17:50:08,158 - INFO - report: {'briannesbitt__carbon-2762': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['Rounding > With cascade factors', 'Rounding > Ceil'], 'failure': []}, 'PASS_TO_PASS': {'success': ['Rounding > Throws exception for composite interval', 'Rounding > Floor', 'Rounding > Round', 'Rounding > Total after round'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for briannesbitt__carbon-2762: resolved: True
+2026-02-08 17:50:08,158 - INFO - Attempting to stop container sweb.eval.briannesbitt__carbon-2762.mini-v2-final-gemini-3-pro...
+2026-02-08 17:50:34,428 - INFO - Attempting to remove container sweb.eval.briannesbitt__carbon-2762.mini-v2-final-gemini-3-pro...
+2026-02-08 17:50:35,462 - INFO - Container sweb.eval.briannesbitt__carbon-2762.mini-v2-final-gemini-3-pro removed.

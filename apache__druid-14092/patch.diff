@@ -1,0 +1,126 @@
+diff --git a/server/src/main/java/org/apache/druid/discovery/DruidLeaderClient.java b/server/src/main/java/org/apache/druid/discovery/DruidLeaderClient.java
+index 0679ac39e4..a6142726b6 100644
+--- a/server/src/main/java/org/apache/druid/discovery/DruidLeaderClient.java
++++ b/server/src/main/java/org/apache/druid/discovery/DruidLeaderClient.java
+@@ -44,6 +44,7 @@ import java.io.IOException;
+ import java.net.MalformedURLException;
+ import java.net.URL;
+ import java.nio.charset.StandardCharsets;
++import java.util.Collection;
+ import java.util.Iterator;
+ import java.util.concurrent.ExecutionException;
+ import java.util.concurrent.TimeUnit;
+@@ -132,10 +133,18 @@ public class DruidLeaderClient
+    */
+   public <T, H extends FullResponseHolder<T>> H go(Request request, HttpResponseHandler<H, H> responseHandler)
+       throws IOException, InterruptedException
++  {
++    return go(request, responseHandler, null);
++  }
++
++  public <T, H extends FullResponseHolder<T>> H go(
++      Request request,
++      HttpResponseHandler<H, H> responseHandler,
++      @Nullable Collection<HttpResponseStatus> statusCodesToHandle
++  ) throws IOException, InterruptedException
+   {
+     Preconditions.checkState(lifecycleLock.awaitStarted(1, TimeUnit.MILLISECONDS));
+     for (int counter = 0; counter < MAX_RETRIES; counter++) {
+-
+       final H fullResponseHolder;
+ 
+       try {
+@@ -154,36 +163,22 @@ public class DruidLeaderClient
+         log.warn(ex, "Request[%s] failed.", request.getUrl());
+ 
+         try {
+-          if (request.getUrl().getQuery() == null) {
+-            request = withUrl(
+-                request,
+-                new URL(StringUtils.format("%s%s", getCurrentKnownLeader(false), request.getUrl().getPath()))
+-            );
+-          } else {
+-            request = withUrl(
+-                request,
+-                new URL(StringUtils.format(
+-                    "%s%s?%s",
+-                    getCurrentKnownLeader(false),
+-                    request.getUrl().getPath(),
+-                    request.getUrl().getQuery()
+-                ))
+-            );
+-          }
++          request = getRequestWithNewLeader(request);
+           continue;
+         }
+         catch (MalformedURLException e) {
+           // Not an IOException; this is our own fault.
+           throw new ISE(
+               e,
+-              "failed to build url with path[%] and query string [%s].",
++              "failed to build url with path[%s] and query string [%s].",
+               request.getUrl().getPath(),
+               request.getUrl().getQuery()
+           );
+         }
+       }
+ 
+-      if (HttpResponseStatus.TEMPORARY_REDIRECT.equals(fullResponseHolder.getResponse().getStatus())) {
++      HttpResponseStatus status = fullResponseHolder.getResponse().getStatus();
++      if (HttpResponseStatus.TEMPORARY_REDIRECT.equals(status)) {
+         String redirectUrlStr = fullResponseHolder.getResponse().headers().get("Location");
+         if (redirectUrlStr == null) {
+           throw new IOE("No redirect location is found in response from url[%s].", request.getUrl());
+@@ -213,14 +208,51 @@ public class DruidLeaderClient
+         ));
+ 
+         request = withUrl(request, redirectUrl);
+-      } else {
++      } else if (status.getCode() == 200 || (statusCodesToHandle != null && statusCodesToHandle.contains(status))) {
+         return fullResponseHolder;
++      } else {
++        log.warn("Request[%s] failed with status[%s]. Retrying.", request.getUrl(), status);
++        if (counter == MAX_RETRIES - 1) {
++          return fullResponseHolder;
++        }
++
++        try {
++          request = getRequestWithNewLeader(request);
++        }
++        catch (MalformedURLException e) {
++          throw new ISE(
++              e,
++              "failed to build url with path[%s] and query string [%s].",
++              request.getUrl().getPath(),
++              request.getUrl().getQuery()
++          );
++        }
+       }
+     }
+ 
+     throw new IOE("Retries exhausted, couldn't fulfill request to [%s].", request.getUrl());
+   }
+ 
++  private Request getRequestWithNewLeader(Request request) throws IOException
++  {
++    if (request.getUrl().getQuery() == null) {
++      return withUrl(
++          request,
++          new URL(StringUtils.format("%s%s", getCurrentKnownLeader(false), request.getUrl().getPath()))
++      );
++    } else {
++      return withUrl(
++          request,
++          new URL(StringUtils.format(
++              "%s%s?%s",
++              getCurrentKnownLeader(false),
++              request.getUrl().getPath(),
++              request.getUrl().getQuery()
++          ))
++      );
++    }
++  }
++
+   public String findCurrentLeader()
+   {
+     Preconditions.checkState(lifecycleLock.awaitStarted(1, TimeUnit.MILLISECONDS));

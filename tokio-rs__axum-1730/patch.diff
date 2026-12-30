@@ -1,0 +1,60 @@
+diff --git a/axum/src/routing/method_routing.rs b/axum/src/routing/method_routing.rs
+index 10fc3317..59e71e62 100644
+--- a/axum/src/routing/method_routing.rs
++++ b/axum/src/routing/method_routing.rs
+@@ -12,6 +12,8 @@ use crate::{
+     response::Response,
+     routing::{future::RouteFuture, Fallback, MethodFilter, Route},
+ };
++use std::pin::Pin;
++use pin_project_lite::pin_project;
+ use axum_core::response::IntoResponse;
+ use bytes::BytesMut;
+ use std::{
+@@ -1267,6 +1269,46 @@ where
+     }
+ }
+ 
++
++impl<S, B, E> Handler<(), S, B> for MethodRouter<S, B, E>
++where
++    S: Clone + Send + Sync + 'static,
++    B: HttpBody + Send + 'static,
++    E: IntoResponse + Send + 'static,
++{
++    type Future = MethodRouterFuture<B, E>;
++
++    fn call(mut self, req: Request<B>, state: S) -> Self::Future {
++        MethodRouterFuture {
++            inner: self.call_with_state(req, state),
++        }
++    }
++}
++
++pin_project! {
++    /// Future for [`MethodRouter`] implementation of [`Handler`].
++    pub struct MethodRouterFuture<B, E> {
++        #[pin]
++        inner: RouteFuture<B, E>,
++    }
++}
++
++impl<B, E> std::future::Future for MethodRouterFuture<B, E>
++where
++    B: HttpBody,
++    E: IntoResponse,
++{
++    type Output = Response;
++
++    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
++        let this = self.project();
++        match this.inner.poll(cx) {
++            Poll::Ready(Ok(res)) => Poll::Ready(res),
++            Poll::Ready(Err(err)) => Poll::Ready(err.into_response()),
++            Poll::Pending => Poll::Pending,
++        }
++    }
++}
+ #[cfg(test)]
+ mod tests {
+     use super::*;

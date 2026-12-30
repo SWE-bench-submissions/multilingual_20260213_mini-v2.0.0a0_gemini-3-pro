@@ -1,0 +1,15 @@
+diff --git a/model/labels/labels.go b/model/labels/labels.go
+index e99824826..b060e7fcb 100644
+--- a/model/labels/labels.go
++++ b/model/labels/labels.go
+@@ -349,7 +349,9 @@ func (ls Labels) DropMetricName() Labels {
+ 			if i == 0 { // Make common case fast with no allocations.
+ 				return ls[1:]
+ 			}
+-			return append(ls[:i], ls[i+1:]...)
++			newLs := make(Labels, 0, len(ls)-1)
++			newLs = append(newLs, ls[:i]...)
++			return append(newLs, ls[i+1:]...)
+ 		}
+ 	}
+ 	return ls

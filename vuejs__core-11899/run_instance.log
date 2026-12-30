@@ -1,0 +1,69 @@
+2026-02-08 18:20:08,604 - INFO - Creating container for vuejs__core-11899...
+2026-02-08 18:20:11,140 - INFO - Container for vuejs__core-11899 created: 58ad4ce80c212205e270c8fa2a4472a93277f70e548d78dfdb4ba66b31a35323
+2026-02-08 18:20:12,081 - INFO - Container for vuejs__core-11899 started: 58ad4ce80c212205e270c8fa2a4472a93277f70e548d78dfdb4ba66b31a35323
+2026-02-08 18:20:12,081 - INFO - Intermediate patch for vuejs__core-11899 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/vuejs__core-11899/patch.diff, now applying to container...
+2026-02-08 18:20:12,332 - INFO - >>>>> Applied Patch:
+Checking patch packages/compiler-sfc/src/style/pluginScoped.ts...
+Applied patch packages/compiler-sfc/src/style/pluginScoped.ts cleanly.
+
+2026-02-08 18:20:12,561 - INFO - Git diff before:
+diff --git a/packages/compiler-sfc/src/style/pluginScoped.ts b/packages/compiler-sfc/src/style/pluginScoped.ts
+index 6a588b567..e85c59c23 100644
+--- a/packages/compiler-sfc/src/style/pluginScoped.ts
++++ b/packages/compiler-sfc/src/style/pluginScoped.ts
+@@ -244,6 +244,21 @@ function rewriteSelector(
+       })
+       rule.prepend(hostRule)
+     }
++    const atRules = rule.nodes.filter(node => node.type === 'atrule') as AtRule[]
++    for (const atRule of atRules) {
++      if (/-?keyframes$/.test(atRule.name)) continue
++      const decls = atRule.nodes && atRule.nodes.filter(node => node.type === 'decl')
++      if (!deep && decls && decls.length) {
++        for (const decl of decls) {
++          atRule.removeChild(decl)
++        }
++        const hostRule = new Rule({
++          nodes: decls,
++          selector: '&',
++        })
++        atRule.append(hostRule)
++      }
++    }
+     shouldInject = deep
+   }
+2026-02-08 18:20:12,562 - INFO - Eval script for vuejs__core-11899 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/vuejs__core-11899/eval.sh; copying to container...
+2026-02-08 18:20:29,129 - INFO - Test runtime: 16.51 seconds
+2026-02-08 18:20:29,129 - INFO - Test output for vuejs__core-11899 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/vuejs__core-11899/test_output.txt
+2026-02-08 18:20:29,179 - INFO - Git diff after:
+diff --git a/packages/compiler-sfc/src/style/pluginScoped.ts b/packages/compiler-sfc/src/style/pluginScoped.ts
+index 6a588b567..e85c59c23 100644
+--- a/packages/compiler-sfc/src/style/pluginScoped.ts
++++ b/packages/compiler-sfc/src/style/pluginScoped.ts
+@@ -244,6 +244,21 @@ function rewriteSelector(
+       })
+       rule.prepend(hostRule)
+     }
++    const atRules = rule.nodes.filter(node => node.type === 'atrule') as AtRule[]
++    for (const atRule of atRules) {
++      if (/-?keyframes$/.test(atRule.name)) continue
++      const decls = atRule.nodes && atRule.nodes.filter(node => node.type === 'decl')
++      if (!deep && decls && decls.length) {
++        for (const decl of decls) {
++          atRule.removeChild(decl)
++        }
++        const hostRule = new Rule({
++          nodes: decls,
++          selector: '&',
++        })
++        atRule.append(hostRule)
++      }
++    }
+     shouldInject = deep
+   }
+2026-02-08 18:20:29,179 - INFO - Grading answer for vuejs__core-11899...
+2026-02-08 18:20:29,179 - INFO - report: {'vuejs__core-11899': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > nesting selector with atrule and comment']}, 'PASS_TO_PASS': {'success': ['packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > simple selectors', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > descendent selector', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > nesting selector', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > multiple selectors', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > pseudo class', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > pseudo element', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > spaces before pseudo element', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > ::v-deep', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > ::v-slotted', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > ::v-global', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > :is() and :where() with multiple selectors', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > :is() and :where() in compound selectors', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > media query', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > supports query', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > scoped keyframes', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > spaces after selector', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > deprecated syntax > ::v-deep as combinator', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > deprecated syntax > >>> (deprecated syntax)', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC scoped CSS > deprecated syntax > /deep/ (deprecated syntax)', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC CSS modules > should include resulting classes object in result', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC CSS modules > postcss-modules options', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC style preprocessors > scss @import', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC style preprocessors > scss respect user-defined string options.additionalData', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC style preprocessors > scss respect user-defined function options.additionalData', 'packages/compiler-sfc/__tests__/compileStyle.spec.ts > SFC style preprocessors > should mount scope on correct selector when have universal selector'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for vuejs__core-11899: resolved: False
+2026-02-08 18:20:29,179 - INFO - Attempting to stop container sweb.eval.vuejs__core-11899.mini-v2-final-gemini-3-pro...
+2026-02-08 18:20:45,431 - INFO - Attempting to remove container sweb.eval.vuejs__core-11899.mini-v2-final-gemini-3-pro...
+2026-02-08 18:20:46,172 - INFO - Container sweb.eval.vuejs__core-11899.mini-v2-final-gemini-3-pro removed.

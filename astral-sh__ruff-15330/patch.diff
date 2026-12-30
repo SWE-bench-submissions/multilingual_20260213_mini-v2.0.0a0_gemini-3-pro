@@ -1,0 +1,72 @@
+diff --git a/crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs b/crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs
+index ff59462eb..13c73ea16 100644
+--- a/crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs
++++ b/crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs
+@@ -111,8 +111,8 @@ where
+             // > # public class MyClass { }
+             // > # """
+             // > # ///
+-            // ````
+-            if lines.next().is_some_and(|line| is_valid_script_line(&line)) {
++            // ```
++            if lines.next().is_some_and(|line| line.starts_with("# ")) {
+                 continue;
+             }
+             end_offset = Some(line.full_end());
+@@ -138,6 +138,7 @@ where
+ }
+ 
+ fn script_line_content(line: &str) -> Option<&str> {
++    let line = line.trim_end();
+     let Some(rest) = line.strip_prefix('#') else {
+         // Not a comment
+         return None;
+@@ -152,10 +153,6 @@ fn script_line_content(line: &str) -> Option<&str> {
+     rest.strip_prefix(' ')
+ }
+ 
+-fn is_valid_script_line(line: &str) -> bool {
+-    script_line_content(line).is_some()
+-}
+-
+ /// Returns `true` if line contains an own-line comment.
+ fn is_own_line_comment(line: &str) -> bool {
+     for char in line.chars() {
+@@ -252,4 +249,37 @@ a = 10 # abc
+         assert!(next_comment.is_some());
+         assert_eq!(&code[next_comment.unwrap()], "# abc");
+     }
++
++    #[test]
++    fn script_comment_with_empty_lines_and_trailing_comments() {
++        let code = r#"
++# /// script
++# requires-python = ">=3.12"
++# dependencies = [
++#   "rich-click",
++#   "imagehash",
++# ]
++# ///
++#
++# Bla bla bla
++"#;
++        let parsed = parse_module(code).unwrap();
++        let locator = Locator::new(code);
++
++        let comments = CommentRanges::from(parsed.tokens());
++        let mut comments = comments.into_iter().peekable();
++
++        let script_start = code.find("# /// script").unwrap();
++        let script_start_range = locator.full_line_range(TextSize::try_from(script_start).unwrap());
++
++        let valid = skip_script_comments(script_start_range, &mut comments, &Locator::new(code));
++
++        assert!(valid);
++        
++        let next_comment = comments.next();
++        // Should be the empty comment "#" at line 9
++        assert!(next_comment.is_some());
++        let range = next_comment.unwrap();
++        assert_eq!(&code[range], "#");
++    }
+ }

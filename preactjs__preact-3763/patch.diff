@@ -1,0 +1,16 @@
+diff --git a/src/diff/index.js b/src/diff/index.js
+index fc564d3b..7d19cbb9 100644
+--- a/src/diff/index.js
++++ b/src/diff/index.js
+@@ -110,10 +110,7 @@ export function diff(
+ 			oldProps = c.props;
+ 			oldState = c.state;
+ 
+-			for (tmp = 0; tmp < c._stateCallbacks.length; tmp++) {
+-				c._renderCallbacks.push(c._stateCallbacks[tmp]);
+-				c._stateCallbacks = [];
+-			}
++			while ((tmp = c._stateCallbacks.shift())) c._renderCallbacks.push(tmp);
+ 
+ 			// Invoke pre-render lifecycle methods
+ 			if (isNew) {

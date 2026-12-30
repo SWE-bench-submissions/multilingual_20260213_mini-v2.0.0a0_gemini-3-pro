@@ -1,0 +1,45 @@
+2026-02-08 17:58:02,648 - INFO - Creating container for fastlane__fastlane-21857...
+2026-02-08 17:58:08,948 - INFO - Container for fastlane__fastlane-21857 created: 415b97fa684ef5a7c8571fbc982d893a87da64a5220d8c0c737af595e5938143
+2026-02-08 17:58:09,833 - INFO - Container for fastlane__fastlane-21857 started: 415b97fa684ef5a7c8571fbc982d893a87da64a5220d8c0c737af595e5938143
+2026-02-08 17:58:09,833 - INFO - Intermediate patch for fastlane__fastlane-21857 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/fastlane__fastlane-21857/patch.diff, now applying to container...
+2026-02-08 17:58:11,533 - INFO - >>>>> Applied Patch:
+Checking patch fastlane/lib/fastlane/lane_manager_base.rb...
+Applied patch fastlane/lib/fastlane/lane_manager_base.rb cleanly.
+
+2026-02-08 17:58:13,538 - INFO - Git diff before:
+diff --git a/fastlane/lib/fastlane/lane_manager_base.rb b/fastlane/lib/fastlane/lane_manager_base.rb
+index 5fe6f9b7b..7aaf0638f 100644
+--- a/fastlane/lib/fastlane/lane_manager_base.rb
++++ b/fastlane/lib/fastlane/lane_manager_base.rb
+@@ -67,7 +67,7 @@ module Fastlane
+ 
+       # Print a nice table unless in FastlaneCore::Globals.verbose? mode
+       rows = Actions.lane_context.collect do |key, content|
+-        [key, content.to_s]
++        [key, content.to_s.dup.force_encoding("UTF-8").scrub]
+       end
+ 
+       require 'terminal-table'
+2026-02-08 17:58:13,628 - INFO - Eval script for fastlane__fastlane-21857 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/fastlane__fastlane-21857/eval.sh; copying to container...
+2026-02-08 17:58:21,535 - INFO - Test runtime: 7.86 seconds
+2026-02-08 17:58:21,535 - INFO - Test output for fastlane__fastlane-21857 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/fastlane__fastlane-21857/test_output.txt
+2026-02-08 17:58:21,583 - INFO - Git diff after:
+diff --git a/fastlane/lib/fastlane/lane_manager_base.rb b/fastlane/lib/fastlane/lane_manager_base.rb
+index 5fe6f9b7b..7aaf0638f 100644
+--- a/fastlane/lib/fastlane/lane_manager_base.rb
++++ b/fastlane/lib/fastlane/lane_manager_base.rb
+@@ -67,7 +67,7 @@ module Fastlane
+ 
+       # Print a nice table unless in FastlaneCore::Globals.verbose? mode
+       rows = Actions.lane_context.collect do |key, content|
+-        [key, content.to_s]
++        [key, content.to_s.dup.force_encoding("UTF-8").scrub]
+       end
+ 
+       require 'terminal-table'
+2026-02-08 17:58:21,583 - INFO - Grading answer for fastlane__fastlane-21857...
+2026-02-08 17:58:21,584 - INFO - report: {'fastlane__fastlane-21857': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ["doesn't crash when lane_context contains non unicode text - ./fastlane/spec/lane_manager_base_spec.rb[1:1:1:3]"], 'failure': []}, 'PASS_TO_PASS': {'success': ['prints lane context - ./fastlane/spec/lane_manager_base_spec.rb[1:1:1:1]', 'prints lane context - ./fastlane/spec/lane_manager_base_spec.rb[1:1:1:2]'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for fastlane__fastlane-21857: resolved: True
+2026-02-08 17:58:21,584 - INFO - Attempting to stop container sweb.eval.fastlane__fastlane-21857.mini-v2-final-gemini-3-pro...
+2026-02-08 17:58:44,479 - INFO - Attempting to remove container sweb.eval.fastlane__fastlane-21857.mini-v2-final-gemini-3-pro...
+2026-02-08 17:58:49,790 - INFO - Container sweb.eval.fastlane__fastlane-21857.mini-v2-final-gemini-3-pro removed.

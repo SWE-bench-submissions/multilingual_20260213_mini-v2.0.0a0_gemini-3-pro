@@ -1,0 +1,371 @@
+2026-02-08 18:05:41,743 - INFO - Creating container for jqlang__jq-2750...
+2026-02-08 18:05:44,423 - INFO - Container for jqlang__jq-2750 created: 5bd38b2f9cd8424f6c9770d40a6a135dc9feb4ca457739b5b21e554f446a5ae6
+2026-02-08 18:05:44,728 - INFO - Container for jqlang__jq-2750 started: 5bd38b2f9cd8424f6c9770d40a6a135dc9feb4ca457739b5b21e554f446a5ae6
+2026-02-08 18:05:44,729 - INFO - Intermediate patch for jqlang__jq-2750 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/jqlang__jq-2750/patch.diff, now applying to container...
+2026-02-08 18:05:44,904 - INFO - >>>>> Applied Patch:
+/tmp/patch.diff:50: trailing whitespace.
+      if (opcode == ON_BACKTRACK(FORK_OPT) && jq->error_bc) { 
+/tmp/patch.diff:51: trailing whitespace.
+        uint16_t offset = *pc; 
+/tmp/patch.diff:52: trailing whitespace.
+        uint16_t* range_start = pc + 1; 
+/tmp/patch.diff:53: trailing whitespace.
+        uint16_t* range_end = pc + 1 + offset - 2; 
+/tmp/patch.diff:54: trailing whitespace.
+        int caught = 0; 
+Checking patch src/execute.c...
+Applied patch src/execute.c cleanly.
+warning: squelched 15 whitespace errors
+warning: 20 lines add whitespace errors.
+
+2026-02-08 18:05:45,144 - INFO - Git diff before:
+diff --git a/modules/oniguruma b/modules/oniguruma
+--- a/modules/oniguruma
++++ b/modules/oniguruma
+@@ -1 +1 @@
+-Subproject commit d2f1a14ced5d5d461acac0da0d477ab240a7ab5f
++Subproject commit d2f1a14ced5d5d461acac0da0d477ab240a7ab5f-dirty
+diff --git a/src/execute.c b/src/execute.c
+index 34bb63d..7e59b45 100644
+--- a/src/execute.c
++++ b/src/execute.c
+@@ -27,6 +27,8 @@ struct jq_state {
+   jq_msg_cb err_cb;
+   void *err_cb_data;
+   jv error;
++  uint16_t* error_pc;
++  struct bytecode* error_bc;
+ 
+   struct stack stk;
+   stack_ptr curr_frame;
+@@ -312,6 +314,8 @@ static void jq_reset(jq_state *jq) {
+   stack_reset(&jq->stk);
+   jv_free(jq->error);
+   jq->error = jv_null();
++  jq->error_pc = 0;
++  jq->error_bc = 0;
+ 
+   jq->halted = 0;
+   jv_free(jq->exit_code);
+@@ -330,9 +334,12 @@ void jq_report_error(jq_state *jq, jv value) {
+   jq->err_cb(jq->err_cb_data, value);
+ }
+ 
+-static void set_error(jq_state *jq, jv value) {
++static void set_error_impl(jq_state *jq, jv value, uint16_t* pc, struct bytecode* bc) {
++#define set_error(jq, val) set_error_impl(jq, val, pc, frame_current(jq)->bc)
+   // Record so try/catch can find it.
+   jv_free(jq->error);
++  jq->error_pc = pc;
++  jq->error_bc = bc;
+   jq->error = value;
+ }
+ 
+@@ -800,6 +807,8 @@ jv jq_next(jq_state *jq) {
+         if (!jv_is_valid(jq->error)) {
+           jv error = jq->error;
+           jq->error = jv_null();
++  jq->error_pc = 0;
++  jq->error_bc = 0;
+           return error;
+         }
+         return jv_invalid();
+@@ -823,6 +832,27 @@ jv jq_next(jq_state *jq) {
+         jv_free(stack_pop(jq));
+         goto do_backtrack;
+       }
++      if (opcode == ON_BACKTRACK(FORK_OPT) && jq->error_bc) { 
++        uint16_t offset = *pc; 
++        uint16_t* range_start = pc + 1; 
++        uint16_t* range_end = pc + 1 + offset - 2; 
++        int caught = 0; 
++        if (jq->error_bc == frame_current(jq)->bc && 
++            jq->error_pc >= range_start && jq->error_pc < range_end) { 
++          caught = 1; 
++        } else { 
++          struct frame* fp = frame_current(jq); 
++          while (fp) { 
++            if (fp->retaddr >= range_start && fp->retaddr < range_end) { 
++              caught = 1; 
++              break; 
++            } 
++            if (!fp->retdata) break; 
++            fp = (struct frame*)stack_block(&jq->stk, fp->retdata); 
++          } 
++        } 
++        if (!caught) goto do_backtrack; 
++      }
+       // `try EXP ...` exception caught in EXP
+       // DESTRUCTURE_ALT doesn't want the error message on the stack,
+       // as we would just want to throw it away anyway.
+@@ -833,6 +863,8 @@ jv jq_next(jq_state *jq) {
+         jv_free(jq->error);
+       }
+       jq->error = jv_null();
++  jq->error_pc = 0;
++  jq->error_bc = 0;
+       uint16_t offset = *pc++;
+       pc += offset;
+       break;
+@@ -1009,6 +1041,8 @@ jq_state *jq_init(void) {
+   jq->fork_top = 0;
+   jq->curr_frame = 0;
+   jq->error = jv_null();
++  jq->error_pc = 0;
++  jq->error_bc = 0;
+ 
+   jq->halted = 0;
+   jq->exit_code = jv_invalid();
+diff --git a/src/lexer.c b/src/lexer.c
+index 130f0bb..e2cdafe 100644
+--- a/src/lexer.c
++++ b/src/lexer.c
+@@ -1,6 +1,6 @@
+-#line 1 "src/lexer.c"
++#line 2 "src/lexer.c"
+ 
+-#line 3 "src/lexer.c"
++#line 4 "src/lexer.c"
+ 
+ #define  YY_INT_ALIGNED short int
+ 
+@@ -808,14 +808,14 @@ struct lexer_param;
+     yyset_extra(yylloc->end, yyscanner);         \
+   } while (0);
+ 
+-#line 811 "src/lexer.c"
++#line 812 "src/lexer.c"
+ 
+ #line 25 "src/lexer.l"
+   static int enter(int opening, int state, yyscan_t yyscanner);
+   static int try_exit(int closing, int state, yyscan_t yyscanner);
+-#line 816 "src/lexer.c"
++#line 817 "src/lexer.c"
+ #define YY_NO_INPUT 1
+-#line 818 "src/lexer.c"
++#line 819 "src/lexer.c"
+ 
+ #define INITIAL 0
+ #define IN_PAREN 1
+@@ -1109,7 +1109,7 @@ YY_DECL
+ #line 38 "src/lexer.l"
+ 
+ 
+-#line 1112 "src/lexer.c"
++#line 1113 "src/lexer.c"
+ 
+ 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
+ 		{
+@@ -1453,7 +1453,7 @@ YY_RULE_SETUP
+ #line 131 "src/lexer.l"
+ YY_FATAL_ERROR( "flex scanner jammed" );
+ 	YY_BREAK
+-#line 1456 "src/lexer.c"
++#line 1457 "src/lexer.c"
+ case YY_STATE_EOF(INITIAL):
+ case YY_STATE_EOF(IN_PAREN):
+ case YY_STATE_EOF(IN_BRACKET):
+diff --git a/src/lexer.h b/src/lexer.h
+index 0fe32b6..7c04a3d 100644
+--- a/src/lexer.h
++++ b/src/lexer.h
+@@ -2,9 +2,9 @@
+ #define jq_yyHEADER_H 1
+ #define jq_yyIN_HEADER 1
+ 
+-#line 5 "src/lexer.h"
++#line 6 "src/lexer.h"
+ 
+-#line 7 "src/lexer.h"
++#line 8 "src/lexer.h"
+ 
+ #define  YY_INT_ALIGNED short int
+ 
+@@ -734,6 +734,6 @@ extern int yylex \
+ #line 131 "src/lexer.l"
+ 
+ 
+-#line 737 "src/lexer.h"
++#line 738 "src/lexer.h"
+ #undef jq_yyIN_HEADER
+ #endif /* jq_yyHEADER_H */
+2026-02-08 18:05:45,144 - INFO - Eval script for jqlang__jq-2750 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/jqlang__jq-2750/eval.sh; copying to container...
+2026-02-08 18:06:51,317 - INFO - Test runtime: 66.11 seconds
+2026-02-08 18:06:51,318 - INFO - Test output for jqlang__jq-2750 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/jqlang__jq-2750/test_output.txt
+2026-02-08 18:06:51,382 - INFO - Git diff after:
+diff --git a/modules/oniguruma b/modules/oniguruma
+--- a/modules/oniguruma
++++ b/modules/oniguruma
+@@ -1 +1 @@
+-Subproject commit d2f1a14ced5d5d461acac0da0d477ab240a7ab5f
++Subproject commit d2f1a14ced5d5d461acac0da0d477ab240a7ab5f-dirty
+diff --git a/src/execute.c b/src/execute.c
+index 34bb63d..7e59b45 100644
+--- a/src/execute.c
++++ b/src/execute.c
+@@ -27,6 +27,8 @@ struct jq_state {
+   jq_msg_cb err_cb;
+   void *err_cb_data;
+   jv error;
++  uint16_t* error_pc;
++  struct bytecode* error_bc;
+ 
+   struct stack stk;
+   stack_ptr curr_frame;
+@@ -312,6 +314,8 @@ static void jq_reset(jq_state *jq) {
+   stack_reset(&jq->stk);
+   jv_free(jq->error);
+   jq->error = jv_null();
++  jq->error_pc = 0;
++  jq->error_bc = 0;
+ 
+   jq->halted = 0;
+   jv_free(jq->exit_code);
+@@ -330,9 +334,12 @@ void jq_report_error(jq_state *jq, jv value) {
+   jq->err_cb(jq->err_cb_data, value);
+ }
+ 
+-static void set_error(jq_state *jq, jv value) {
++static void set_error_impl(jq_state *jq, jv value, uint16_t* pc, struct bytecode* bc) {
++#define set_error(jq, val) set_error_impl(jq, val, pc, frame_current(jq)->bc)
+   // Record so try/catch can find it.
+   jv_free(jq->error);
++  jq->error_pc = pc;
++  jq->error_bc = bc;
+   jq->error = value;
+ }
+ 
+@@ -800,6 +807,8 @@ jv jq_next(jq_state *jq) {
+         if (!jv_is_valid(jq->error)) {
+           jv error = jq->error;
+           jq->error = jv_null();
++  jq->error_pc = 0;
++  jq->error_bc = 0;
+           return error;
+         }
+         return jv_invalid();
+@@ -823,6 +832,27 @@ jv jq_next(jq_state *jq) {
+         jv_free(stack_pop(jq));
+         goto do_backtrack;
+       }
++      if (opcode == ON_BACKTRACK(FORK_OPT) && jq->error_bc) { 
++        uint16_t offset = *pc; 
++        uint16_t* range_start = pc + 1; 
++        uint16_t* range_end = pc + 1 + offset - 2; 
++        int caught = 0; 
++        if (jq->error_bc == frame_current(jq)->bc && 
++            jq->error_pc >= range_start && jq->error_pc < range_end) { 
++          caught = 1; 
++        } else { 
++          struct frame* fp = frame_current(jq); 
++          while (fp) { 
++            if (fp->retaddr >= range_start && fp->retaddr < range_end) { 
++              caught = 1; 
++              break; 
++            } 
++            if (!fp->retdata) break; 
++            fp = (struct frame*)stack_block(&jq->stk, fp->retdata); 
++          } 
++        } 
++        if (!caught) goto do_backtrack; 
++      }
+       // `try EXP ...` exception caught in EXP
+       // DESTRUCTURE_ALT doesn't want the error message on the stack,
+       // as we would just want to throw it away anyway.
+@@ -833,6 +863,8 @@ jv jq_next(jq_state *jq) {
+         jv_free(jq->error);
+       }
+       jq->error = jv_null();
++  jq->error_pc = 0;
++  jq->error_bc = 0;
+       uint16_t offset = *pc++;
+       pc += offset;
+       break;
+@@ -1009,6 +1041,8 @@ jq_state *jq_init(void) {
+   jq->fork_top = 0;
+   jq->curr_frame = 0;
+   jq->error = jv_null();
++  jq->error_pc = 0;
++  jq->error_bc = 0;
+ 
+   jq->halted = 0;
+   jq->exit_code = jv_invalid();
+diff --git a/src/lexer.c b/src/lexer.c
+index 130f0bb..e2cdafe 100644
+--- a/src/lexer.c
++++ b/src/lexer.c
+@@ -1,6 +1,6 @@
+-#line 1 "src/lexer.c"
++#line 2 "src/lexer.c"
+ 
+-#line 3 "src/lexer.c"
++#line 4 "src/lexer.c"
+ 
+ #define  YY_INT_ALIGNED short int
+ 
+@@ -808,14 +808,14 @@ struct lexer_param;
+     yyset_extra(yylloc->end, yyscanner);         \
+   } while (0);
+ 
+-#line 811 "src/lexer.c"
++#line 812 "src/lexer.c"
+ 
+ #line 25 "src/lexer.l"
+   static int enter(int opening, int state, yyscan_t yyscanner);
+   static int try_exit(int closing, int state, yyscan_t yyscanner);
+-#line 816 "src/lexer.c"
++#line 817 "src/lexer.c"
+ #define YY_NO_INPUT 1
+-#line 818 "src/lexer.c"
++#line 819 "src/lexer.c"
+ 
+ #define INITIAL 0
+ #define IN_PAREN 1
+@@ -1109,7 +1109,7 @@ YY_DECL
+ #line 38 "src/lexer.l"
+ 
+ 
+-#line 1112 "src/lexer.c"
++#line 1113 "src/lexer.c"
+ 
+ 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
+ 		{
+@@ -1453,7 +1453,7 @@ YY_RULE_SETUP
+ #line 131 "src/lexer.l"
+ YY_FATAL_ERROR( "flex scanner jammed" );
+ 	YY_BREAK
+-#line 1456 "src/lexer.c"
++#line 1457 "src/lexer.c"
+ case YY_STATE_EOF(INITIAL):
+ case YY_STATE_EOF(IN_PAREN):
+ case YY_STATE_EOF(IN_BRACKET):
+diff --git a/src/lexer.h b/src/lexer.h
+index 0fe32b6..7c04a3d 100644
+--- a/src/lexer.h
++++ b/src/lexer.h
+@@ -2,9 +2,9 @@
+ #define jq_yyHEADER_H 1
+ #define jq_yyIN_HEADER 1
+ 
+-#line 5 "src/lexer.h"
++#line 6 "src/lexer.h"
+ 
+-#line 7 "src/lexer.h"
++#line 8 "src/lexer.h"
+ 
+ #define  YY_INT_ALIGNED short int
+ 
+@@ -734,6 +734,6 @@ extern int yylex \
+ #line 131 "src/lexer.l"
+ 
+ 
+-#line 737 "src/lexer.h"
++#line 738 "src/lexer.h"
+ #undef jq_yyIN_HEADER
+ #endif /* jq_yyHEADER_H */
+2026-02-08 18:06:51,382 - INFO - Grading answer for jqlang__jq-2750...
+2026-02-08 18:06:51,383 - INFO - report: {'jqlang__jq-2750': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/jqtest']}, 'PASS_TO_PASS': {'success': ['test_utf8', 'test_syntax', 'test_options', 'testc', 'testcu', 'test_regset', 'test_back', 'encode', 'listcap', 'names', 'simple', 'sql', 'syntax', 'user_property', 'callout', 'echo', 'count', 'bug_fix', 'regset', 'scan', 'callback_each_match', 'tests/optionaltest', 'tests/utf8test', 'tests/onigtest', 'tests/manonigtest'], 'failure': ['tests/mantest', 'tests/shtest', 'tests/base64test']}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for jqlang__jq-2750: resolved: False
+2026-02-08 18:06:51,384 - INFO - Attempting to stop container sweb.eval.jqlang__jq-2750.mini-v2-final-gemini-3-pro...
+2026-02-08 18:07:09,160 - INFO - Attempting to remove container sweb.eval.jqlang__jq-2750.mini-v2-final-gemini-3-pro...
+2026-02-08 18:07:10,711 - INFO - Container sweb.eval.jqlang__jq-2750.mini-v2-final-gemini-3-pro removed.

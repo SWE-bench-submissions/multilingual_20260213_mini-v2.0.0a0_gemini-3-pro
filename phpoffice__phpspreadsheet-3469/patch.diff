@@ -1,0 +1,17 @@
+diff --git a/src/PhpSpreadsheet/Style/Style.php b/src/PhpSpreadsheet/Style/Style.php
+index be70639eb..3ade72319 100644
+--- a/src/PhpSpreadsheet/Style/Style.php
++++ b/src/PhpSpreadsheet/Style/Style.php
+@@ -214,6 +214,12 @@ class Style extends Supervisor
+                 [$rangeA, $rangeB] = explode(':', $pRange);
+             }
+ 
++            if (strpos($rangeA, "!") !== false) {
++                $rangeA = substr($rangeA, strrpos($rangeA, "!") + 1);
++            }
++            if (strpos($rangeB, "!") !== false) {
++                $rangeB = substr($rangeB, strrpos($rangeB, "!") + 1);
++            }
+             // Calculate range outer borders
+             $rangeStart = Coordinate::coordinateFromString($rangeA);
+             $rangeEnd = Coordinate::coordinateFromString($rangeB);

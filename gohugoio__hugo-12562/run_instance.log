@@ -1,0 +1,49 @@
+2026-02-08 17:59:54,106 - INFO - Creating container for gohugoio__hugo-12562...
+2026-02-08 18:00:04,737 - INFO - Container for gohugoio__hugo-12562 created: e8d131b4ba4901dfd27a5770df56773b2a8038902dd7278de4b51777634731d5
+2026-02-08 18:00:11,493 - INFO - Container for gohugoio__hugo-12562 started: e8d131b4ba4901dfd27a5770df56773b2a8038902dd7278de4b51777634731d5
+2026-02-08 18:00:11,493 - INFO - Intermediate patch for gohugoio__hugo-12562 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/gohugoio__hugo-12562/patch.diff, now applying to container...
+2026-02-08 18:00:14,625 - INFO - >>>>> Applied Patch:
+Checking patch hugolib/content_map_page.go...
+Applied patch hugolib/content_map_page.go cleanly.
+
+2026-02-08 18:00:16,127 - INFO - Git diff before:
+diff --git a/hugolib/content_map_page.go b/hugolib/content_map_page.go
+index 66baea3d1..88be00861 100644
+--- a/hugolib/content_map_page.go
++++ b/hugolib/content_map_page.go
+@@ -932,7 +932,9 @@ func newPageMap(i int, s *Site, mcache *dynacache.Cache, pageTrees *pageTrees) *
+ 				LockType: doctree.LockTypeRead,
+ 				Handle: func(s string, n contentNodeI, match doctree.DimensionFlag) (bool, error) {
+ 					p := n.(*pageState)
+-					if p.File() != nil {
++					if p.m.pathInfo != nil {
++						add(p.m.pathInfo.BaseNameNoIdentifier(), p)
++					} else if p.File() != nil {
+ 						add(p.File().FileInfo().Meta().PathInfo.BaseNameNoIdentifier(), p)
+ 					}
+ 					return false, nil
+2026-02-08 18:00:16,128 - INFO - Eval script for gohugoio__hugo-12562 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/gohugoio__hugo-12562/eval.sh; copying to container...
+2026-02-08 18:02:42,036 - INFO - Test runtime: 145.83 seconds
+2026-02-08 18:02:42,038 - INFO - Test output for gohugoio__hugo-12562 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/gohugoio__hugo-12562/test_output.txt
+2026-02-08 18:02:42,084 - INFO - Git diff after:
+diff --git a/hugolib/content_map_page.go b/hugolib/content_map_page.go
+index 66baea3d1..88be00861 100644
+--- a/hugolib/content_map_page.go
++++ b/hugolib/content_map_page.go
+@@ -932,7 +932,9 @@ func newPageMap(i int, s *Site, mcache *dynacache.Cache, pageTrees *pageTrees) *
+ 				LockType: doctree.LockTypeRead,
+ 				Handle: func(s string, n contentNodeI, match doctree.DimensionFlag) (bool, error) {
+ 					p := n.(*pageState)
+-					if p.File() != nil {
++					if p.m.pathInfo != nil {
++						add(p.m.pathInfo.BaseNameNoIdentifier(), p)
++					} else if p.File() != nil {
+ 						add(p.File().FileInfo().Meta().PathInfo.BaseNameNoIdentifier(), p)
+ 					}
+ 					return false, nil
+2026-02-08 18:02:42,084 - INFO - Grading answer for gohugoio__hugo-12562...
+2026-02-08 18:02:42,085 - INFO - report: {'gohugoio__hugo-12562': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['TestGetPageContentAdapterBaseIssue12561'], 'failure': []}, 'PASS_TO_PASS': {'success': ['TestGetPageIndexIndex', 'TestGetPageRelative', 'TestGetPageIssue11883', 'TestGetPageBundleToRegular', 'TestGetPageMultilingual', 'TestGetPageIssue12120'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for gohugoio__hugo-12562: resolved: True
+2026-02-08 18:02:42,085 - INFO - Attempting to stop container sweb.eval.gohugoio__hugo-12562.mini-v2-final-gemini-3-pro...
+2026-02-08 18:03:10,627 - INFO - Attempting to remove container sweb.eval.gohugoio__hugo-12562.mini-v2-final-gemini-3-pro...
+2026-02-08 18:03:18,970 - INFO - Container sweb.eval.gohugoio__hugo-12562.mini-v2-final-gemini-3-pro removed.

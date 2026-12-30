@@ -1,0 +1,64 @@
+diff --git a/tokio/src/loom/std/atomic_usize.rs b/tokio/src/loom/std/atomic_usize.rs
+index 0d5f36e4..32c4bb95 100644
+--- a/tokio/src/loom/std/atomic_usize.rs
++++ b/tokio/src/loom/std/atomic_usize.rs
+@@ -1,5 +1,6 @@
+ use std::cell::UnsafeCell;
+ use std::fmt;
++use std::panic::{RefUnwindSafe, UnwindSafe};
+ use std::ops;
+ 
+ /// `AtomicUsize` providing an additional `load_unsync` function.
+@@ -54,3 +55,6 @@ impl fmt::Debug for AtomicUsize {
+         (**self).fmt(fmt)
+     }
+ }
++
++impl RefUnwindSafe for AtomicUsize {}
++impl UnwindSafe for AtomicUsize {}
+diff --git a/tokio/src/loom/std/parking_lot.rs b/tokio/src/loom/std/parking_lot.rs
+index 034a0ce6..a31e8e1e 100644
+--- a/tokio/src/loom/std/parking_lot.rs
++++ b/tokio/src/loom/std/parking_lot.rs
+@@ -8,6 +8,7 @@ use std::marker::PhantomData;
+ use std::ops::{Deref, DerefMut};
+ use std::sync::LockResult;
+ use std::time::Duration;
++use std::panic::{RefUnwindSafe, UnwindSafe};
+ 
+ // All types in this file are marked with PhantomData to ensure that
+ // parking_lot's send_guard feature does not leak through and affect when Tokio
+@@ -182,3 +183,6 @@ impl<'a, T: ?Sized + fmt::Display> fmt::Display for RwLockWriteGuard<'a, T> {
+         fmt::Display::fmt(&self.1, f)
+     }
+ }
++
++impl<T: ?Sized + UnwindSafe> RefUnwindSafe for Mutex<T> {}
++impl<T: ?Sized + RefUnwindSafe> UnwindSafe for Mutex<T> {}
+diff --git a/tokio/src/util/linked_list.rs b/tokio/src/util/linked_list.rs
+index 894d2164..131ebea0 100644
+--- a/tokio/src/util/linked_list.rs
++++ b/tokio/src/util/linked_list.rs
+@@ -681,3 +681,6 @@ mod tests {
+         }
+     }
+ }
++
++impl<L, T> std::panic::UnwindSafe for LinkedList<L, T> {}
++impl<L, T> std::panic::RefUnwindSafe for LinkedList<L, T> {}
+diff --git a/tokio/src/util/slab.rs b/tokio/src/util/slab.rs
+index 97355d50..aa3ed82f 100644
+--- a/tokio/src/util/slab.rs
++++ b/tokio/src/util/slab.rs
+@@ -839,3 +839,11 @@ mod test {
+         }
+     }
+ }
++
++impl<T: std::panic::RefUnwindSafe> std::panic::UnwindSafe for Ref<T> {}
++impl<T: std::panic::RefUnwindSafe> std::panic::RefUnwindSafe for Ref<T> {}
++
++impl<T: std::panic::UnwindSafe> std::panic::UnwindSafe for Value<T> {}
++
++
++impl<T: std::panic::UnwindSafe> std::panic::UnwindSafe for CachedPage<T> {}

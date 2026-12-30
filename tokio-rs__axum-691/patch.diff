@@ -1,0 +1,13 @@
+diff --git a/axum/src/routing/mod.rs b/axum/src/routing/mod.rs
+index 788d0c1f..f011a380 100644
+--- a/axum/src/routing/mod.rs
++++ b/axum/src/routing/mod.rs
+@@ -203,6 +203,8 @@ where
+                     let route = routes.remove(&id).unwrap();
+                     let full_path = if &*nested_path == "/" {
+                         path.to_owned()
++                    } else if path.ends_with('/') && nested_path.starts_with('/') {
++                        format!("{}{}", path, &nested_path[1..])
+                     } else {
+                         format!("{}{}", path, nested_path)
+                     };

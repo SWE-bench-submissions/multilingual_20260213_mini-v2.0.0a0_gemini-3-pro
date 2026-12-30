@@ -1,0 +1,206 @@
+2026-02-08 18:10:17,288 - INFO - Creating container for projectlombok__lombok-3371...
+2026-02-08 18:10:42,559 - INFO - Container for projectlombok__lombok-3371 created: 87df3b0a503bb025b87c3832122291821c3a1f789ed16996b528d64f66184aa1
+2026-02-08 18:10:45,210 - INFO - Container for projectlombok__lombok-3371 started: 87df3b0a503bb025b87c3832122291821c3a1f789ed16996b528d64f66184aa1
+2026-02-08 18:10:45,211 - INFO - Intermediate patch for projectlombok__lombok-3371 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/projectlombok__lombok-3371/patch.diff, now applying to container...
+2026-02-08 18:10:49,669 - INFO - >>>>> Applied Patch:
+/tmp/patch.diff:13: trailing whitespace.
+			
+/tmp/patch.diff:28: trailing whitespace.
+			
+/tmp/patch.diff:31: trailing whitespace.
+				
+/tmp/patch.diff:36: trailing whitespace.
+			
+/tmp/patch.diff:39: trailing whitespace.
+		
+Checking patch src/core/lombok/eclipse/handlers/HandleNonNull.java...
+Checking patch src/core/lombok/javac/handlers/HandleNonNull.java...
+Applied patch src/core/lombok/eclipse/handlers/HandleNonNull.java cleanly.
+Applied patch src/core/lombok/javac/handlers/HandleNonNull.java cleanly.
+warning: 5 lines add whitespace errors.
+
+2026-02-08 18:10:50,005 - INFO - Git diff before:
+diff --git a/buildScripts/tests.ant.xml b/buildScripts/tests.ant.xml
+index 140983bc..bf24f4eb 100644
+--- a/buildScripts/tests.ant.xml
++++ b/buildScripts/tests.ant.xml
+@@ -294,4 +294,16 @@ This buildfile is part of projectlombok.org. It takes care of compiling and runn
+ 	
+ 	<target name="test" depends="test.javacCurrent, test.eclipse-202212" description="runs the tests against the default JVM, javac, and eclipse" />
+ 	<target name="test.broad" depends="test.javac8, test.javac17, test.javac20, test.eclipse-oxygen, test.eclipse-202212, test.eclipse-202006-jdk8" description="runs the tests against the default JVM, javac, and eclipse" />
++<target name="test.instance" depends="test.compile, test.formatter.compile" description="Runs test cases for the swe-bench instance">
++      <junit printsummary="yes" fork="true" forkmode="once" haltonfailure="no">
++        <formatter classname="lombok.ant.SimpleTestFormatter" usefile="false" unless="tests.quiet" />
++        <classpath location="build/ant" />
++        <classpath refid="cp.test" />
++        <classpath refid="cp.stripe" />
++        <classpath refid="packing.basedirs.path" />
++        <classpath location="build/tests" />
++        <classpath location="build/teststubs" />
++        <test name="lombok.transform.TestWithDelombok" />
++      </junit>
++    </target>
+ </project>
+diff --git a/src/core/lombok/eclipse/handlers/HandleNonNull.java b/src/core/lombok/eclipse/handlers/HandleNonNull.java
+index 365eef33..b0ac24cd 100644
+--- a/src/core/lombok/eclipse/handlers/HandleNonNull.java
++++ b/src/core/lombok/eclipse/handlers/HandleNonNull.java
+@@ -221,9 +221,13 @@ public class HandleNonNull extends EclipseAnnotationHandler<NonNull> {
+ 		// As we need both for @NonNull we reset the handled flag during diet parse.
+ 		
+ 		if (!annotationNode.isCompleteParse()) {
+-			if (annotationNode.up().getKind() == Kind.FIELD) {
++			EclipseNode fieldNode = null;
++			if (annotationNode.up().getKind() == Kind.FIELD) fieldNode = annotationNode.up();
++			else if (annotationNode.up().getKind() == Kind.TYPE_USE && annotationNode.directUp().directUp().getKind() == Kind.FIELD) fieldNode = annotationNode.directUp().directUp();
++			
++			if (fieldNode != null) {
+ 				//Check if this is a record and we need to generate the compact form constructor.
+-				EclipseNode typeNode = annotationNode.up().up();
++				EclipseNode typeNode = fieldNode.up();
+ 				if (typeNode.getKind() == Kind.TYPE) {
+ 					if (isRecord(typeNode)) {
+ 						addCompactConstructorIfNeeded(typeNode, annotationNode);
+@@ -303,6 +307,21 @@ public class HandleNonNull extends EclipseAnnotationHandler<NonNull> {
+ 			return;
+ 		}
+ 		
++		if (paramNode.getKind() == Kind.FIELD) {
++			EclipseNode fieldNode = paramNode;
++			EclipseNode typeNode = fieldNode.up();
++			
++			if (isRecord(typeNode)) {
++				EclipseNode compactConstructor = findCompactConstructor(typeNode);
++				
++				if (compactConstructor != null) {
++					addNullCheckIfNeeded((AbstractMethodDeclaration) compactConstructor.get(), (AbstractVariableDeclaration) fieldNode.get(), annotationNode);
++				}
++			}
++			
++			return;
++		}
++		
+ 		try {
+ 			param = (Argument) paramNode.get();
+ 			declaration = (AbstractMethodDeclaration) paramNode.up().get();
+diff --git a/src/core/lombok/javac/handlers/HandleNonNull.java b/src/core/lombok/javac/handlers/HandleNonNull.java
+index 271bedbb..4c42567a 100644
+--- a/src/core/lombok/javac/handlers/HandleNonNull.java
++++ b/src/core/lombok/javac/handlers/HandleNonNull.java
+@@ -257,7 +257,18 @@ public class HandleNonNull extends JavacAnnotationHandler<NonNull> {
+ 			return;
+ 		}
+ 		
+-		if (paramNode.getKind() != Kind.ARGUMENT) return;
++		if (paramNode.getKind() != Kind.ARGUMENT) {
++			if (paramNode.getKind() == Kind.FIELD) {
++				JCVariableDecl fDecl = (JCVariableDecl) paramNode.get();
++				if ((fDecl.mods.flags & RECORD) != 0) {
++					List<JCMethodDecl> compactConstructors = addCompactConstructorIfNeeded(paramNode.up(), annotationNode);
++					for (JCMethodDecl ctr : compactConstructors) {
++						addNullCheckIfNeeded(ctr, paramNode, annotationNode);
++					}
++				}
++			}
++			return;
++		}
+ 		try {
+ 			declaration = (JCMethodDecl) paramNode.up().get();
+ 		} catch (Exception e) {
+2026-02-08 18:10:50,005 - INFO - Eval script for projectlombok__lombok-3371 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/projectlombok__lombok-3371/eval.sh; copying to container...
+2026-02-08 18:11:49,706 - INFO - Test runtime: 59.65 seconds
+2026-02-08 18:11:49,707 - INFO - Test output for projectlombok__lombok-3371 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/projectlombok__lombok-3371/test_output.txt
+2026-02-08 18:11:49,767 - INFO - Git diff after:
+diff --git a/buildScripts/tests.ant.xml b/buildScripts/tests.ant.xml
+index 140983bc..bf24f4eb 100644
+--- a/buildScripts/tests.ant.xml
++++ b/buildScripts/tests.ant.xml
+@@ -294,4 +294,16 @@ This buildfile is part of projectlombok.org. It takes care of compiling and runn
+ 	
+ 	<target name="test" depends="test.javacCurrent, test.eclipse-202212" description="runs the tests against the default JVM, javac, and eclipse" />
+ 	<target name="test.broad" depends="test.javac8, test.javac17, test.javac20, test.eclipse-oxygen, test.eclipse-202212, test.eclipse-202006-jdk8" description="runs the tests against the default JVM, javac, and eclipse" />
++<target name="test.instance" depends="test.compile, test.formatter.compile" description="Runs test cases for the swe-bench instance">
++      <junit printsummary="yes" fork="true" forkmode="once" haltonfailure="no">
++        <formatter classname="lombok.ant.SimpleTestFormatter" usefile="false" unless="tests.quiet" />
++        <classpath location="build/ant" />
++        <classpath refid="cp.test" />
++        <classpath refid="cp.stripe" />
++        <classpath refid="packing.basedirs.path" />
++        <classpath location="build/tests" />
++        <classpath location="build/teststubs" />
++        <test name="lombok.transform.TestWithDelombok" />
++      </junit>
++    </target>
+ </project>
+diff --git a/src/core/lombok/eclipse/handlers/HandleNonNull.java b/src/core/lombok/eclipse/handlers/HandleNonNull.java
+index 365eef33..b0ac24cd 100644
+--- a/src/core/lombok/eclipse/handlers/HandleNonNull.java
++++ b/src/core/lombok/eclipse/handlers/HandleNonNull.java
+@@ -221,9 +221,13 @@ public class HandleNonNull extends EclipseAnnotationHandler<NonNull> {
+ 		// As we need both for @NonNull we reset the handled flag during diet parse.
+ 		
+ 		if (!annotationNode.isCompleteParse()) {
+-			if (annotationNode.up().getKind() == Kind.FIELD) {
++			EclipseNode fieldNode = null;
++			if (annotationNode.up().getKind() == Kind.FIELD) fieldNode = annotationNode.up();
++			else if (annotationNode.up().getKind() == Kind.TYPE_USE && annotationNode.directUp().directUp().getKind() == Kind.FIELD) fieldNode = annotationNode.directUp().directUp();
++			
++			if (fieldNode != null) {
+ 				//Check if this is a record and we need to generate the compact form constructor.
+-				EclipseNode typeNode = annotationNode.up().up();
++				EclipseNode typeNode = fieldNode.up();
+ 				if (typeNode.getKind() == Kind.TYPE) {
+ 					if (isRecord(typeNode)) {
+ 						addCompactConstructorIfNeeded(typeNode, annotationNode);
+@@ -303,6 +307,21 @@ public class HandleNonNull extends EclipseAnnotationHandler<NonNull> {
+ 			return;
+ 		}
+ 		
++		if (paramNode.getKind() == Kind.FIELD) {
++			EclipseNode fieldNode = paramNode;
++			EclipseNode typeNode = fieldNode.up();
++			
++			if (isRecord(typeNode)) {
++				EclipseNode compactConstructor = findCompactConstructor(typeNode);
++				
++				if (compactConstructor != null) {
++					addNullCheckIfNeeded((AbstractMethodDeclaration) compactConstructor.get(), (AbstractVariableDeclaration) fieldNode.get(), annotationNode);
++				}
++			}
++			
++			return;
++		}
++		
+ 		try {
+ 			param = (Argument) paramNode.get();
+ 			declaration = (AbstractMethodDeclaration) paramNode.up().get();
+diff --git a/src/core/lombok/javac/handlers/HandleNonNull.java b/src/core/lombok/javac/handlers/HandleNonNull.java
+index 271bedbb..4c42567a 100644
+--- a/src/core/lombok/javac/handlers/HandleNonNull.java
++++ b/src/core/lombok/javac/handlers/HandleNonNull.java
+@@ -257,7 +257,18 @@ public class HandleNonNull extends JavacAnnotationHandler<NonNull> {
+ 			return;
+ 		}
+ 		
+-		if (paramNode.getKind() != Kind.ARGUMENT) return;
++		if (paramNode.getKind() != Kind.ARGUMENT) {
++			if (paramNode.getKind() == Kind.FIELD) {
++				JCVariableDecl fDecl = (JCVariableDecl) paramNode.get();
++				if ((fDecl.mods.flags & RECORD) != 0) {
++					List<JCMethodDecl> compactConstructors = addCompactConstructorIfNeeded(paramNode.up(), annotationNode);
++					for (JCMethodDecl ctr : compactConstructors) {
++						addNullCheckIfNeeded(ctr, paramNode, annotationNode);
++					}
++				}
++			}
++			return;
++		}
+ 		try {
+ 			declaration = (JCMethodDecl) paramNode.up().get();
+ 		} catch (Exception e) {
+2026-02-08 18:11:49,768 - INFO - Grading answer for projectlombok__lombok-3371...
+2026-02-08 18:11:49,769 - INFO - report: {'projectlombok__lombok-3371': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['javac-NonNullOnRecordTypeUse.java(lombok.transform.TestWithDelombok)'], 'failure': []}, 'PASS_TO_PASS': {'success': ['javac-NonNullOnRecordSimple.java(lombok.transform.TestWithDelombok)', 'javac-NonNullOnRecordExistingSetter.java(lombok.transform.TestWithDelombok)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for projectlombok__lombok-3371: resolved: True
+2026-02-08 18:11:49,770 - INFO - Attempting to stop container sweb.eval.projectlombok__lombok-3371.mini-v2-final-gemini-3-pro...
+2026-02-08 18:12:06,312 - INFO - Attempting to remove container sweb.eval.projectlombok__lombok-3371.mini-v2-final-gemini-3-pro...
+2026-02-08 18:12:07,201 - INFO - Container sweb.eval.projectlombok__lombok-3371.mini-v2-final-gemini-3-pro removed.

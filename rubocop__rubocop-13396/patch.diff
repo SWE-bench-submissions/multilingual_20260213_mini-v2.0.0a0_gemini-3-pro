@@ -1,0 +1,62 @@
+diff --git a/lib/rubocop/cop/style/redundant_parentheses.rb b/lib/rubocop/cop/style/redundant_parentheses.rb
+index ccf0a8030..a9a5bdfee 100644
+--- a/lib/rubocop/cop/style/redundant_parentheses.rb
++++ b/lib/rubocop/cop/style/redundant_parentheses.rb
+@@ -186,6 +186,7 @@ module RuboCop
+ 
+           return unless method_call_with_redundant_parentheses?(node)
+           return if call_chain_starts_with_int?(begin_node, node)
++          return if unsafe_to_remove_parens_around_do_block?(begin_node)
+ 
+           offense(begin_node, 'a method call')
+         end
+@@ -285,6 +286,49 @@ module RuboCop
+           recv&.int_type? && (parent = begin_node.parent) &&
+             parent.send_type? && (parent.method?(:-@) || parent.method?(:+@))
+         end
++
++        def unsafe_to_remove_parens_around_do_block?(begin_node)
++          node = begin_node.children.first
++          return false unless call_chain_starts_with_do_block?(node)
++
++          check_ancestors_for_unsafe_block_usage(begin_node)
++        end
++
++        def call_chain_starts_with_do_block?(node)
++          if node.call_type?
++            receiver = node.receiver
++            return receiver && call_chain_starts_with_do_block?(receiver)
++          end
++
++          (node.block_type? || node.numblock_type?) && node.loc.begin.is?('do')
++        end
++
++        def check_ancestors_for_unsafe_block_usage(node)
++          current = node
++          while (parent = current.parent)
++            case parent.type
++            when :send, :csend, :super, :zsuper, :yield
++              return false if parent.parenthesized?
++
++              if parent.receiver == current
++                # If we are the receiver, e.g. (map do end).foo, it's safe to continue
++                # checking upwards to ensure the whole chain is not an argument
++                # to another unparenthesized call.
++              else
++                # We are an argument (or block arg) to an unparenthesized call.
++                return true
++              end
++            when :hash
++              return false if parent.braces?
++            when :array, :block, :numblock, :begin, :kwbegin,
++                 :def, :defs, :class, :module,
++                 :lvasgn, :ivasgn, :cvasgn, :gvasgn
++              return false
++            end
++            current = parent
++          end
++          false
++        end
+       end
+     end
+   end

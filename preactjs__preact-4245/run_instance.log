@@ -1,0 +1,49 @@
+2026-02-08 18:09:51,455 - INFO - Creating container for preactjs__preact-4245...
+2026-02-08 18:09:56,004 - INFO - Container for preactjs__preact-4245 created: 87d6bebf5aac1714bec9f79044883e57777eb601b87237a6c8b116df98169fd5
+2026-02-08 18:09:58,607 - INFO - Container for preactjs__preact-4245 started: 87d6bebf5aac1714bec9f79044883e57777eb601b87237a6c8b116df98169fd5
+2026-02-08 18:09:58,607 - INFO - Intermediate patch for preactjs__preact-4245 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/preactjs__preact-4245/patch.diff, now applying to container...
+2026-02-08 18:09:58,816 - INFO - >>>>> Applied Patch:
+Checking patch src/render.js...
+Applied patch src/render.js cleanly.
+
+2026-02-08 18:09:58,918 - INFO - Git diff before:
+diff --git a/src/render.js b/src/render.js
+index 1ee326bc..ef053869 100644
+--- a/src/render.js
++++ b/src/render.js
+@@ -31,6 +31,10 @@ export function render(vnode, parentDom, replaceNode) {
+ 	vnode = ((!isHydrating && replaceNode) || parentDom)._children =
+ 		createElement(Fragment, null, [vnode]);
+ 
++	if (oldVNode) {
++		vnode._mask = oldVNode._mask;
++	}
++
+ 	// List of effects that need to be called after diffing.
+ 	let commitQueue = [],
+ 		refQueue = [];
+2026-02-08 18:09:58,918 - INFO - Eval script for preactjs__preact-4245 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/preactjs__preact-4245/eval.sh; copying to container...
+2026-02-08 18:10:03,469 - INFO - Test runtime: 4.51 seconds
+2026-02-08 18:10:03,469 - INFO - Test output for preactjs__preact-4245 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/preactjs__preact-4245/test_output.txt
+2026-02-08 18:10:03,521 - INFO - Git diff after:
+diff --git a/src/render.js b/src/render.js
+index 1ee326bc..ef053869 100644
+--- a/src/render.js
++++ b/src/render.js
+@@ -31,6 +31,10 @@ export function render(vnode, parentDom, replaceNode) {
+ 	vnode = ((!isHydrating && replaceNode) || parentDom)._children =
+ 		createElement(Fragment, null, [vnode]);
+ 
++	if (oldVNode) {
++		vnode._mask = oldVNode._mask;
++	}
++
+ 	// List of effects that need to be called after diffing.
+ 	let commitQueue = [],
+ 		refQueue = [];
+2026-02-08 18:10:03,521 - INFO - Grading answer for preactjs__preact-4245...
+2026-02-08 18:10:03,522 - INFO - report: {'preactjs__preact-4245': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['useId > should return a unique id across invocations of render'], 'failure': []}, 'PASS_TO_PASS': {'success': ['useId > keeps the id consistent after an update', 'useId > ids are unique according to dom-depth', 'useId > ids are unique across siblings', 'useId > correctly handles new elements', 'useId > matches with rts', 'useId > matches with rts after hydration', 'useId > should be unique across Fragments', 'useId > should match implicite Fragments with RTS', 'useId > should skip component top level Fragment child', 'useId > should skip over HTML', 'useId > should reset for each renderToString roots', 'useId > should work with conditional components'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for preactjs__preact-4245: resolved: True
+2026-02-08 18:10:03,522 - INFO - Attempting to stop container sweb.eval.preactjs__preact-4245.mini-v2-final-gemini-3-pro...
+2026-02-08 18:10:39,456 - INFO - Attempting to remove container sweb.eval.preactjs__preact-4245.mini-v2-final-gemini-3-pro...
+2026-02-08 18:10:43,950 - INFO - Container sweb.eval.preactjs__preact-4245.mini-v2-final-gemini-3-pro removed.

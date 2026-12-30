@@ -1,0 +1,15 @@
+diff --git a/common/paths/path.go b/common/paths/path.go
+index 906270cae..ebe533658 100644
+--- a/common/paths/path.go
++++ b/common/paths/path.go
+@@ -375,6 +375,10 @@ func (df DirFile) String() string {
+ // Note, there is a url.PathEscape function, but that also
+ // escapes /.
+ func PathEscape(pth string) string {
++	// url.Parse treats ? and # as delimiters, so we need to escape them
++	// before parsing if we want them to be part of the path.
++	pth = strings.ReplaceAll(pth, "?", "%3F")
++	pth = strings.ReplaceAll(pth, "#", "%23")
+ 	u, err := url.Parse(pth)
+ 	if err != nil {
+ 		panic(err)

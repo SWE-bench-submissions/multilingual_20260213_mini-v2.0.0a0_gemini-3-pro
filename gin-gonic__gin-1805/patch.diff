@@ -1,0 +1,13 @@
+diff --git a/routergroup.go b/routergroup.go
+index 297d357..7e59e4e 100644
+--- a/routergroup.go
++++ b/routergroup.go
+@@ -197,7 +197,7 @@ func (group *RouterGroup) createStaticHandler(relativePath string, fs http.FileS
+ 			c.Writer.WriteHeader(http.StatusNotFound)
+ 			c.handlers = group.engine.allNoRoute
+ 			// Reset index
+-			c.index = -1
++			c.index = int8(len(group.engine.RouterGroup.Handlers) - 1)
+ 			return
+ 		}
+ 

@@ -1,0 +1,97 @@
+2026-02-08 17:47:37,638 - INFO - Creating container for axios__axios-5316...
+2026-02-08 17:47:53,867 - INFO - Container for axios__axios-5316 created: dcb25947986c7f584a5641d3cd96ea576beb207916e4e975fc4b6b99367c0268
+2026-02-08 17:47:56,110 - INFO - Container for axios__axios-5316 started: dcb25947986c7f584a5641d3cd96ea576beb207916e4e975fc4b6b99367c0268
+2026-02-08 17:47:56,111 - INFO - Intermediate patch for axios__axios-5316 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/axios__axios-5316/patch.diff, now applying to container...
+2026-02-08 17:48:00,121 - INFO - >>>>> Applied Patch:
+Checking patch lib/adapters/http.js...
+Applied patch lib/adapters/http.js cleanly.
+
+2026-02-08 17:48:00,493 - INFO - Git diff before:
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 2d9c5e1..f404375 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -17,6 +17,7 @@ import platform from '../platform/index.js';
+ import fromDataURI from '../helpers/fromDataURI.js';
+ import stream from 'stream';
+ import AxiosHeaders from '../core/AxiosHeaders.js';
++import FormData from '../env/classes/FormData.js';
+ import AxiosTransformStream from '../helpers/AxiosTransformStream.js';
+ import EventEmitter from 'events';
+ import ZlibHeaderTransformStream from '../helpers/ZlibHeaderTransformStream.js';
+@@ -246,7 +247,25 @@ export default isHttpAdapterSupported && function httpAdapter(config) {
+     // support for https://www.npmjs.com/package/form-data api
+     if (utils.isFormData(data) && utils.isFunction(data.getHeaders)) {
+       headers.set(data.getHeaders());
+-    } else if (data && !utils.isStream(data)) {
++    } else if (utils.isFormData(data) && utils.isFunction(data.entries)) {
++      const formData = new FormData();
++      for (const [name, value] of data) {
++        if (utils.isString(value) || typeof value === 'number' || typeof value === 'boolean') {
++          formData.append(name, value);
++        } else {
++          formData.append(
++            name,
++            (typeof Blob !== 'undefined' && value instanceof Blob && stream.Readable.fromWeb) ?
++              stream.Readable.fromWeb(value.stream()) : value,
++            (typeof Blob !== 'undefined' && value instanceof Blob) ? { name: value.name, filename: value.name, contentType: value.type } : null
++          );
++        }
++      }
++      data = formData;
++      headers.set(data.getHeaders());
++    }
++
++    if (data && !utils.isStream(data)) {
+       if (Buffer.isBuffer(data)) {
+         // Nothing to do...
+       } else if (utils.isArrayBuffer(data)) {
+2026-02-08 17:48:00,493 - INFO - Eval script for axios__axios-5316 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/axios__axios-5316/eval.sh; copying to container...
+2026-02-08 17:53:43,996 - INFO - Test runtime: 343.45 seconds
+2026-02-08 17:53:43,997 - INFO - Test output for axios__axios-5316 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/axios__axios-5316/test_output.txt
+2026-02-08 17:53:44,058 - INFO - Git diff after:
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 2d9c5e1..f404375 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -17,6 +17,7 @@ import platform from '../platform/index.js';
+ import fromDataURI from '../helpers/fromDataURI.js';
+ import stream from 'stream';
+ import AxiosHeaders from '../core/AxiosHeaders.js';
++import FormData from '../env/classes/FormData.js';
+ import AxiosTransformStream from '../helpers/AxiosTransformStream.js';
+ import EventEmitter from 'events';
+ import ZlibHeaderTransformStream from '../helpers/ZlibHeaderTransformStream.js';
+@@ -246,7 +247,25 @@ export default isHttpAdapterSupported && function httpAdapter(config) {
+     // support for https://www.npmjs.com/package/form-data api
+     if (utils.isFormData(data) && utils.isFunction(data.getHeaders)) {
+       headers.set(data.getHeaders());
+-    } else if (data && !utils.isStream(data)) {
++    } else if (utils.isFormData(data) && utils.isFunction(data.entries)) {
++      const formData = new FormData();
++      for (const [name, value] of data) {
++        if (utils.isString(value) || typeof value === 'number' || typeof value === 'boolean') {
++          formData.append(name, value);
++        } else {
++          formData.append(
++            name,
++            (typeof Blob !== 'undefined' && value instanceof Blob && stream.Readable.fromWeb) ?
++              stream.Readable.fromWeb(value.stream()) : value,
++            (typeof Blob !== 'undefined' && value instanceof Blob) ? { name: value.name, filename: value.name, contentType: value.type } : null
++          );
++        }
++      }
++      data = formData;
++      headers.set(data.getHeaders());
++    }
++
++    if (data && !utils.isStream(data)) {
+       if (Buffer.isBuffer(data)) {
+         // Nothing to do...
+       } else if (utils.isArrayBuffer(data)) {
+2026-02-08 17:53:44,058 - INFO - Grading answer for axios__axios-5316...
+2026-02-08 17:53:44,058 - INFO - report: {'axios__axios-5316': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['supports http with nodejs FormData SpecCompliant FormData should allow passing FormData']}, 'PASS_TO_PASS': {'success': [], 'failure': ['supports http with nodejs FormData form-data instance (https://www.npmjs.com/package/form-data) should allow passing FormData', 'supports http with nodejs FormData toFormData helper should properly serialize nested objects for parsing with multer.js (express.js)']}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for axios__axios-5316: resolved: False
+2026-02-08 17:53:44,058 - INFO - Attempting to stop container sweb.eval.axios__axios-5316.mini-v2-final-gemini-3-pro...
+2026-02-08 17:54:02,400 - INFO - Attempting to remove container sweb.eval.axios__axios-5316.mini-v2-final-gemini-3-pro...
+2026-02-08 17:54:03,416 - INFO - Container sweb.eval.axios__axios-5316.mini-v2-final-gemini-3-pro removed.

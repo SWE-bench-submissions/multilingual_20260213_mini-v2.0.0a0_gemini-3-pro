@@ -1,0 +1,48 @@
+diff --git a/caddyconfig/caddyfile/lexer.go b/caddyconfig/caddyfile/lexer.go
+index 47aaa031..8156a4bd 100644
+--- a/caddyconfig/caddyfile/lexer.go
++++ b/caddyconfig/caddyfile/lexer.go
+@@ -151,7 +151,10 @@ func (l *lexer) next() (bool, error) {
+ 			if ch == '\n' {
+ 				heredocMarker = string(val[2:])
+ 				if !heredocMarkerRegexp.Match([]byte(heredocMarker)) {
+-					return false, fmt.Errorf("heredoc marker on line #%d must contain only alpha-numeric characters, dashes and underscores; got '%s'", l.line, heredocMarker)
++					heredocMarker = ""
++					l.line += 1 + l.skippedLines
++					l.skippedLines = 0
++					return makeToken(0), nil
+ 				}
+ 
+ 				inHeredoc = true
+@@ -159,6 +162,9 @@ func (l *lexer) next() (bool, error) {
+ 				val = nil
+ 				continue
+ 			}
++			if unicode.IsSpace(ch) {
++				return makeToken(0), nil
++			}
+ 			val = append(val, ch)
+ 			continue
+ 		}
+diff --git a/caddyconfig/caddyfile/lexer_test.go b/caddyconfig/caddyfile/lexer_test.go
+index 801d81e2..12d1c632 100644
+--- a/caddyconfig/caddyfile/lexer_test.go
++++ b/caddyconfig/caddyfile/lexer_test.go
+@@ -370,8 +370,15 @@ EOF same-line-arg
+ 	content
+ 	HERE same-line-arg
+ 	`),
+-			expectErr:    true,
+-			errorMessage: "heredoc marker on line #1 must contain only alpha-numeric characters, dashes and underscores; got 'HERE SAME LINE'",
++		expected: []Token{
++			{Text: "heredoc", Line: 1},
++			{Text: "<<HERE", Line: 1},
++			{Text: "SAME", Line: 1},
++			{Text: "LINE", Line: 1},
++			{Text: "content", Line: 2},
++			{Text: "HERE", Line: 3},
++			{Text: "same-line-arg", Line: 3},
++		},
+ 		},
+ 		{
+ 			input: []byte(`heredoc <<<EOF

@@ -1,0 +1,66 @@
+diff --git a/src/core/lombok/eclipse/handlers/HandleNonNull.java b/src/core/lombok/eclipse/handlers/HandleNonNull.java
+index 365eef33..b0ac24cd 100644
+--- a/src/core/lombok/eclipse/handlers/HandleNonNull.java
++++ b/src/core/lombok/eclipse/handlers/HandleNonNull.java
+@@ -221,9 +221,13 @@ public class HandleNonNull extends EclipseAnnotationHandler<NonNull> {
+ 		// As we need both for @NonNull we reset the handled flag during diet parse.
+ 		
+ 		if (!annotationNode.isCompleteParse()) {
+-			if (annotationNode.up().getKind() == Kind.FIELD) {
++			EclipseNode fieldNode = null;
++			if (annotationNode.up().getKind() == Kind.FIELD) fieldNode = annotationNode.up();
++			else if (annotationNode.up().getKind() == Kind.TYPE_USE && annotationNode.directUp().directUp().getKind() == Kind.FIELD) fieldNode = annotationNode.directUp().directUp();
++			
++			if (fieldNode != null) {
+ 				//Check if this is a record and we need to generate the compact form constructor.
+-				EclipseNode typeNode = annotationNode.up().up();
++				EclipseNode typeNode = fieldNode.up();
+ 				if (typeNode.getKind() == Kind.TYPE) {
+ 					if (isRecord(typeNode)) {
+ 						addCompactConstructorIfNeeded(typeNode, annotationNode);
+@@ -303,6 +307,21 @@ public class HandleNonNull extends EclipseAnnotationHandler<NonNull> {
+ 			return;
+ 		}
+ 		
++		if (paramNode.getKind() == Kind.FIELD) {
++			EclipseNode fieldNode = paramNode;
++			EclipseNode typeNode = fieldNode.up();
++			
++			if (isRecord(typeNode)) {
++				EclipseNode compactConstructor = findCompactConstructor(typeNode);
++				
++				if (compactConstructor != null) {
++					addNullCheckIfNeeded((AbstractMethodDeclaration) compactConstructor.get(), (AbstractVariableDeclaration) fieldNode.get(), annotationNode);
++				}
++			}
++			
++			return;
++		}
++		
+ 		try {
+ 			param = (Argument) paramNode.get();
+ 			declaration = (AbstractMethodDeclaration) paramNode.up().get();
+diff --git a/src/core/lombok/javac/handlers/HandleNonNull.java b/src/core/lombok/javac/handlers/HandleNonNull.java
+index 271bedbb..4c42567a 100644
+--- a/src/core/lombok/javac/handlers/HandleNonNull.java
++++ b/src/core/lombok/javac/handlers/HandleNonNull.java
+@@ -257,7 +257,18 @@ public class HandleNonNull extends JavacAnnotationHandler<NonNull> {
+ 			return;
+ 		}
+ 		
+-		if (paramNode.getKind() != Kind.ARGUMENT) return;
++		if (paramNode.getKind() != Kind.ARGUMENT) {
++			if (paramNode.getKind() == Kind.FIELD) {
++				JCVariableDecl fDecl = (JCVariableDecl) paramNode.get();
++				if ((fDecl.mods.flags & RECORD) != 0) {
++					List<JCMethodDecl> compactConstructors = addCompactConstructorIfNeeded(paramNode.up(), annotationNode);
++					for (JCMethodDecl ctr : compactConstructors) {
++						addNullCheckIfNeeded(ctr, paramNode, annotationNode);
++					}
++				}
++			}
++			return;
++		}
+ 		try {
+ 			declaration = (JCMethodDecl) paramNode.up().get();
+ 		} catch (Exception e) {

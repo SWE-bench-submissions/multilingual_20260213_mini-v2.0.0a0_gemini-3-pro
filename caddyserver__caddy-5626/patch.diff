@@ -1,0 +1,13 @@
+diff --git a/caddyconfig/caddyfile/parse.go b/caddyconfig/caddyfile/parse.go
+index 81181a47..13d6a2df 100644
+--- a/caddyconfig/caddyfile/parse.go
++++ b/caddyconfig/caddyfile/parse.go
+@@ -592,7 +592,7 @@ func (p *parser) directive() error {
+ 			p.nesting--
+ 		} else if p.Val() == "}" && p.nesting == 0 {
+ 			return p.Err("Unexpected '}' because no matching opening brace")
+-		} else if p.Val() == "import" && p.isNewLine() {
++		} else if p.Val() == "import" && !p.Token().Quoted() && (p.isNewLine() || p.Token().Line < p.tokens[p.cursor-1].Line) {
+ 			if err := p.doImport(1); err != nil {
+ 				return err
+ 			}

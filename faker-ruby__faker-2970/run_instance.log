@@ -1,0 +1,45 @@
+2026-02-08 17:57:37,449 - INFO - Creating container for faker-ruby__faker-2970...
+2026-02-08 17:57:43,836 - INFO - Container for faker-ruby__faker-2970 created: 8a34969e8432bec92db1301b8230e6f1fb406a4292b77b0b65355c61a078a9c0
+2026-02-08 17:57:48,003 - INFO - Container for faker-ruby__faker-2970 started: 8a34969e8432bec92db1301b8230e6f1fb406a4292b77b0b65355c61a078a9c0
+2026-02-08 17:57:48,003 - INFO - Intermediate patch for faker-ruby__faker-2970 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/faker-ruby__faker-2970/patch.diff, now applying to container...
+2026-02-08 17:57:51,191 - INFO - >>>>> Applied Patch:
+Checking patch lib/faker/default/internet.rb...
+Applied patch lib/faker/default/internet.rb cleanly.
+
+2026-02-08 17:57:52,274 - INFO - Git diff before:
+diff --git a/lib/faker/default/internet.rb b/lib/faker/default/internet.rb
+index 688b9f89..6e056ae7 100644
+--- a/lib/faker/default/internet.rb
++++ b/lib/faker/default/internet.rb
+@@ -68,7 +68,7 @@ module Faker
+             names = specifier&.gsub("'", '')&.split
+             shuffled_names = shuffle(names)
+ 
+-            return shuffled_names.join(sample(separators)).downcase
++            return shuffled_names.map { |name| name.gsub(/[._]/, "") }.join(sample(separators)).downcase
+           when Integer
+             # If specifier is Integer and has large value, Argument error exception is raised to overcome memory full error
+             raise ArgumentError, 'Given argument is too large' if specifier > 10**6
+2026-02-08 17:57:52,274 - INFO - Eval script for faker-ruby__faker-2970 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/faker-ruby__faker-2970/eval.sh; copying to container...
+2026-02-08 17:58:01,192 - INFO - Test runtime: 8.87 seconds
+2026-02-08 17:58:01,192 - INFO - Test output for faker-ruby__faker-2970 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/faker-ruby__faker-2970/test_output.txt
+2026-02-08 17:58:01,233 - INFO - Git diff after:
+diff --git a/lib/faker/default/internet.rb b/lib/faker/default/internet.rb
+index 688b9f89..6e056ae7 100644
+--- a/lib/faker/default/internet.rb
++++ b/lib/faker/default/internet.rb
+@@ -68,7 +68,7 @@ module Faker
+             names = specifier&.gsub("'", '')&.split
+             shuffled_names = shuffle(names)
+ 
+-            return shuffled_names.join(sample(separators)).downcase
++            return shuffled_names.map { |name| name.gsub(/[._]/, "") }.join(sample(separators)).downcase
+           when Integer
+             # If specifier is Integer and has large value, Argument error exception is raised to overcome memory full error
+             raise ArgumentError, 'Given argument is too large' if specifier > 10**6
+2026-02-08 17:58:01,233 - INFO - Grading answer for faker-ruby__faker-2970...
+2026-02-08 17:58:01,234 - INFO - report: {'faker-ruby__faker-2970': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_email_with_abbreviations'], 'failure': []}, 'PASS_TO_PASS': {'success': ['test_email_against_name_generator', 'test_email_name_with_non_permitted_characters', 'test_email_with_apostrophes', 'test_email_with_domain_name_option_given', 'test_email_with_full_domain_option_given', 'test_email_with_name_seperators_domain', 'test_email_with_no_arguments', 'test_email_with_separators'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for faker-ruby__faker-2970: resolved: True
+2026-02-08 17:58:01,234 - INFO - Attempting to stop container sweb.eval.faker-ruby__faker-2970.mini-v2-final-gemini-3-pro...
+2026-02-08 17:58:19,786 - INFO - Attempting to remove container sweb.eval.faker-ruby__faker-2970.mini-v2-final-gemini-3-pro...
+2026-02-08 17:58:20,258 - INFO - Container sweb.eval.faker-ruby__faker-2970.mini-v2-final-gemini-3-pro removed.

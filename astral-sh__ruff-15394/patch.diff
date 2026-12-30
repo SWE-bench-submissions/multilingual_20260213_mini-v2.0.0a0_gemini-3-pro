@@ -1,0 +1,117 @@
+diff --git a/crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs b/crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs
+index 15dd9b883..dc3b0ac8e 100644
+--- a/crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs
++++ b/crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs
+@@ -2,7 +2,7 @@ use ruff_diagnostics::{Diagnostic, Edit, Fix, FixAvailability, Violation};
+ use ruff_macros::{derive_message_formats, ViolationMetadata};
+ use ruff_python_ast::{self as ast, Expr};
+ use ruff_python_trivia::{SimpleTokenKind, SimpleTokenizer};
+-use ruff_text_size::{Ranged, TextSize};
++use ruff_text_size::{Ranged, TextRange, TextSize};
+ 
+ use crate::checkers::ast::Checker;
+ use crate::Locator;
+@@ -74,9 +74,28 @@ fn unnecessary_spread_fix(
+     let doublestar = SimpleTokenizer::starts_at(prev_end, locator.contents())
+         .find(|tok| matches!(tok.kind(), SimpleTokenKind::DoubleStar))?;
+ 
++    // Count open parentheses between `**` and the dictionary start.
++    let mut open_parens = 0;
++    // We expect only open parentheses between `**` and `{`.
++    // If we find anything else (except trivia), we bail out.
++    // Note: SimpleTokenizer yields all tokens including trivia by default, but we can skip them.
++    for tok in SimpleTokenizer::new(
++        locator.contents(),
++        TextRange::new(doublestar.end(), dict.start()),
++    )
++    .skip_trivia()
++    {
++        match tok.kind() {
++            SimpleTokenKind::LParen => open_parens += 1,
++            _ => return None,
++        }
++    }
++
+     if let Some(last) = dict.iter_values().last() {
+         // Ex) `**{a: 1, b: 2}`
+         let mut edits = vec![];
++        let mut rbrace_end = dict.end();
++
+         for tok in SimpleTokenizer::starts_at(last.end(), locator.contents()).skip_trivia() {
+             match tok.kind() {
+                 SimpleTokenKind::Comma => {
+@@ -84,22 +103,69 @@ fn unnecessary_spread_fix(
+                 }
+                 SimpleTokenKind::RBrace => {
+                     edits.push(Edit::range_deletion(tok.range()));
++                    rbrace_end = tok.end();
+                     break;
+                 }
+                 _ => {}
+             }
+         }
++
++        // Remove matching closing parentheses
++        if open_parens > 0 {
++            let mut closed_parens = 0;
++            for tok in SimpleTokenizer::starts_at(rbrace_end, locator.contents()).skip_trivia() {
++                match tok.kind() {
++                    SimpleTokenKind::RParen => {
++                        edits.push(Edit::range_deletion(tok.range()));
++                        closed_parens += 1;
++                        if closed_parens == open_parens {
++                            break;
++                        }
++                    }
++                    _ => return None,
++                }
++            }
++            if closed_parens != open_parens {
++                return None;
++            }
++        }
++
+         Some(Fix::safe_edits(
+             // Delete the first `**{`
+             Edit::deletion(doublestar.start(), dict.start() + TextSize::from(1)),
+-            // Delete the trailing `}`
++            // Delete the trailing `}` and any closing parentheses
+             edits,
+         ))
+     } else {
+         // Ex) `**{}`
+-        Some(Fix::safe_edit(Edit::deletion(
+-            doublestar.start(),
+-            dict.end(),
+-        )))
++        let mut edits = vec![];
++
++        // Remove matching closing parentheses
++        if open_parens > 0 {
++            let mut closed_parens = 0;
++            for tok in SimpleTokenizer::starts_at(dict.end(), locator.contents()).skip_trivia() {
++                match tok.kind() {
++                    SimpleTokenKind::RParen => {
++                        edits.push(Edit::range_deletion(tok.range()));
++                        closed_parens += 1;
++                        if closed_parens == open_parens {
++                            break;
++                        }
++                    }
++                    _ => return None,
++                }
++            }
++            if closed_parens != open_parens {
++                return None;
++            }
++        }
++
++        Some(Fix::safe_edits(
++            Edit::deletion(
++                doublestar.start(),
++                dict.end(),
++            ),
++            edits,
++        ))
+     }
+ }

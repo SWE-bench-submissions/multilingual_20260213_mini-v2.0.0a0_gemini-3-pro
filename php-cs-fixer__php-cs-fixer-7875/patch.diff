@@ -1,0 +1,29 @@
+diff --git a/src/Fixer/Whitespace/StatementIndentationFixer.php b/src/Fixer/Whitespace/StatementIndentationFixer.php
+index 783ec5063..3b45bfc4e 100644
+--- a/src/Fixer/Whitespace/StatementIndentationFixer.php
++++ b/src/Fixer/Whitespace/StatementIndentationFixer.php
+@@ -576,6 +576,14 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+     private function findStatementEndIndex(Tokens $tokens, int $index, int $parentScopeEndIndex): int
+     {
+         $endIndex = null;
++        $searchIndex = $index;
++        while ($tokens[$searchIndex]->isGivenKind([T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_ABSTRACT, T_FINAL])) {
++            $searchIndex = $tokens->getNextMeaningfulToken($searchIndex);
++            if (null === $searchIndex) {
++                break;
++            }
++        }
++        $isConst = null !== $searchIndex && $tokens[$searchIndex]->isGivenKind(T_CONST);
+ 
+         $ifLevel = 0;
+         $doWhileLevel = 0;
+@@ -614,6 +622,9 @@ private function findStatementEndIndex(Tokens $tokens, int $index, int $parentSc
+                 continue;
+             }
+ 
++            if ($isConst && $searchEndToken->equals(',')) {
++                continue;
++            }
+             $controlStructureContinuationIndex = $tokens->getNextMeaningfulToken($searchEndIndex);
+ 
+             if (

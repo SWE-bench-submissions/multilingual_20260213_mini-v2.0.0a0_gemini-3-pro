@@ -1,0 +1,45 @@
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git checkout 5e9e1d051b2217b95498ecbc10f7e33f64e7a4d3 packages/docusaurus-plugin-content-docs/src/client/__tests__/docsClientUtils.test.ts
+Updated 0 paths from bb126ab566
++ git apply --verbose --reject -
+Checking patch packages/docusaurus-plugin-content-docs/src/client/__tests__/docsClientUtils.test.ts...
+Applied patch packages/docusaurus-plugin-content-docs/src/client/__tests__/docsClientUtils.test.ts cleanly.
++ echo '>>>>> Start Test Output'
++ yarn test packages/docusaurus-plugin-content-docs/src/client/__tests__/docsClientUtils.test.ts --verbose
+>>>>> Start Test Output
+yarn run v1.22.22
+$ jest packages/docusaurus-plugin-content-docs/src/client/__tests__/docsClientUtils.test.ts --verbose
+jest-haste-map: duplicate manual mock found: chalk
+  The following files share their name; please delete one of them:
+    * <rootDir>/packages/docusaurus-logger/src/__mocks__/chalk.js
+    * <rootDir>/packages/docusaurus-logger/lib/__mocks__/chalk.js
+
+PASS packages/docusaurus-plugin-content-docs/src/client/__tests__/docsClientUtils.test.ts
+  docsClientUtils
+    ✓ getActivePlugin (12 ms)
+    ✓ getLatestVersion
+    ✓ getActiveDocContext (2 ms)
+    ✓ getDocVersionSuggestions (1 ms)
+    getActiveVersion
+      ✓ getActiveVersion for regular docs versions (1 ms)
+      ✓ getActiveVersion is not sensitive to version order (1 ms)
+      ✓ getActiveVersion is not sensitive to isLast attribute
+      ✓ getActiveVersion matches first version when same paths
+      ✓ getActiveVersion without trailing slash
+      ✓ getActiveVersion with trailing slash
+      ✓ getActiveVersion - docs only without trailing slash
+      ✓ getActiveVersion - docs only with trailing slash (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       12 passed, 12 total
+Snapshots:   2 passed, 2 total
+Time:        0.494 s
+Ran all test suites matching /packages\/docusaurus-plugin-content-docs\/src\/client\/__tests__\/docsClientUtils.test.ts/i.
+Done in 1.64s.
++ sync
++ echo '>>>>> End Test Output'
++ git checkout 5e9e1d051b2217b95498ecbc10f7e33f64e7a4d3 packages/docusaurus-plugin-content-docs/src/client/__tests__/docsClientUtils.test.ts
+>>>>> End Test Output
+Updated 1 path from bb126ab566

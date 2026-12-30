@@ -1,0 +1,34 @@
+diff --git a/src/Carbon/FactoryImmutable.php b/src/Carbon/FactoryImmutable.php
+index 715f5e78..9af04f66 100644
+--- a/src/Carbon/FactoryImmutable.php
++++ b/src/Carbon/FactoryImmutable.php
+@@ -13,6 +13,16 @@ namespace Carbon;
+ 
+ use Closure;
+ 
++if (interface_exists('Psr\Clock\ClockInterface')) {
++    interface FactoryImmutableInterface extends \Psr\Clock\ClockInterface
++    {
++    }
++} else {
++    interface FactoryImmutableInterface
++    {
++    }
++}
++
+ /**
+  * A factory to generate CarbonImmutable instances with common settings.
+  *
+@@ -237,7 +247,11 @@ use Closure;
+  *
+  * </autodoc>
+  */
+-class FactoryImmutable extends Factory
++class FactoryImmutable extends Factory implements FactoryImmutableInterface
+ {
+     protected $className = CarbonImmutable::class;
++    public function now($tz = null): \DateTimeImmutable
++    {
++        return $this->__call('now', func_get_args());
++    }
+ }

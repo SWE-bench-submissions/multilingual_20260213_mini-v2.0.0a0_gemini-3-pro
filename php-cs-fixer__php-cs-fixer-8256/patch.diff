@@ -1,0 +1,20 @@
+diff --git a/src/Fixer/PhpTag/BlankLineAfterOpeningTagFixer.php b/src/Fixer/PhpTag/BlankLineAfterOpeningTagFixer.php
+index d4af8196e..d49eb18fd 100644
+--- a/src/Fixer/PhpTag/BlankLineAfterOpeningTagFixer.php
++++ b/src/Fixer/PhpTag/BlankLineAfterOpeningTagFixer.php
+@@ -77,9 +77,12 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+         }
+ 
+         $newLineIndex = $openTagIndex + 1;
+-        if (isset($tokens[$newLineIndex]) && !str_contains($tokens[$newLineIndex]->getContent(), "\n")) {
+-            if ($tokens[$newLineIndex]->isWhitespace()) {
+-                $tokens[$newLineIndex] = new Token([T_WHITESPACE, $lineEnding.$tokens[$newLineIndex]->getContent()]);
++        if (isset($tokens[$newLineIndex])) {
++            $token = $tokens[$newLineIndex];
++            if ($token->isWhitespace()) {
++                if (!str_contains($token->getContent(), "\n")) {
++                    $tokens[$newLineIndex] = new Token([T_WHITESPACE, $lineEnding.$token->getContent()]);
++                }
+             } else {
+                 $tokens->insertAt($newLineIndex, new Token([T_WHITESPACE, $lineEnding]));
+             }

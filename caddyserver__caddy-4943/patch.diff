@@ -1,0 +1,106 @@
+diff --git a/modules/logging/filters.go b/modules/logging/filters.go
+index aa96e5ef..1cfbf9b1 100644
+--- a/modules/logging/filters.go
++++ b/modules/logging/filters.go
+@@ -23,6 +23,7 @@ import (
+ 	"net/url"
+ 	"regexp"
+ 	"strconv"
++	"time"
+ 
+ 	"github.com/caddyserver/caddy/v2"
+ 	"github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
+@@ -456,7 +457,22 @@ func (m *CookieFilter) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
+ 
+ // Filter filters the input field.
+ func (m CookieFilter) Filter(in zapcore.Field) zapcore.Field {
+-	originRequest := http.Request{Header: http.Header{"Cookie": []string{in.String}}}
++	// If the field is an array, we need to extract the strings from it
++	// to parse them as cookies.
++	var cookieHeaders []string
++	if in.Type == zapcore.ArrayMarshalerType {
++		if marshaler, ok := in.Interface.(zapcore.ArrayMarshaler); ok {
++			enc := &sliceArrayEncoder{}
++			// Error is ignored because our encoder doesn't return errors
++			_ = marshaler.MarshalLogArray(enc)
++			cookieHeaders = enc.elems
++		}
++	} else {
++		// Assume StringType
++		cookieHeaders = []string{in.String}
++	}
++
++	originRequest := http.Request{Header: http.Header{"Cookie": cookieHeaders}}
+ 	cookies := originRequest.Cookies()
+ 	transformedRequest := http.Request{Header: make(http.Header)}
+ 
+@@ -486,7 +502,14 @@ OUTER:
+ 		transformedRequest.AddCookie(c)
+ 	}
+ 
+-	in.String = transformedRequest.Header.Get("Cookie")
++	// If the input was an array, we should return an array.
++	if in.Type == zapcore.ArrayMarshalerType {
++		// http.Request.AddCookie joins cookies with "; " so likely only 1 element.
++		// We use the slice directly.
++		in.Interface = sliceArrayMarshaler(transformedRequest.Header["Cookie"])
++	} else {
++		in.String = transformedRequest.Header.Get("Cookie")
++	}
+ 
+ 	return in
+ }
+@@ -599,3 +622,53 @@ var (
+ 
+ 	_ caddy.Validator = (*QueryFilter)(nil)
+ )
++
++// sliceArrayEncoder is a zapcore.ArrayEncoder that collects string elements.
++type sliceArrayEncoder struct {
++	elems []string
++}
++
++func (s *sliceArrayEncoder) AppendArray(v zapcore.ArrayMarshaler) error {
++	return v.MarshalLogArray(s)
++}
++
++func (s *sliceArrayEncoder) AppendObject(v zapcore.ObjectMarshaler) error {
++	return nil
++}
++
++func (s *sliceArrayEncoder) AppendReflected(v interface{}) error {
++	return nil
++}
++
++func (s *sliceArrayEncoder) AppendBool(v bool)              {}
++func (s *sliceArrayEncoder) AppendByteString(v []byte)      {}
++func (s *sliceArrayEncoder) AppendComplex128(v complex128)  {}
++func (s *sliceArrayEncoder) AppendComplex64(v complex64)    {}
++func (s *sliceArrayEncoder) AppendDuration(v time.Duration) {}
++func (s *sliceArrayEncoder) AppendFloat64(v float64)        {}
++func (s *sliceArrayEncoder) AppendFloat32(v float32)        {}
++func (s *sliceArrayEncoder) AppendInt(v int)                {}
++func (s *sliceArrayEncoder) AppendInt64(v int64)            {}
++func (s *sliceArrayEncoder) AppendInt32(v int32)            {}
++func (s *sliceArrayEncoder) AppendInt16(v int16)            {}
++func (s *sliceArrayEncoder) AppendInt8(v int8)              {}
++func (s *sliceArrayEncoder) AppendString(v string) {
++	s.elems = append(s.elems, v)
++}
++func (s *sliceArrayEncoder) AppendTime(v time.Time)       {}
++func (s *sliceArrayEncoder) AppendUint(v uint)            {}
++func (s *sliceArrayEncoder) AppendUint64(v uint64)        {}
++func (s *sliceArrayEncoder) AppendUint32(v uint32)        {}
++func (s *sliceArrayEncoder) AppendUint16(v uint16)        {}
++func (s *sliceArrayEncoder) AppendUint8(v uint8)          {}
++func (s *sliceArrayEncoder) AppendUintptr(v uintptr)      {}
++
++// sliceArrayMarshaler is a zapcore.ArrayMarshaler that marshals a slice of strings.
++type sliceArrayMarshaler []string
++
++func (s sliceArrayMarshaler) MarshalLogArray(enc zapcore.ArrayEncoder) error {
++	for _, str := range s {
++		enc.AppendString(str)
++	}
++	return nil
++}

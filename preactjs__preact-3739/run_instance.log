@@ -1,0 +1,45 @@
+2026-02-08 18:09:27,195 - INFO - Creating container for preactjs__preact-3739...
+2026-02-08 18:09:48,525 - INFO - Container for preactjs__preact-3739 created: d655a2b9edc286cf01cac34b29b61bc48cf4296b9db98424997fb4416cb3979e
+2026-02-08 18:09:51,601 - INFO - Container for preactjs__preact-3739 started: d655a2b9edc286cf01cac34b29b61bc48cf4296b9db98424997fb4416cb3979e
+2026-02-08 18:09:51,601 - INFO - Intermediate patch for preactjs__preact-3739 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/preactjs__preact-3739/patch.diff, now applying to container...
+2026-02-08 18:09:52,302 - INFO - >>>>> Applied Patch:
+Checking patch hooks/src/index.js...
+Applied patch hooks/src/index.js cleanly.
+
+2026-02-08 18:09:52,465 - INFO - Git diff before:
+diff --git a/hooks/src/index.js b/hooks/src/index.js
+index d51517f9..5d1cae6c 100644
+--- a/hooks/src/index.js
++++ b/hooks/src/index.js
+@@ -233,7 +233,7 @@ export function useReducer(reducer, initialState, init) {
+ 					}
+ 				});
+ 
+-				return shouldUpdate
++				return shouldUpdate || this.props !== p
+ 					? prevScu
+ 						? prevScu.call(this, p, s, c)
+ 						: true
+2026-02-08 18:09:52,466 - INFO - Eval script for preactjs__preact-3739 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/preactjs__preact-3739/eval.sh; copying to container...
+2026-02-08 18:10:00,518 - INFO - Test runtime: 8.01 seconds
+2026-02-08 18:10:00,518 - INFO - Test output for preactjs__preact-3739 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/preactjs__preact-3739/test_output.txt
+2026-02-08 18:10:00,566 - INFO - Git diff after:
+diff --git a/hooks/src/index.js b/hooks/src/index.js
+index d51517f9..5d1cae6c 100644
+--- a/hooks/src/index.js
++++ b/hooks/src/index.js
+@@ -233,7 +233,7 @@ export function useReducer(reducer, initialState, init) {
+ 					}
+ 				});
+ 
+-				return shouldUpdate
++				return shouldUpdate || this.props !== p
+ 					? prevScu
+ 						? prevScu.call(this, p, s, c)
+ 						: true
+2026-02-08 18:10:00,566 - INFO - Grading answer for preactjs__preact-3739...
+2026-02-08 18:10:00,566 - INFO - report: {'preactjs__preact-3739': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['useState > respects updates initiated from the parent'], 'failure': []}, 'PASS_TO_PASS': {'success': ['useState > serves the same state across render calls', 'useState > can initialize the state via a function', 'useState > does not rerender on equal state', 'useState > rerenders when setting the state', 'useState > can be set by another component', 'useState > should correctly initialize', 'useState > should correctly re-initialize when first run threw an error', 'useState > should handle queued useState', 'useState > should render a second time when the render function updates state', 'useState > correctly updates with multiple state updates', 'useState > ensure we iterate over all hooks', 'useState > does not loop when states are equal after batches'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for preactjs__preact-3739: resolved: True
+2026-02-08 18:10:00,567 - INFO - Attempting to stop container sweb.eval.preactjs__preact-3739.mini-v2-final-gemini-3-pro...
+2026-02-08 18:10:19,306 - INFO - Attempting to remove container sweb.eval.preactjs__preact-3739.mini-v2-final-gemini-3-pro...
+2026-02-08 18:10:42,611 - INFO - Container sweb.eval.preactjs__preact-3739.mini-v2-final-gemini-3-pro removed.

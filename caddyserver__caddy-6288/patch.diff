@@ -1,0 +1,24 @@
+diff --git a/modules/caddyhttp/celmatcher.go b/modules/caddyhttp/celmatcher.go
+index d4016478..1267fc05 100644
+--- a/modules/caddyhttp/celmatcher.go
++++ b/modules/caddyhttp/celmatcher.go
+@@ -221,7 +221,18 @@ func (m *MatchExpression) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
+ 	}
+ 
+ 	// there should at least be one arg
+-	if !d.NextArg() {
++	// if the next token is on a new line (e.g. heredocs),
++	// we can still use it if it's a quoted token
++	argFound := d.NextArg()
++	if !argFound && d.Next() {
++		if d.Token().Quoted() {
++			argFound = true
++		} else {
++			d.Prev()
++		}
++	}
++
++	if !argFound {
+ 		return d.ArgErr()
+ 	}
+ 

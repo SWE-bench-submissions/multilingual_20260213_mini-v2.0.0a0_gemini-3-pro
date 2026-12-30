@@ -1,0 +1,67 @@
+diff --git a/lucene/core/src/java/org/apache/lucene/geo/XYCircle.java b/lucene/core/src/java/org/apache/lucene/geo/XYCircle.java
+index aea05e4aa59..d3039939708 100644
+--- a/lucene/core/src/java/org/apache/lucene/geo/XYCircle.java
++++ b/lucene/core/src/java/org/apache/lucene/geo/XYCircle.java
+@@ -83,8 +83,8 @@ public final class XYCircle extends XYGeometry {
+ 
+   @Override
+   public int hashCode() {
+-    int result = Float.hashCode(x);
+-    result = 31 * result + Float.hashCode(y);
++    int result = Float.hashCode(x == 0.0f ? 0.0f : x);
++    result = 31 * result + Float.hashCode(y == 0.0f ? 0.0f : y);
+     result = 31 * result + Float.hashCode(radius);
+     return result;
+   }
+diff --git a/lucene/core/src/java/org/apache/lucene/geo/XYPoint.java b/lucene/core/src/java/org/apache/lucene/geo/XYPoint.java
+index e2afddb8ef6..8a9b2d3728c 100644
+--- a/lucene/core/src/java/org/apache/lucene/geo/XYPoint.java
++++ b/lucene/core/src/java/org/apache/lucene/geo/XYPoint.java
+@@ -70,8 +70,8 @@ public final class XYPoint extends XYGeometry {
+ 
+   @Override
+   public int hashCode() {
+-    int result = Float.hashCode(x);
+-    result = 31 * result + Float.hashCode(y);
++    int result = Float.hashCode(x == 0.0f ? 0.0f : x);
++    result = 31 * result + Float.hashCode(y == 0.0f ? 0.0f : y);
+     return result;
+   }
+ 
+diff --git a/lucene/core/src/java/org/apache/lucene/geo/XYRectangle.java b/lucene/core/src/java/org/apache/lucene/geo/XYRectangle.java
+index ecf68b6f6f6..874d61a4a7a 100644
+--- a/lucene/core/src/java/org/apache/lucene/geo/XYRectangle.java
++++ b/lucene/core/src/java/org/apache/lucene/geo/XYRectangle.java
+@@ -60,10 +60,10 @@ public final class XYRectangle extends XYGeometry {
+ 
+     XYRectangle rectangle = (XYRectangle) o;
+ 
+-    if (Float.compare(rectangle.minX, minX) != 0) return false;
+-    if (Float.compare(rectangle.minY, minY) != 0) return false;
+-    if (Float.compare(rectangle.maxX, maxX) != 0) return false;
+-    return Float.compare(rectangle.maxY, maxY) == 0;
++    if (rectangle.minX != minX) return false;
++    if (rectangle.minY != minY) return false;
++    if (rectangle.maxX != maxX) return false;
++    return rectangle.maxY == maxY;
+   }
+ 
+   /** Compute Bounding Box for a circle in cartesian geometry */
+@@ -90,13 +90,13 @@ public final class XYRectangle extends XYGeometry {
+   public int hashCode() {
+     int result;
+     long temp;
+-    temp = Float.floatToIntBits(minX);
++    temp = Float.floatToIntBits(minX == 0.0f ? 0.0f : minX);
+     result = (int) (temp ^ (temp >>> 32));
+-    temp = Float.floatToIntBits(minY);
++    temp = Float.floatToIntBits(minY == 0.0f ? 0.0f : minY);
+     result = 31 * result + (int) (temp ^ (temp >>> 32));
+-    temp = Float.floatToIntBits(maxX);
++    temp = Float.floatToIntBits(maxX == 0.0f ? 0.0f : maxX);
+     result = 31 * result + (int) (temp ^ (temp >>> 32));
+-    temp = Float.floatToIntBits(maxY);
++    temp = Float.floatToIntBits(maxY == 0.0f ? 0.0f : maxY);
+     result = 31 * result + (int) (temp ^ (temp >>> 32));
+     return result;
+   }

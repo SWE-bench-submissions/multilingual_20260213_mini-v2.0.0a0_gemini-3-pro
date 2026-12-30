@@ -1,0 +1,40 @@
+diff --git a/binding/multipart_form_mapping.go b/binding/multipart_form_mapping.go
+index 4ebe832..4dbf2b2 100644
+--- a/binding/multipart_form_mapping.go
++++ b/binding/multipart_form_mapping.go
+@@ -29,9 +29,35 @@ func (r *multipartRequest) TrySet(value reflect.Value, field reflect.StructField
+ 		return setByMultipartFormFile(value, field, files)
+ 	}
+ 
++	if isMultipartModel(value) {
++		return false, nil
++	}
++
+ 	return setByForm(value, field, r.MultipartForm.Value, key, opt)
+ }
+ 
++func isMultipartModel(value reflect.Value) bool {
++	if value.Kind() == reflect.Ptr {
++		value = value.Elem()
++	}
++
++	if value.Type() == reflect.TypeOf(multipart.FileHeader{}) {
++		return true
++	}
++
++	if value.Kind() == reflect.Slice || value.Kind() == reflect.Array {
++		typ := value.Type().Elem()
++		if typ.Kind() == reflect.Ptr {
++			typ = typ.Elem()
++		}
++		if typ == reflect.TypeOf(multipart.FileHeader{}) {
++			return true
++		}
++	}
++
++	return false
++}
++
+ func setByMultipartFormFile(value reflect.Value, field reflect.StructField, files []*multipart.FileHeader) (isSet bool, err error) {
+ 	switch value.Kind() {
+ 	case reflect.Ptr:

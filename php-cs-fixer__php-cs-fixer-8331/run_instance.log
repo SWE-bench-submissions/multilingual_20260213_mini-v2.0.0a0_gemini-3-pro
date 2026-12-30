@@ -1,0 +1,45 @@
+2026-02-08 18:07:56,436 - INFO - Creating container for php-cs-fixer__php-cs-fixer-8331...
+2026-02-08 18:08:01,317 - INFO - Container for php-cs-fixer__php-cs-fixer-8331 created: 4eb05777d6584a25c5af349413892bad9ce24e8ac09190f4cb2c20c6caa9efe1
+2026-02-08 18:08:15,318 - INFO - Container for php-cs-fixer__php-cs-fixer-8331 started: 4eb05777d6584a25c5af349413892bad9ce24e8ac09190f4cb2c20c6caa9efe1
+2026-02-08 18:08:15,319 - INFO - Intermediate patch for php-cs-fixer__php-cs-fixer-8331 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/php-cs-fixer__php-cs-fixer-8331/patch.diff, now applying to container...
+2026-02-08 18:08:17,653 - INFO - >>>>> Applied Patch:
+Checking patch src/Fixer/LanguageConstruct/NullableTypeDeclarationFixer.php...
+Applied patch src/Fixer/LanguageConstruct/NullableTypeDeclarationFixer.php cleanly.
+
+2026-02-08 18:08:17,953 - INFO - Git diff before:
+diff --git a/src/Fixer/LanguageConstruct/NullableTypeDeclarationFixer.php b/src/Fixer/LanguageConstruct/NullableTypeDeclarationFixer.php
+index fd1037205..547eb6f62 100644
+--- a/src/Fixer/LanguageConstruct/NullableTypeDeclarationFixer.php
++++ b/src/Fixer/LanguageConstruct/NullableTypeDeclarationFixer.php
+@@ -274,7 +274,7 @@ private function normalizeNullableType(Tokens $tokens, TypeAnalysis $typeAnalysi
+             $this->createTypeDeclarationTokens($normalizedType, $isQuestionMarkSyntax)
+         );
+ 
+-        if (!$tokens[$typeAnalysis->getStartIndex() - 1]->equals('(')) {
++        if (!$tokens[$typeAnalysis->getStartIndex() - 1]->equals('(') && !$tokens[$typeAnalysis->getStartIndex() - 1]->isWhitespace()) {
+             $tokens->ensureWhitespaceAtIndex($typeAnalysis->getStartIndex() - 1, 1, ' ');
+         }
+     }
+2026-02-08 18:08:17,953 - INFO - Eval script for php-cs-fixer__php-cs-fixer-8331 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/php-cs-fixer__php-cs-fixer-8331/eval.sh; copying to container...
+2026-02-08 18:08:24,664 - INFO - Test runtime: 6.66 seconds
+2026-02-08 18:08:24,754 - INFO - Test output for php-cs-fixer__php-cs-fixer-8331 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/php-cs-fixer__php-cs-fixer-8331/test_output.txt
+2026-02-08 18:08:24,796 - INFO - Git diff after:
+diff --git a/src/Fixer/LanguageConstruct/NullableTypeDeclarationFixer.php b/src/Fixer/LanguageConstruct/NullableTypeDeclarationFixer.php
+index fd1037205..547eb6f62 100644
+--- a/src/Fixer/LanguageConstruct/NullableTypeDeclarationFixer.php
++++ b/src/Fixer/LanguageConstruct/NullableTypeDeclarationFixer.php
+@@ -274,7 +274,7 @@ private function normalizeNullableType(Tokens $tokens, TypeAnalysis $typeAnalysi
+             $this->createTypeDeclarationTokens($normalizedType, $isQuestionMarkSyntax)
+         );
+ 
+-        if (!$tokens[$typeAnalysis->getStartIndex() - 1]->equals('(')) {
++        if (!$tokens[$typeAnalysis->getStartIndex() - 1]->equals('(') && !$tokens[$typeAnalysis->getStartIndex() - 1]->isWhitespace()) {
+             $tokens->ensureWhitespaceAtIndex($typeAnalysis->getStartIndex() - 1, 1, ' ');
+         }
+     }
+2026-02-08 18:08:24,796 - INFO - Grading answer for php-cs-fixer__php-cs-fixer-8331...
+2026-02-08 18:08:24,796 - INFO - report: {'php-cs-fixer__php-cs-fixer-8331': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['Nullable Type Declaration Fixer > Fix with data set "multiline function declaration"'], 'failure': []}, 'PASS_TO_PASS': {'success': ['Nullable Type Declaration Fixer > Not defining constructor', 'Nullable Type Declaration Fixer > Is risky', 'Nullable Type Declaration Fixer > Fixer definitions', 'Nullable Type Declaration Fixer > Fixers are final', 'Nullable Type Declaration Fixer > Deprecated fixers have correct summary', 'Nullable Type Declaration Fixer > Deprecated fixers do not have deprecated successor', 'Nullable Type Declaration Fixer > Fixer use insert slices when only insertions are performed', 'Nullable Type Declaration Fixer > Fixer configuration definitions', 'Nullable Type Declaration Fixer > Proper method naming', 'Nullable Type Declaration Fixer > Fix with data set "scalar with null"', 'Nullable Type Declaration Fixer > Fix with data set "class with null"', 'Nullable Type Declaration Fixer > Fix with data set "static null"', 'Nullable Type Declaration Fixer > Fix with data set "multiple parameters"', 'Nullable Type Declaration Fixer > Fix with data set "class properties"', 'Nullable Type Declaration Fixer > Fix with data set "skips more than two atomic types"', 'Nullable Type Declaration Fixer > Fix with data set "skips already fixed"', 'Nullable Type Declaration Fixer > Fix with data set "space after ?"', 'Nullable Type Declaration Fixer > Fix with data set "no space before ?"', 'Nullable Type Declaration Fixer > Fix with data set "readonly property"', 'Nullable Type Declaration Fixer > Fix with data set "readonly property with union syntax expected"', 'Nullable Type Declaration Fixer > Fix with data set "skips DNF types"', 'Nullable Type Declaration Fixer > Fix with data set "standalone null"'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for php-cs-fixer__php-cs-fixer-8331: resolved: True
+2026-02-08 18:08:24,796 - INFO - Attempting to stop container sweb.eval.php-cs-fixer__php-cs-fixer-8331.mini-v2-final-gemini-3-pro...
+2026-02-08 18:08:44,511 - INFO - Attempting to remove container sweb.eval.php-cs-fixer__php-cs-fixer-8331.mini-v2-final-gemini-3-pro...
+2026-02-08 18:08:46,508 - INFO - Container sweb.eval.php-cs-fixer__php-cs-fixer-8331.mini-v2-final-gemini-3-pro removed.

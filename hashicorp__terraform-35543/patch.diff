@@ -1,0 +1,38 @@
+diff --git a/internal/terraform/context_validate.go b/internal/terraform/context_validate.go
+index 025e2ea827..2dba1cf39d 100644
+--- a/internal/terraform/context_validate.go
++++ b/internal/terraform/context_validate.go
+@@ -103,6 +103,7 @@ func (c *Context) Validate(config *configs.Config, opts *ValidateOpts) tfdiags.D
+ 		RootVariableValues:      varValues,
+ 		Operation:               walkValidate,
+ 		ExternalProviderConfigs: opts.ExternalProviders,
++		ImportTargets:           c.findImportTargets(config),
+ 	}).Build(addrs.RootModuleInstance)
+ 	diags = diags.Append(moreDiags)
+ 	if moreDiags.HasErrors() {
+diff --git a/internal/terraform/node_resource_validate.go b/internal/terraform/node_resource_validate.go
+index 995670f2e0..08a8e10a88 100644
+--- a/internal/terraform/node_resource_validate.go
++++ b/internal/terraform/node_resource_validate.go
+@@ -473,6 +473,21 @@ func (n *NodeValidatableResource) validateResource(ctx EvalContext) tfdiags.Diag
+ 		diags = diags.Append(resp.Diagnostics.InConfigBody(n.Config.Config, n.Addr.String()))
+ 	}
+ 
++	// Validate import blocks attached to this resource.
++	for _, target := range n.importTargets {
++		if target.Config == nil {
++			continue
++		}
++
++		// Import blocks can have expressions for ID, and we want to validate
++		// those here. The To expression is validated during config loading
++		// and graph building.
++		if target.Config.ID != nil {
++			_, idDiags := n.evaluateExpr(ctx, target.Config.ID, cty.String, nil, keyData)
++			diags = diags.Append(idDiags)
++		}
++	}
++
+ 	return diags
+ }
+ 

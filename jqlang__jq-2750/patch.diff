@@ -1,0 +1,91 @@
+diff --git a/src/execute.c b/src/execute.c
+index 34bb63d..7e59b45 100644
+--- a/src/execute.c
++++ b/src/execute.c
+@@ -27,6 +27,8 @@ struct jq_state {
+   jq_msg_cb err_cb;
+   void *err_cb_data;
+   jv error;
++  uint16_t* error_pc;
++  struct bytecode* error_bc;
+ 
+   struct stack stk;
+   stack_ptr curr_frame;
+@@ -312,6 +314,8 @@ static void jq_reset(jq_state *jq) {
+   stack_reset(&jq->stk);
+   jv_free(jq->error);
+   jq->error = jv_null();
++  jq->error_pc = 0;
++  jq->error_bc = 0;
+ 
+   jq->halted = 0;
+   jv_free(jq->exit_code);
+@@ -330,9 +334,12 @@ void jq_report_error(jq_state *jq, jv value) {
+   jq->err_cb(jq->err_cb_data, value);
+ }
+ 
+-static void set_error(jq_state *jq, jv value) {
++static void set_error_impl(jq_state *jq, jv value, uint16_t* pc, struct bytecode* bc) {
++#define set_error(jq, val) set_error_impl(jq, val, pc, frame_current(jq)->bc)
+   // Record so try/catch can find it.
+   jv_free(jq->error);
++  jq->error_pc = pc;
++  jq->error_bc = bc;
+   jq->error = value;
+ }
+ 
+@@ -800,6 +807,8 @@ jv jq_next(jq_state *jq) {
+         if (!jv_is_valid(jq->error)) {
+           jv error = jq->error;
+           jq->error = jv_null();
++  jq->error_pc = 0;
++  jq->error_bc = 0;
+           return error;
+         }
+         return jv_invalid();
+@@ -823,6 +832,27 @@ jv jq_next(jq_state *jq) {
+         jv_free(stack_pop(jq));
+         goto do_backtrack;
+       }
++      if (opcode == ON_BACKTRACK(FORK_OPT) && jq->error_bc) { 
++        uint16_t offset = *pc; 
++        uint16_t* range_start = pc + 1; 
++        uint16_t* range_end = pc + 1 + offset - 2; 
++        int caught = 0; 
++        if (jq->error_bc == frame_current(jq)->bc && 
++            jq->error_pc >= range_start && jq->error_pc < range_end) { 
++          caught = 1; 
++        } else { 
++          struct frame* fp = frame_current(jq); 
++          while (fp) { 
++            if (fp->retaddr >= range_start && fp->retaddr < range_end) { 
++              caught = 1; 
++              break; 
++            } 
++            if (!fp->retdata) break; 
++            fp = (struct frame*)stack_block(&jq->stk, fp->retdata); 
++          } 
++        } 
++        if (!caught) goto do_backtrack; 
++      }
+       // `try EXP ...` exception caught in EXP
+       // DESTRUCTURE_ALT doesn't want the error message on the stack,
+       // as we would just want to throw it away anyway.
+@@ -833,6 +863,8 @@ jv jq_next(jq_state *jq) {
+         jv_free(jq->error);
+       }
+       jq->error = jv_null();
++  jq->error_pc = 0;
++  jq->error_bc = 0;
+       uint16_t offset = *pc++;
+       pc += offset;
+       break;
+@@ -1009,6 +1041,8 @@ jq_state *jq_init(void) {
+   jq->fork_top = 0;
+   jq->curr_frame = 0;
+   jq->error = jv_null();
++  jq->error_pc = 0;
++  jq->error_bc = 0;
+ 
+   jq->halted = 0;
+   jq->exit_code = jv_invalid();

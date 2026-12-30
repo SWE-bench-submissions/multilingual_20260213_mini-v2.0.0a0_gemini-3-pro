@@ -1,0 +1,47 @@
+2026-02-08 18:12:02,576 - INFO - Creating container for prometheus__prometheus-14861...
+2026-02-08 18:12:15,608 - INFO - Container for prometheus__prometheus-14861 created: 1be136b5f08ac38bd57378ec742a96112f627cb7136ebd98e9c571f1a58d2856
+2026-02-08 18:12:22,143 - INFO - Container for prometheus__prometheus-14861 started: 1be136b5f08ac38bd57378ec742a96112f627cb7136ebd98e9c571f1a58d2856
+2026-02-08 18:12:22,144 - INFO - Intermediate patch for prometheus__prometheus-14861 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/prometheus__prometheus-14861/patch.diff, now applying to container...
+2026-02-08 18:12:25,509 - INFO - >>>>> Applied Patch:
+Checking patch promql/engine.go...
+Applied patch promql/engine.go cleanly.
+
+2026-02-08 18:12:26,783 - INFO - Git diff before:
+diff --git a/promql/engine.go b/promql/engine.go
+index dd855c6d2..e7b3203a2 100644
+--- a/promql/engine.go
++++ b/promql/engine.go
+@@ -435,6 +435,9 @@ func NewEngine(opts EngineOpts) *Engine {
+ 
+ // Close closes ng.
+ func (ng *Engine) Close() error {
++	if ng == nil {
++		return nil
++	}
+ 	if ng.activeQueryTracker != nil {
+ 		return ng.activeQueryTracker.Close()
+ 	}
+2026-02-08 18:12:26,795 - INFO - Eval script for prometheus__prometheus-14861 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/prometheus__prometheus-14861/eval.sh; copying to container...
+2026-02-08 18:13:57,594 - INFO - Test runtime: 90.76 seconds
+2026-02-08 18:13:57,594 - INFO - Test output for prometheus__prometheus-14861 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/prometheus__prometheus-14861/test_output.txt
+2026-02-08 18:13:57,654 - INFO - Git diff after:
+diff --git a/promql/engine.go b/promql/engine.go
+index dd855c6d2..e7b3203a2 100644
+--- a/promql/engine.go
++++ b/promql/engine.go
+@@ -435,6 +435,9 @@ func NewEngine(opts EngineOpts) *Engine {
+ 
+ // Close closes ng.
+ func (ng *Engine) Close() error {
++	if ng == nil {
++		return nil
++	}
+ 	if ng.activeQueryTracker != nil {
+ 		return ng.activeQueryTracker.Close()
+ 	}
+2026-02-08 18:13:57,654 - INFO - Grading answer for prometheus__prometheus-14861...
+2026-02-08 18:13:57,654 - INFO - report: {'prometheus__prometheus-14861': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['TestEngine_Close', 'TestEngine_Close/nil_engine'], 'failure': []}, 'PASS_TO_PASS': {'success': ['TestEngineShutdown', 'TestEngineEvalStmtTimestamps', 'TestEngineEvalStmtTimestamps/0_query=1', 'TestEngineEvalStmtTimestamps/1_query=metric', 'TestEngineEvalStmtTimestamps/2_query=metric[20s]', 'TestEngineEvalStmtTimestamps/3_query=1', 'TestEngineEvalStmtTimestamps/4_query=metric', 'TestEngineEvalStmtTimestamps/5_query=metric', 'TestEngineEvalStmtTimestamps/6_query=count_values("wrong_label!",_metric)', 'TestEngineOptsValidation'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for prometheus__prometheus-14861: resolved: True
+2026-02-08 18:13:57,654 - INFO - Attempting to stop container sweb.eval.prometheus__prometheus-14861.mini-v2-final-gemini-3-pro...
+2026-02-08 18:14:14,858 - INFO - Attempting to remove container sweb.eval.prometheus__prometheus-14861.mini-v2-final-gemini-3-pro...
+2026-02-08 18:14:17,677 - INFO - Container sweb.eval.prometheus__prometheus-14861.mini-v2-final-gemini-3-pro removed.

@@ -1,0 +1,87 @@
+2026-02-08 18:10:43,987 - INFO - Creating container for projectlombok__lombok-3594...
+2026-02-08 18:10:48,759 - INFO - Container for projectlombok__lombok-3594 created: d483d37d1af444899c99c2b706bac091157102eb09259f212b60795168ee7a63
+2026-02-08 18:10:50,012 - INFO - Container for projectlombok__lombok-3594 started: d483d37d1af444899c99c2b706bac091157102eb09259f212b60795168ee7a63
+2026-02-08 18:10:50,012 - INFO - Intermediate patch for projectlombok__lombok-3594 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/projectlombok__lombok-3594/patch.diff, now applying to container...
+2026-02-08 18:10:52,471 - INFO - >>>>> Applied Patch:
+Checking patch src/core/lombok/javac/handlers/HandleSuperBuilder.java...
+Applied patch src/core/lombok/javac/handlers/HandleSuperBuilder.java cleanly.
+
+2026-02-08 18:10:52,741 - INFO - Git diff before:
+diff --git a/buildScripts/tests.ant.xml b/buildScripts/tests.ant.xml
+index ade6fbff..2005ce93 100644
+--- a/buildScripts/tests.ant.xml
++++ b/buildScripts/tests.ant.xml
+@@ -342,4 +342,16 @@ This buildfile is part of projectlombok.org. It takes care of compiling and runn
+ 	
+ 	<target name="test" depends="test.javacCurrent, test.eclipse-202212" description="runs the tests against the default JVM, javac, and eclipse" />
+ 	<target name="test.broad" depends="test.javac8, test.javac17, test.javac20, test.eclipse-oxygen, test.eclipse-202212, test.eclipse-202006-jdk8" description="runs the tests against the default JVM, javac, and eclipse" />
++<target name="test.instance" depends="test.compile, test.formatter.compile" description="Runs test cases for the swe-bench instance">
++      <junit printsummary="yes" fork="true" forkmode="once" haltonfailure="no">
++        <formatter classname="lombok.ant.SimpleTestFormatter" usefile="false" unless="tests.quiet" />
++        <classpath location="build/ant" />
++        <classpath refid="cp.test" />
++        <classpath refid="cp.stripe" />
++        <classpath refid="packing.basedirs.path" />
++        <classpath location="build/tests" />
++        <classpath location="build/teststubs" />
++        <test name="lombok.transform.TestWithDelombok" />
++      </junit>
++    </target>
+ </project>
+diff --git a/src/core/lombok/javac/handlers/HandleSuperBuilder.java b/src/core/lombok/javac/handlers/HandleSuperBuilder.java
+index 3a230437..d64daf38 100644
+--- a/src/core/lombok/javac/handlers/HandleSuperBuilder.java
++++ b/src/core/lombok/javac/handlers/HandleSuperBuilder.java
+@@ -1108,6 +1108,8 @@ public class HandleSuperBuilder extends JavacAnnotationHandler<SuperBuilder> {
+ 				typeParamsForBuilderParameter.append(copySelect(maker, (JCFieldAccess) typeParam));
+ 			} else if (typeParam instanceof JCTypeApply) {
+ 				typeParamsForBuilderParameter.append(cloneType(maker, (JCTypeApply)typeParam, source));
++			} else if (JCAnnotatedTypeReflect.is(typeParam)) {
++				typeParamsForBuilderParameter.append(cloneType(maker, (JCExpression)typeParam, source));
+ 			}
+ 		}
+ 		return typeParamsForBuilderParameter;
+2026-02-08 18:10:52,741 - INFO - Eval script for projectlombok__lombok-3594 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/projectlombok__lombok-3594/eval.sh; copying to container...
+2026-02-08 18:11:57,292 - INFO - Test runtime: 64.52 seconds
+2026-02-08 18:11:57,293 - INFO - Test output for projectlombok__lombok-3594 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/projectlombok__lombok-3594/test_output.txt
+2026-02-08 18:11:57,360 - INFO - Git diff after:
+diff --git a/buildScripts/tests.ant.xml b/buildScripts/tests.ant.xml
+index ade6fbff..2005ce93 100644
+--- a/buildScripts/tests.ant.xml
++++ b/buildScripts/tests.ant.xml
+@@ -342,4 +342,16 @@ This buildfile is part of projectlombok.org. It takes care of compiling and runn
+ 	
+ 	<target name="test" depends="test.javacCurrent, test.eclipse-202212" description="runs the tests against the default JVM, javac, and eclipse" />
+ 	<target name="test.broad" depends="test.javac8, test.javac17, test.javac20, test.eclipse-oxygen, test.eclipse-202212, test.eclipse-202006-jdk8" description="runs the tests against the default JVM, javac, and eclipse" />
++<target name="test.instance" depends="test.compile, test.formatter.compile" description="Runs test cases for the swe-bench instance">
++      <junit printsummary="yes" fork="true" forkmode="once" haltonfailure="no">
++        <formatter classname="lombok.ant.SimpleTestFormatter" usefile="false" unless="tests.quiet" />
++        <classpath location="build/ant" />
++        <classpath refid="cp.test" />
++        <classpath refid="cp.stripe" />
++        <classpath refid="packing.basedirs.path" />
++        <classpath location="build/tests" />
++        <classpath location="build/teststubs" />
++        <test name="lombok.transform.TestWithDelombok" />
++      </junit>
++    </target>
+ </project>
+diff --git a/src/core/lombok/javac/handlers/HandleSuperBuilder.java b/src/core/lombok/javac/handlers/HandleSuperBuilder.java
+index 3a230437..d64daf38 100644
+--- a/src/core/lombok/javac/handlers/HandleSuperBuilder.java
++++ b/src/core/lombok/javac/handlers/HandleSuperBuilder.java
+@@ -1108,6 +1108,8 @@ public class HandleSuperBuilder extends JavacAnnotationHandler<SuperBuilder> {
+ 				typeParamsForBuilderParameter.append(copySelect(maker, (JCFieldAccess) typeParam));
+ 			} else if (typeParam instanceof JCTypeApply) {
+ 				typeParamsForBuilderParameter.append(cloneType(maker, (JCTypeApply)typeParam, source));
++			} else if (JCAnnotatedTypeReflect.is(typeParam)) {
++				typeParamsForBuilderParameter.append(cloneType(maker, (JCExpression)typeParam, source));
+ 			}
+ 		}
+ 		return typeParamsForBuilderParameter;
+2026-02-08 18:11:57,360 - INFO - Grading answer for projectlombok__lombok-3594...
+2026-02-08 18:11:57,360 - INFO - report: {'projectlombok__lombok-3594': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['javac-SuperBuilderWithAnnotatedTypeParam.java(lombok.transform.TestWithDelombok)'], 'failure': []}, 'PASS_TO_PASS': {'success': ['javac-SuperBuilderWithDefaults.java(lombok.transform.TestWithDelombok)', 'javac-SuperBuilderWithGenerics.java(lombok.transform.TestWithDelombok)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for projectlombok__lombok-3594: resolved: True
+2026-02-08 18:11:57,361 - INFO - Attempting to stop container sweb.eval.projectlombok__lombok-3594.mini-v2-final-gemini-3-pro...
+2026-02-08 18:12:14,060 - INFO - Attempting to remove container sweb.eval.projectlombok__lombok-3594.mini-v2-final-gemini-3-pro...
+2026-02-08 18:12:16,828 - INFO - Container sweb.eval.projectlombok__lombok-3594.mini-v2-final-gemini-3-pro removed.

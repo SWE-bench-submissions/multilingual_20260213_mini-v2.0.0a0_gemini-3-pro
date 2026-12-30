@@ -1,0 +1,99 @@
+2026-02-08 17:59:45,763 - INFO - Creating container for gin-gonic__gin-3820...
+2026-02-08 18:00:02,835 - INFO - Container for gin-gonic__gin-3820 created: 4aca081aa8326785ab09666f65b44e6a51144c347a5c33b64494828b9a83a8a3
+2026-02-08 18:00:08,380 - INFO - Container for gin-gonic__gin-3820 started: 4aca081aa8326785ab09666f65b44e6a51144c347a5c33b64494828b9a83a8a3
+2026-02-08 18:00:08,381 - INFO - Intermediate patch for gin-gonic__gin-3820 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/gin-gonic__gin-3820/patch.diff, now applying to container...
+2026-02-08 18:00:14,625 - INFO - >>>>> Applied Patch:
+Checking patch binding/multipart_form_mapping.go...
+Applied patch binding/multipart_form_mapping.go cleanly.
+
+2026-02-08 18:00:15,646 - INFO - Git diff before:
+diff --git a/binding/multipart_form_mapping.go b/binding/multipart_form_mapping.go
+index 4ebe832..4dbf2b2 100644
+--- a/binding/multipart_form_mapping.go
++++ b/binding/multipart_form_mapping.go
+@@ -29,9 +29,35 @@ func (r *multipartRequest) TrySet(value reflect.Value, field reflect.StructField
+ 		return setByMultipartFormFile(value, field, files)
+ 	}
+ 
++	if isMultipartModel(value) {
++		return false, nil
++	}
++
+ 	return setByForm(value, field, r.MultipartForm.Value, key, opt)
+ }
+ 
++func isMultipartModel(value reflect.Value) bool {
++	if value.Kind() == reflect.Ptr {
++		value = value.Elem()
++	}
++
++	if value.Type() == reflect.TypeOf(multipart.FileHeader{}) {
++		return true
++	}
++
++	if value.Kind() == reflect.Slice || value.Kind() == reflect.Array {
++		typ := value.Type().Elem()
++		if typ.Kind() == reflect.Ptr {
++			typ = typ.Elem()
++		}
++		if typ == reflect.TypeOf(multipart.FileHeader{}) {
++			return true
++		}
++	}
++
++	return false
++}
++
+ func setByMultipartFormFile(value reflect.Value, field reflect.StructField, files []*multipart.FileHeader) (isSet bool, err error) {
+ 	switch value.Kind() {
+ 	case reflect.Ptr:
+2026-02-08 18:00:15,646 - INFO - Eval script for gin-gonic__gin-3820 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/gin-gonic__gin-3820/eval.sh; copying to container...
+2026-02-08 18:02:43,032 - INFO - Test runtime: 147.30 seconds
+2026-02-08 18:02:43,033 - INFO - Test output for gin-gonic__gin-3820 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/gin-gonic__gin-3820/test_output.txt
+2026-02-08 18:02:43,085 - INFO - Git diff after:
+diff --git a/binding/multipart_form_mapping.go b/binding/multipart_form_mapping.go
+index 4ebe832..4dbf2b2 100644
+--- a/binding/multipart_form_mapping.go
++++ b/binding/multipart_form_mapping.go
+@@ -29,9 +29,35 @@ func (r *multipartRequest) TrySet(value reflect.Value, field reflect.StructField
+ 		return setByMultipartFormFile(value, field, files)
+ 	}
+ 
++	if isMultipartModel(value) {
++		return false, nil
++	}
++
+ 	return setByForm(value, field, r.MultipartForm.Value, key, opt)
+ }
+ 
++func isMultipartModel(value reflect.Value) bool {
++	if value.Kind() == reflect.Ptr {
++		value = value.Elem()
++	}
++
++	if value.Type() == reflect.TypeOf(multipart.FileHeader{}) {
++		return true
++	}
++
++	if value.Kind() == reflect.Slice || value.Kind() == reflect.Array {
++		typ := value.Type().Elem()
++		if typ.Kind() == reflect.Ptr {
++			typ = typ.Elem()
++		}
++		if typ == reflect.TypeOf(multipart.FileHeader{}) {
++			return true
++		}
++	}
++
++	return false
++}
++
+ func setByMultipartFormFile(value reflect.Value, field reflect.StructField, files []*multipart.FileHeader) (isSet bool, err error) {
+ 	switch value.Kind() {
+ 	case reflect.Ptr:
+2026-02-08 18:02:43,085 - INFO - Grading answer for gin-gonic__gin-3820...
+2026-02-08 18:02:43,085 - INFO - report: {'gin-gonic__gin-3820': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['TestMappingBaseTypes']}, 'PASS_TO_PASS': {'success': ['TestMappingDefault', 'TestMappingSkipField', 'TestMappingIgnoreField', 'TestMappingUnexportedField', 'TestMappingPrivateField', 'TestMappingUnknownFieldType', 'TestMappingURI', 'TestMappingForm', 'TestMappingTime', 'TestMappingTimeDuration', 'TestMappingSlice', 'TestMappingArray', 'TestMappingStructField', 'TestMappingPtrField', 'TestMappingMapField', 'TestMappingIgnoredCircularRef'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for gin-gonic__gin-3820: resolved: False
+2026-02-08 18:02:43,087 - INFO - Attempting to stop container sweb.eval.gin-gonic__gin-3820.mini-v2-final-gemini-3-pro...
+2026-02-08 18:03:14,120 - INFO - Attempting to remove container sweb.eval.gin-gonic__gin-3820.mini-v2-final-gemini-3-pro...
+2026-02-08 18:03:18,968 - INFO - Container sweb.eval.gin-gonic__gin-3820.mini-v2-final-gemini-3-pro removed.

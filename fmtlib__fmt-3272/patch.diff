@@ -1,0 +1,13 @@
+diff --git a/include/fmt/format.h b/include/fmt/format.h
+index fef477a8..224697cd 100644
+--- a/include/fmt/format.h
++++ b/include/fmt/format.h
+@@ -2652,7 +2652,7 @@ FMT_CONSTEXPR20 auto do_write_float(OutputIt out, const DecimalFP& f,
+     num_zeros = fspecs.precision;
+   }
+   bool pointy = num_zeros != 0 || significand_size != 0 || fspecs.showpoint;
+-  size += 1 + (pointy ? 1 : 0) + to_unsigned(num_zeros);
++  size += 2 + (pointy ? 1 : 0) + to_unsigned(num_zeros);
+   return write_padded<align::right>(out, specs, size, [&](iterator it) {
+     if (sign) *it++ = detail::sign<Char>(sign);
+     *it++ = zero;

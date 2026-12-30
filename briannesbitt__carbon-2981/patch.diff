@@ -1,0 +1,49 @@
+diff --git a/src/Carbon/CarbonInterval.php b/src/Carbon/CarbonInterval.php
+index bbff99fc..f26d7831 100644
+--- a/src/Carbon/CarbonInterval.php
++++ b/src/Carbon/CarbonInterval.php
+@@ -1322,6 +1322,8 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+      */
+     public function set($name, $value = null): static
+     {
++        $this->startDate = null;
++        $this->endDate = null;
+         $properties = \is_array($name) ? $name : [$name => $value];
+ 
+         foreach ($properties as $key => $value) {
+@@ -2129,6 +2131,8 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+      */
+     public function invert($inverted = null): static
+     {
++        $this->startDate = null;
++        $this->endDate = null;
+         $this->invert = (\func_num_args() === 0 ? !$this->invert : $inverted) ? 1 : 0;
+ 
+         return $this;
+@@ -2160,6 +2164,8 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+      */
+     public function add($unit, $value = 1): static
+     {
++        $this->startDate = null;
++        $this->endDate = null;
+         if (is_numeric($unit)) {
+             [$value, $unit] = [$unit, $value];
+         }
+@@ -2300,6 +2306,8 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+      */
+     public function times($factor): static
+     {
++        $this->startDate = null;
++        $this->endDate = null;
+         if ($factor < 0) {
+             $this->invert = $this->invert ? 0 : 1;
+             $factor = -$factor;
+@@ -2338,6 +2346,8 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+ 
+     protected function copyProperties(self $interval, $ignoreSign = false): static
+     {
++        $this->startDate = null;
++        $this->endDate = null;
+         $this->years = $interval->years;
+         $this->months = $interval->months;
+         $this->dayz = $interval->dayz;

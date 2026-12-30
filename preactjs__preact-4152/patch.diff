@@ -1,0 +1,18 @@
+diff --git a/src/diff/children.js b/src/diff/children.js
+index 35874a64..f6552e1b 100644
+--- a/src/diff/children.js
++++ b/src/diff/children.js
+@@ -72,11 +72,11 @@ export function diffChildren(
+ 			typeof childVNode == 'string' ||
+ 			typeof childVNode == 'number' ||
+ 			// eslint-disable-next-line valid-typeof
+-			typeof childVNode == 'bigint'
++			typeof childVNode == 'bigint' || childVNode.constructor == String
+ 		) {
+ 			childVNode = newParentVNode._children[i] = createVNode(
+ 				null,
+-				childVNode,
++				childVNode + "",
+ 				null,
+ 				null,
+ 				childVNode

@@ -1,0 +1,43 @@
+2026-02-08 17:59:18,957 - INFO - Creating container for gin-gonic__gin-1805...
+2026-02-08 17:59:20,589 - INFO - Container for gin-gonic__gin-1805 created: f977b3200df92841f885d8257a5d447968c1cfd3387196cdf5cafb5fc2b98b28
+2026-02-08 17:59:21,503 - INFO - Container for gin-gonic__gin-1805 started: f977b3200df92841f885d8257a5d447968c1cfd3387196cdf5cafb5fc2b98b28
+2026-02-08 17:59:21,503 - INFO - Intermediate patch for gin-gonic__gin-1805 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/gin-gonic__gin-1805/patch.diff, now applying to container...
+2026-02-08 17:59:21,693 - INFO - >>>>> Applied Patch:
+Checking patch routergroup.go...
+Applied patch routergroup.go cleanly.
+
+2026-02-08 17:59:21,791 - INFO - Git diff before:
+diff --git a/routergroup.go b/routergroup.go
+index 297d357..7e59e4e 100644
+--- a/routergroup.go
++++ b/routergroup.go
+@@ -197,7 +197,7 @@ func (group *RouterGroup) createStaticHandler(relativePath string, fs http.FileS
+ 			c.Writer.WriteHeader(http.StatusNotFound)
+ 			c.handlers = group.engine.allNoRoute
+ 			// Reset index
+-			c.index = -1
++			c.index = int8(len(group.engine.RouterGroup.Handlers) - 1)
+ 			return
+ 		}
+2026-02-08 17:59:21,792 - INFO - Eval script for gin-gonic__gin-1805 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/gin-gonic__gin-1805/eval.sh; copying to container...
+2026-02-08 17:59:48,725 - INFO - Test runtime: 26.87 seconds
+2026-02-08 17:59:48,725 - INFO - Test output for gin-gonic__gin-1805 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/gin-gonic__gin-1805/test_output.txt
+2026-02-08 17:59:48,775 - INFO - Git diff after:
+diff --git a/routergroup.go b/routergroup.go
+index 297d357..7e59e4e 100644
+--- a/routergroup.go
++++ b/routergroup.go
+@@ -197,7 +197,7 @@ func (group *RouterGroup) createStaticHandler(relativePath string, fs http.FileS
+ 			c.Writer.WriteHeader(http.StatusNotFound)
+ 			c.handlers = group.engine.allNoRoute
+ 			// Reset index
+-			c.index = -1
++			c.index = int8(len(group.engine.RouterGroup.Handlers) - 1)
+ 			return
+ 		}
+2026-02-08 17:59:48,775 - INFO - Grading answer for gin-gonic__gin-1805...
+2026-02-08 17:59:48,775 - INFO - report: {'gin-gonic__gin-1805': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['TestMiddlewareCalledOnceByRouterStaticFSNotFound'], 'failure': []}, 'PASS_TO_PASS': {'success': ['TestCreateDefaultRouter', 'TestRouterGroupBasic', 'TestRouterGroupBasicHandle', 'TestRouterGroupInvalidStatic', 'TestRouterGroupInvalidStaticFile', 'TestRouterGroupTooManyHandlers', 'TestRouterGroupBadMethod', 'TestRouterGroupPipeline', 'TestRouterMethod', 'TestRouterGroupRouteOK', 'TestRouterNotFound', 'TestRouterStaticFSNotFound', 'TestRouterStaticFSFileNotFound'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for gin-gonic__gin-1805: resolved: True
+2026-02-08 17:59:48,776 - INFO - Attempting to stop container sweb.eval.gin-gonic__gin-1805.mini-v2-final-gemini-3-pro...
+2026-02-08 18:00:07,825 - INFO - Attempting to remove container sweb.eval.gin-gonic__gin-1805.mini-v2-final-gemini-3-pro...
+2026-02-08 18:00:09,060 - INFO - Container sweb.eval.gin-gonic__gin-1805.mini-v2-final-gemini-3-pro removed.

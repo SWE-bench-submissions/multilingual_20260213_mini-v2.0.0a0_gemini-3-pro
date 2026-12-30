@@ -1,0 +1,169 @@
+2026-02-08 17:39:47,810 - INFO - Creating container for apache__lucene-13704...
+2026-02-08 17:39:52,789 - INFO - Container for apache__lucene-13704 created: 59186752a8d242519a99c1b7f66979a06d5bb66755c9f80e41a69f738df9cdb0
+2026-02-08 17:39:54,532 - INFO - Container for apache__lucene-13704 started: 59186752a8d242519a99c1b7f66979a06d5bb66755c9f80e41a69f738df9cdb0
+2026-02-08 17:39:54,533 - INFO - Intermediate patch for apache__lucene-13704 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/apache__lucene-13704/patch.diff, now applying to container...
+2026-02-08 17:39:55,060 - INFO - >>>>> Applied Patch:
+Checking patch lucene/core/src/java/org/apache/lucene/geo/GeoEncodingUtils.java...
+Applied patch lucene/core/src/java/org/apache/lucene/geo/GeoEncodingUtils.java cleanly.
+
+2026-02-08 17:39:56,726 - INFO - Git diff before:
+diff --git a/gradle/testing/defaults-tests.gradle b/gradle/testing/defaults-tests.gradle
+index 1f3a7d8b1a0..98bbfb022b2 100644
+--- a/gradle/testing/defaults-tests.gradle
++++ b/gradle/testing/defaults-tests.gradle
+@@ -177,15 +177,40 @@ allprojects {
+       reports.html.required = false
+ 
+       // Set up logging.
+-      testLogging {
+-        events TestLogEvent.FAILED
+-        exceptionFormat TestExceptionFormat.FULL
+-        showExceptions true
+-        showCauses true
+-        showStackTraces true
+-        stackTraceFilters.clear()
+-        showStandardStreams false
++testLogging {
++  showStandardStreams = true
++  // set options for log level LIFECYCLE
++  events TestLogEvent.FAILED,
++         TestLogEvent.PASSED,
++         TestLogEvent.SKIPPED,
++         TestLogEvent.STANDARD_OUT
++  exceptionFormat TestExceptionFormat.FULL
++  showExceptions true
++  showCauses true
++  showStackTraces true
++
++  // set options for log level DEBUG and INFO
++  debug {
++      events TestLogEvent.STARTED,
++             TestLogEvent.FAILED,
++             TestLogEvent.PASSED,
++             TestLogEvent.SKIPPED,
++             TestLogEvent.STANDARD_ERROR,
++             TestLogEvent.STANDARD_OUT
++      exceptionFormat TestExceptionFormat.FULL
++  }
++  info.events = debug.events
++  info.exceptionFormat = debug.exceptionFormat
++
++  afterSuite { desc, result ->
++      if (!desc.parent) { // will match the outermost suite
++          def output = "Results: ${result.resultType} (${result.testCount} tests, ${result.successfulTestCount} passed, ${result.failedTestCount} failed, ${result.skippedTestCount} skipped)"
++          def startItem = '|  ', endItem = '  |'
++          def repeatLength = startItem.length() + output.length() + endItem.length()
++          println('\n' + ('-' * repeatLength) + '\n' + startItem + output + endItem + '\n' + ('-' * repeatLength))
+       }
++  }
++}
+ 
+       // Disable automatic test class detection, rely on class names only. This is needed for testing
+       // against JDKs where the bytecode is unparseable by Gradle, for example.
+diff --git a/lucene/core/src/java/org/apache/lucene/geo/GeoEncodingUtils.java b/lucene/core/src/java/org/apache/lucene/geo/GeoEncodingUtils.java
+index d7ff62ba3be..818639bee8f 100644
+--- a/lucene/core/src/java/org/apache/lucene/geo/GeoEncodingUtils.java
++++ b/lucene/core/src/java/org/apache/lucene/geo/GeoEncodingUtils.java
+@@ -363,7 +363,7 @@ public final class GeoEncodingUtils {
+      */
+     public boolean test(int lat, int lon) {
+       final int lat2 = ((lat - Integer.MIN_VALUE) >>> latShift);
+-      if (lat2 < latBase || lat2 >= latBase + maxLatDelta) {
++      if (lat2 < latBase || lat2 - latBase >= maxLatDelta) {
+         return false;
+       }
+       int lon2 = ((lon - Integer.MIN_VALUE) >>> lonShift);
+@@ -411,7 +411,7 @@ public final class GeoEncodingUtils {
+      */
+     public boolean test(int lat, int lon) {
+       final int lat2 = ((lat - Integer.MIN_VALUE) >>> latShift);
+-      if (lat2 < latBase || lat2 >= latBase + maxLatDelta) {
++      if (lat2 < latBase || lat2 - latBase >= maxLatDelta) {
+         return false;
+       }
+       int lon2 = ((lon - Integer.MIN_VALUE) >>> lonShift);
+2026-02-08 17:39:56,727 - INFO - Eval script for apache__lucene-13704 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/apache__lucene-13704/eval.sh; copying to container...
+2026-02-08 17:51:32,577 - INFO - Test runtime: 695.79 seconds
+2026-02-08 17:51:32,577 - INFO - Test output for apache__lucene-13704 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/apache__lucene-13704/test_output.txt
+2026-02-08 17:51:32,630 - INFO - Git diff after:
+diff --git a/gradle/testing/defaults-tests.gradle b/gradle/testing/defaults-tests.gradle
+index 1f3a7d8b1a0..98bbfb022b2 100644
+--- a/gradle/testing/defaults-tests.gradle
++++ b/gradle/testing/defaults-tests.gradle
+@@ -177,15 +177,40 @@ allprojects {
+       reports.html.required = false
+ 
+       // Set up logging.
+-      testLogging {
+-        events TestLogEvent.FAILED
+-        exceptionFormat TestExceptionFormat.FULL
+-        showExceptions true
+-        showCauses true
+-        showStackTraces true
+-        stackTraceFilters.clear()
+-        showStandardStreams false
++testLogging {
++  showStandardStreams = true
++  // set options for log level LIFECYCLE
++  events TestLogEvent.FAILED,
++         TestLogEvent.PASSED,
++         TestLogEvent.SKIPPED,
++         TestLogEvent.STANDARD_OUT
++  exceptionFormat TestExceptionFormat.FULL
++  showExceptions true
++  showCauses true
++  showStackTraces true
++
++  // set options for log level DEBUG and INFO
++  debug {
++      events TestLogEvent.STARTED,
++             TestLogEvent.FAILED,
++             TestLogEvent.PASSED,
++             TestLogEvent.SKIPPED,
++             TestLogEvent.STANDARD_ERROR,
++             TestLogEvent.STANDARD_OUT
++      exceptionFormat TestExceptionFormat.FULL
++  }
++  info.events = debug.events
++  info.exceptionFormat = debug.exceptionFormat
++
++  afterSuite { desc, result ->
++      if (!desc.parent) { // will match the outermost suite
++          def output = "Results: ${result.resultType} (${result.testCount} tests, ${result.successfulTestCount} passed, ${result.failedTestCount} failed, ${result.skippedTestCount} skipped)"
++          def startItem = '|  ', endItem = '  |'
++          def repeatLength = startItem.length() + output.length() + endItem.length()
++          println('\n' + ('-' * repeatLength) + '\n' + startItem + output + endItem + '\n' + ('-' * repeatLength))
+       }
++  }
++}
+ 
+       // Disable automatic test class detection, rely on class names only. This is needed for testing
+       // against JDKs where the bytecode is unparseable by Gradle, for example.
+diff --git a/lucene/core/src/java/org/apache/lucene/geo/GeoEncodingUtils.java b/lucene/core/src/java/org/apache/lucene/geo/GeoEncodingUtils.java
+index d7ff62ba3be..818639bee8f 100644
+--- a/lucene/core/src/java/org/apache/lucene/geo/GeoEncodingUtils.java
++++ b/lucene/core/src/java/org/apache/lucene/geo/GeoEncodingUtils.java
+@@ -363,7 +363,7 @@ public final class GeoEncodingUtils {
+      */
+     public boolean test(int lat, int lon) {
+       final int lat2 = ((lat - Integer.MIN_VALUE) >>> latShift);
+-      if (lat2 < latBase || lat2 >= latBase + maxLatDelta) {
++      if (lat2 < latBase || lat2 - latBase >= maxLatDelta) {
+         return false;
+       }
+       int lon2 = ((lon - Integer.MIN_VALUE) >>> lonShift);
+@@ -411,7 +411,7 @@ public final class GeoEncodingUtils {
+      */
+     public boolean test(int lat, int lon) {
+       final int lat2 = ((lat - Integer.MIN_VALUE) >>> latShift);
+-      if (lat2 < latBase || lat2 >= latBase + maxLatDelta) {
++      if (lat2 < latBase || lat2 - latBase >= maxLatDelta) {
+         return false;
+       }
+       int lon2 = ((lon - Integer.MIN_VALUE) >>> lonShift);
+2026-02-08 17:51:32,630 - INFO - Grading answer for apache__lucene-13704...
+2026-02-08 17:51:32,631 - INFO - report: {'apache__lucene-13704': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['TestLatLonDocValuesQueries > testNarrowPolygonCloseToNorthPole'], 'failure': []}, 'PASS_TO_PASS': {'success': ['TestLatLonDocValuesQueries > testSmallSetDistanceNotEmpty', 'TestLatLonDocValuesQueries > testRandomDistance', 'TestLatLonDocValuesQueries > testLowCardinality', 'TestLatLonDocValuesQueries > testRectBoundariesAreInclusive', 'TestLatLonDocValuesQueries > testBoxNull', 'TestLatLonDocValuesQueries > testMultiPolygonBasics', 'TestLatLonDocValuesQueries > testSmallSetDistance', 'TestLatLonDocValuesQueries > testSmallSetHugeDistance', 'TestLatLonDocValuesQueries > testIndexNaNValues', 'TestLatLonDocValuesQueries > testMultiValued', 'TestLatLonDocValuesQueries > testPolygonHole', 'TestLatLonDocValuesQueries > testIndexOutOfRangeValues', 'TestLatLonDocValuesQueries > testDistanceNaN', 'TestLatLonDocValuesQueries > testBoxBasics', 'TestLatLonDocValuesQueries > testBoxInvalidCoordinates', 'TestLatLonDocValuesQueries > testSamePointManyTimes', 'TestLatLonDocValuesQueries > testSmallSetDistanceDateline', 'TestLatLonDocValuesQueries > testPolygonBasics', 'TestLatLonDocValuesQueries > testDistanceInf', 'TestLatLonDocValuesQueries > testEquals', 'TestLatLonDocValuesQueries > testPolygonHoleExcludes', 'TestLatLonDocValuesQueries > testRandomTiny', 'TestLatLonDocValuesQueries > testIndexInfValues', 'TestLatLonDocValuesQueries > testSmallSetTinyDistance', 'TestLatLonDocValuesQueries > testSmallSetMultiValued', 'TestLatLonDocValuesQueries > testRandomMedium', 'TestLatLonDocValuesQueries > testSmallSetRect', 'TestLatLonDocValuesQueries > testSmallSetPolyWholeMap', 'TestLatLonDocValuesQueries > testSmallSetPoly', 'TestLatLonDocValuesQueries > testIndexExtremeValues', 'TestLatLonDocValuesQueries > testDistanceIllegal', 'TestLatLonDocValuesQueries > testAllLonEqual', 'TestLatLonDocValuesQueries > testSmallSetWholeMap', 'TestLatLonDocValuesQueries > testDistanceNegative', 'TestLatLonDocValuesQueries > testDistanceBasics', 'TestLatLonDocValuesQueries > testDistanceNull', 'TestLatLonDocValuesQueries > testAllLatEqual', 'TestLatLonDocValuesQueries > testSmallSetDateline', 'TestLatLonDocValuesQueries > testPolygonNullField'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for apache__lucene-13704: resolved: True
+2026-02-08 17:51:32,631 - INFO - Attempting to stop container sweb.eval.apache__lucene-13704.mini-v2-final-gemini-3-pro...
+2026-02-08 17:51:50,363 - INFO - Attempting to remove container sweb.eval.apache__lucene-13704.mini-v2-final-gemini-3-pro...
+2026-02-08 17:51:54,650 - INFO - Container sweb.eval.apache__lucene-13704.mini-v2-final-gemini-3-pro removed.

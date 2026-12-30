@@ -1,0 +1,81 @@
+2026-02-08 17:39:47,779 - INFO - Creating container for apache__druid-16875...
+2026-02-08 17:39:52,132 - INFO - Container for apache__druid-16875 created: 356a9da2ce1535bfc5624089d44b48df0c0fcdcd30ced37ea50efd96099b265d
+2026-02-08 17:39:54,093 - INFO - Container for apache__druid-16875 started: 356a9da2ce1535bfc5624089d44b48df0c0fcdcd30ced37ea50efd96099b265d
+2026-02-08 17:39:54,093 - INFO - Intermediate patch for apache__druid-16875 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/apache__druid-16875/patch.diff, now applying to container...
+2026-02-08 17:39:54,991 - INFO - >>>>> Applied Patch:
+Checking patch server/src/main/java/org/apache/druid/server/metrics/WorkerTaskCountStatsMonitor.java...
+Applied patch server/src/main/java/org/apache/druid/server/metrics/WorkerTaskCountStatsMonitor.java cleanly.
+
+2026-02-08 17:39:57,375 - INFO - Git diff before:
+diff --git a/server/src/main/java/org/apache/druid/server/metrics/WorkerTaskCountStatsMonitor.java b/server/src/main/java/org/apache/druid/server/metrics/WorkerTaskCountStatsMonitor.java
+index bc09e95b5c..92f5d12800 100644
+--- a/server/src/main/java/org/apache/druid/server/metrics/WorkerTaskCountStatsMonitor.java
++++ b/server/src/main/java/org/apache/druid/server/metrics/WorkerTaskCountStatsMonitor.java
+@@ -51,11 +51,16 @@ public class WorkerTaskCountStatsMonitor extends AbstractMonitor
+       this.indexerStatsProvider = null;
+       this.workerCategory = statsProvider.getWorkerCategory();
+       this.workerVersion = statsProvider.getWorkerVersion();
+-    } else {
++    } else if (nodeRoles.contains(NodeRole.INDEXER)) {
+       this.indexerStatsProvider = injector.getInstance(IndexerTaskCountStatsProvider.class);
+       this.statsProvider = null;
+       this.workerCategory = null;
+       this.workerVersion = null;
++    } else {
++      this.indexerStatsProvider = null;
++      this.statsProvider = null;
++      this.workerCategory = null;
++      this.workerVersion = null;
+     }
+   }
+ 
+@@ -68,7 +73,7 @@ public class WorkerTaskCountStatsMonitor extends AbstractMonitor
+       emit(emitter, "worker/taskSlot/idle/count", statsProvider.getWorkerIdleTaskSlotCount());
+       emit(emitter, "worker/taskSlot/total/count", statsProvider.getWorkerTotalTaskSlotCount());
+       emit(emitter, "worker/taskSlot/used/count", statsProvider.getWorkerUsedTaskSlotCount());
+-    } else {
++    } else if (indexerStatsProvider != null) {
+       emit(emitter, "worker/task/running/count", indexerStatsProvider.getWorkerRunningTasks());
+       emit(emitter, "worker/task/assigned/count", indexerStatsProvider.getWorkerAssignedTasks());
+       emit(emitter, "worker/task/completed/count", indexerStatsProvider.getWorkerCompletedTasks());
+2026-02-08 17:39:57,376 - INFO - Eval script for apache__druid-16875 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/apache__druid-16875/eval.sh; copying to container...
+2026-02-08 17:43:14,622 - INFO - Test runtime: 197.18 seconds
+2026-02-08 17:43:14,622 - INFO - Test output for apache__druid-16875 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/apache__druid-16875/test_output.txt
+2026-02-08 17:43:14,682 - INFO - Git diff after:
+diff --git a/server/src/main/java/org/apache/druid/server/metrics/WorkerTaskCountStatsMonitor.java b/server/src/main/java/org/apache/druid/server/metrics/WorkerTaskCountStatsMonitor.java
+index bc09e95b5c..92f5d12800 100644
+--- a/server/src/main/java/org/apache/druid/server/metrics/WorkerTaskCountStatsMonitor.java
++++ b/server/src/main/java/org/apache/druid/server/metrics/WorkerTaskCountStatsMonitor.java
+@@ -51,11 +51,16 @@ public class WorkerTaskCountStatsMonitor extends AbstractMonitor
+       this.indexerStatsProvider = null;
+       this.workerCategory = statsProvider.getWorkerCategory();
+       this.workerVersion = statsProvider.getWorkerVersion();
+-    } else {
++    } else if (nodeRoles.contains(NodeRole.INDEXER)) {
+       this.indexerStatsProvider = injector.getInstance(IndexerTaskCountStatsProvider.class);
+       this.statsProvider = null;
+       this.workerCategory = null;
+       this.workerVersion = null;
++    } else {
++      this.indexerStatsProvider = null;
++      this.statsProvider = null;
++      this.workerCategory = null;
++      this.workerVersion = null;
+     }
+   }
+ 
+@@ -68,7 +73,7 @@ public class WorkerTaskCountStatsMonitor extends AbstractMonitor
+       emit(emitter, "worker/taskSlot/idle/count", statsProvider.getWorkerIdleTaskSlotCount());
+       emit(emitter, "worker/taskSlot/total/count", statsProvider.getWorkerTotalTaskSlotCount());
+       emit(emitter, "worker/taskSlot/used/count", statsProvider.getWorkerUsedTaskSlotCount());
+-    } else {
++    } else if (indexerStatsProvider != null) {
+       emit(emitter, "worker/task/running/count", indexerStatsProvider.getWorkerRunningTasks());
+       emit(emitter, "worker/task/assigned/count", indexerStatsProvider.getWorkerAssignedTasks());
+       emit(emitter, "worker/task/completed/count", indexerStatsProvider.getWorkerCompletedTasks());
+2026-02-08 17:43:14,682 - INFO - Grading answer for apache__druid-16875...
+2026-02-08 17:43:14,683 - INFO - report: {'apache__druid-16875': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['org.apache.druid.server.metrics.WorkerTaskCountStatsMonitorTest#testMonitorWithPeon'], 'failure': []}, 'PASS_TO_PASS': {'success': ['org.apache.druid.server.metrics.WorkerTaskCountStatsMonitorTest#testMonitorWithNulls', 'org.apache.druid.server.metrics.WorkerTaskCountStatsMonitorTest#testMonitorIndexer'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for apache__druid-16875: resolved: True
+2026-02-08 17:43:14,683 - INFO - Attempting to stop container sweb.eval.apache__druid-16875.mini-v2-final-gemini-3-pro...
+2026-02-08 17:43:55,624 - INFO - Attempting to remove container sweb.eval.apache__druid-16875.mini-v2-final-gemini-3-pro...
+2026-02-08 17:43:59,376 - INFO - Container sweb.eval.apache__druid-16875.mini-v2-final-gemini-3-pro removed.

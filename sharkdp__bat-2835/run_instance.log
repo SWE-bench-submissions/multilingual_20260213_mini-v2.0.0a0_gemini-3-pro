@@ -1,0 +1,312 @@
+2026-02-08 18:16:19,687 - INFO - Creating container for sharkdp__bat-2835...
+2026-02-08 18:16:26,844 - INFO - Container for sharkdp__bat-2835 created: 27ce7a46ab661d035dee386ccd4047b8d71780f588521b1e7919f077589114c4
+2026-02-08 18:16:30,983 - INFO - Container for sharkdp__bat-2835 started: 27ce7a46ab661d035dee386ccd4047b8d71780f588521b1e7919f077589114c4
+2026-02-08 18:16:30,983 - INFO - Intermediate patch for sharkdp__bat-2835 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/sharkdp__bat-2835/patch.diff, now applying to container...
+2026-02-08 18:16:32,551 - INFO - >>>>> Applied Patch:
+/tmp/patch.diff:56: trailing whitespace.
+                    
+/tmp/patch.diff:99: trailing whitespace.
+                                 
+Checking patch src/printer.rs...
+Applied patch src/printer.rs cleanly.
+warning: 2 lines add whitespace errors.
+
+2026-02-08 18:16:33,285 - INFO - Git diff before:
+diff --git a/src/printer.rs b/src/printer.rs
+index cb80edc4..b8c4160f 100644
+--- a/src/printer.rs
++++ b/src/printer.rs
+@@ -17,6 +17,7 @@ use syntect::parsing::SyntaxSet;
+ use content_inspector::ContentType;
+ 
+ use encoding_rs::{UTF_16BE, UTF_16LE};
++use unicode_width::UnicodeWidthStr;
+ 
+ use unicode_width::UnicodeWidthChar;
+ 
+@@ -311,6 +312,22 @@ impl<'a> InteractivePrinter<'a> {
+         text.to_string()
+     }
+ }
++fn split_at_width(text: &str, width: usize) -> (&str, &str) {
++    let mut current_width = 0;
++    for (i, c) in text.char_indices() {
++        let w = c.width().unwrap_or(0);
++        if current_width + w > width {
++             if i == 0 {
++                 let next_char_boundary = text.char_indices().nth(1).map(|(idx, _)| idx).unwrap_or(text.len());
++                 return text.split_at(next_char_boundary);
++             }
++            return text.split_at(i);
++        }
++        current_width += w;
++    }
++    (text, "")
++}
++
+ 
+ impl<'a> Printer for InteractivePrinter<'a> {
+     fn print_header(
+@@ -381,17 +398,99 @@ impl<'a> Printer for InteractivePrinter<'a> {
+             self.print_header_component_indent(handle)?;
+ 
+             match component {
+-                StyleComponent::HeaderFilename => writeln!(
+-                    handle,
+-                    "{}{}{}",
+-                    description
++                StyleComponent::HeaderFilename => {
++                    let kind_str = description
+                         .kind()
+                         .map(|kind| format!("{}: ", kind))
+-                        .unwrap_or_else(|| "".into()),
+-                    self.colors.header_value.paint(description.title()),
+-                    mode
+-                ),
+-
++                        .unwrap_or_else(|| "".into());
++
++                    let filename = description.title();
++                    
++                    let filename_width = filename.width();
++                    let kind_width = kind_str.width();
++                    let mode_width = mode.len();
++
++                    let prefix_width = self.panel_width + if self.config.style_components.grid() { 2 } else { 0 };
++                    let term_width = self.config.term_width;
++                    let available_width = if term_width == 0 { usize::MAX } else { term_width };
++
++                    if available_width > prefix_width {
++                        let width_first_line = if available_width > prefix_width + kind_width + mode_width {
++                            available_width - prefix_width - kind_width - mode_width
++                        } else {
++                            0
++                        };
++                        let width_other_lines = available_width - prefix_width;
++
++                        if filename_width <= width_first_line {
++                             writeln!(
++                                 handle,
++                                 "{}{}{}",
++                                 kind_str,
++                                 self.colors.header_value.paint(filename),
++                                 mode
++                             )
++                        } else {
++                             let mut remaining_filename: &str = filename;
++                             let mut is_first_line = true;
++
++                             write!(handle, "{}", kind_str)?;
++
++                             loop {
++                                 let current_available = if is_first_line {
++                                     if available_width > prefix_width + kind_width {
++                                         available_width - prefix_width - kind_width
++                                     } else {
++                                         0
++                                     }
++                                 } else {
++                                     width_other_lines
++                                 };
++
++                                 let (chunk, rest) = split_at_width(remaining_filename, current_available);
++                                 
++                                 if rest.is_empty() {
++                                     let chunk_width = chunk.width();
++                                     if chunk_width + mode_width <= current_available {
++                                         writeln!(
++                                             handle,
++                                             "{}{}",
++                                             self.colors.header_value.paint(chunk),
++                                             mode
++                                         )?;
++                                     } else {
++                                         writeln!(
++                                             handle,
++                                             "{}",
++                                             self.colors.header_value.paint(chunk)
++                                         )?;
++                                         self.print_header_component_indent(handle)?;
++                                         writeln!(handle, "{}", mode)?;
++                                     }
++                                     break;
++                                 } else {
++                                     writeln!(
++                                         handle,
++                                         "{}",
++                                         self.colors.header_value.paint(chunk)
++                                     )?;
++                                     remaining_filename = rest;
++                                     is_first_line = false;
++                                     self.print_header_component_indent(handle)?;
++                                 }
++                             };
++                             Ok(())
++                        }
++                    } else {
++                        writeln!(
++                            handle,
++                            "{}{}{}",
++                            kind_str,
++                            self.colors.header_value.paint(filename),
++                            mode
++                        )
++                    }
++                },
+                 StyleComponent::HeaderFilesize => {
+                     let bsize = metadata
+                         .size
+2026-02-08 18:16:33,285 - INFO - Eval script for sharkdp__bat-2835 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/sharkdp__bat-2835/eval.sh; copying to container...
+2026-02-08 18:17:42,536 - INFO - Test runtime: 69.21 seconds
+2026-02-08 18:17:42,537 - INFO - Test output for sharkdp__bat-2835 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/sharkdp__bat-2835/test_output.txt
+2026-02-08 18:17:42,581 - INFO - Git diff after:
+diff --git a/src/printer.rs b/src/printer.rs
+index cb80edc4..b8c4160f 100644
+--- a/src/printer.rs
++++ b/src/printer.rs
+@@ -17,6 +17,7 @@ use syntect::parsing::SyntaxSet;
+ use content_inspector::ContentType;
+ 
+ use encoding_rs::{UTF_16BE, UTF_16LE};
++use unicode_width::UnicodeWidthStr;
+ 
+ use unicode_width::UnicodeWidthChar;
+ 
+@@ -311,6 +312,22 @@ impl<'a> InteractivePrinter<'a> {
+         text.to_string()
+     }
+ }
++fn split_at_width(text: &str, width: usize) -> (&str, &str) {
++    let mut current_width = 0;
++    for (i, c) in text.char_indices() {
++        let w = c.width().unwrap_or(0);
++        if current_width + w > width {
++             if i == 0 {
++                 let next_char_boundary = text.char_indices().nth(1).map(|(idx, _)| idx).unwrap_or(text.len());
++                 return text.split_at(next_char_boundary);
++             }
++            return text.split_at(i);
++        }
++        current_width += w;
++    }
++    (text, "")
++}
++
+ 
+ impl<'a> Printer for InteractivePrinter<'a> {
+     fn print_header(
+@@ -381,17 +398,99 @@ impl<'a> Printer for InteractivePrinter<'a> {
+             self.print_header_component_indent(handle)?;
+ 
+             match component {
+-                StyleComponent::HeaderFilename => writeln!(
+-                    handle,
+-                    "{}{}{}",
+-                    description
++                StyleComponent::HeaderFilename => {
++                    let kind_str = description
+                         .kind()
+                         .map(|kind| format!("{}: ", kind))
+-                        .unwrap_or_else(|| "".into()),
+-                    self.colors.header_value.paint(description.title()),
+-                    mode
+-                ),
+-
++                        .unwrap_or_else(|| "".into());
++
++                    let filename = description.title();
++                    
++                    let filename_width = filename.width();
++                    let kind_width = kind_str.width();
++                    let mode_width = mode.len();
++
++                    let prefix_width = self.panel_width + if self.config.style_components.grid() { 2 } else { 0 };
++                    let term_width = self.config.term_width;
++                    let available_width = if term_width == 0 { usize::MAX } else { term_width };
++
++                    if available_width > prefix_width {
++                        let width_first_line = if available_width > prefix_width + kind_width + mode_width {
++                            available_width - prefix_width - kind_width - mode_width
++                        } else {
++                            0
++                        };
++                        let width_other_lines = available_width - prefix_width;
++
++                        if filename_width <= width_first_line {
++                             writeln!(
++                                 handle,
++                                 "{}{}{}",
++                                 kind_str,
++                                 self.colors.header_value.paint(filename),
++                                 mode
++                             )
++                        } else {
++                             let mut remaining_filename: &str = filename;
++                             let mut is_first_line = true;
++
++                             write!(handle, "{}", kind_str)?;
++
++                             loop {
++                                 let current_available = if is_first_line {
++                                     if available_width > prefix_width + kind_width {
++                                         available_width - prefix_width - kind_width
++                                     } else {
++                                         0
++                                     }
++                                 } else {
++                                     width_other_lines
++                                 };
++
++                                 let (chunk, rest) = split_at_width(remaining_filename, current_available);
++                                 
++                                 if rest.is_empty() {
++                                     let chunk_width = chunk.width();
++                                     if chunk_width + mode_width <= current_available {
++                                         writeln!(
++                                             handle,
++                                             "{}{}",
++                                             self.colors.header_value.paint(chunk),
++                                             mode
++                                         )?;
++                                     } else {
++                                         writeln!(
++                                             handle,
++                                             "{}",
++                                             self.colors.header_value.paint(chunk)
++                                         )?;
++                                         self.print_header_component_indent(handle)?;
++                                         writeln!(handle, "{}", mode)?;
++                                     }
++                                     break;
++                                 } else {
++                                     writeln!(
++                                         handle,
++                                         "{}",
++                                         self.colors.header_value.paint(chunk)
++                                     )?;
++                                     remaining_filename = rest;
++                                     is_first_line = false;
++                                     self.print_header_component_indent(handle)?;
++                                 }
++                             };
++                             Ok(())
++                        }
++                    } else {
++                        writeln!(
++                            handle,
++                            "{}{}{}",
++                            kind_str,
++                            self.colors.header_value.paint(filename),
++                            mode
++                        )
++                    }
++                },
+                 StyleComponent::HeaderFilesize => {
+                     let bsize = metadata
+                         .size
+2026-02-08 18:17:42,581 - INFO - Grading answer for sharkdp__bat-2835...
+2026-02-08 18:17:42,581 - INFO - report: {'sharkdp__bat-2835': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['header_very_narrow_terminal']}, 'PASS_TO_PASS': {'success': ['header_full_binary', 'header_binary', 'header_default_is_default', 'header_arg_overrides_env', 'header_env_basic', 'header_full_basic', 'header_full_padding', 'header_default', 'header_basic', 'header_full_padding_rule', 'header_padding_rule', 'header_padding'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sharkdp__bat-2835: resolved: False
+2026-02-08 18:17:42,581 - INFO - Attempting to stop container sweb.eval.sharkdp__bat-2835.mini-v2-final-gemini-3-pro...
+2026-02-08 18:18:03,984 - INFO - Attempting to remove container sweb.eval.sharkdp__bat-2835.mini-v2-final-gemini-3-pro...
+2026-02-08 18:18:07,714 - INFO - Container sweb.eval.sharkdp__bat-2835.mini-v2-final-gemini-3-pro removed.

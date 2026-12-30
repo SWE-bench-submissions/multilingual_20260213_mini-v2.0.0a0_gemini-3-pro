@@ -1,0 +1,46 @@
+diff --git a/packages/babel-traverse/src/scope/lib/renamer.ts b/packages/babel-traverse/src/scope/lib/renamer.ts
+index 67663c6717..f870044ab1 100644
+--- a/packages/babel-traverse/src/scope/lib/renamer.ts
++++ b/packages/babel-traverse/src/scope/lib/renamer.ts
+@@ -7,9 +7,17 @@ import { traverseNode } from "../../traverse-node";
+ import { explode } from "../../visitors";
+ 
+ const renameVisitor: Visitor<Renamer> = {
+-  ReferencedIdentifier({ node }, state) {
++  ReferencedIdentifier(path, state) {
++    const { node } = path;
+     if (node.name === state.oldName) {
+       node.name = state.newName;
++      if (
++        path.key === "value" &&
++        path.parentPath.isObjectProperty() &&
++        path.parent.shorthand
++      ) {
++        path.parent.shorthand = false;
++      }
+     }
+   },
+ 
+@@ -38,6 +46,22 @@ const renameVisitor: Visitor<Renamer> = {
+       if (name === state.oldName) ids[name].name = state.newName;
+     }
+   },
++
++  ObjectProperty(path, state) {
++    const { node } = path;
++    if (
++      node.shorthand &&
++      node.key.type === "Identifier" &&
++      node.key.name === state.oldName &&
++      ((node.value.type === "Identifier" &&
++        node.value.name === state.newName) ||
++        (node.value.type === "AssignmentPattern" &&
++          node.value.left.type === "Identifier" &&
++          node.value.left.name === state.newName))
++    ) {
++      node.shorthand = false;
++    }
++  },
+ };
+ 
+ export default class Renamer {

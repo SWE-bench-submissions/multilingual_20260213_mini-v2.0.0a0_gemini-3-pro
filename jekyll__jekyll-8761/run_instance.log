@@ -1,0 +1,93 @@
+2026-02-08 18:03:42,700 - INFO - Creating container for jekyll__jekyll-8761...
+2026-02-08 18:03:50,525 - INFO - Container for jekyll__jekyll-8761 created: f98a27b115e4a1fa26a5c9ee4059772fe0cadb9de09394d338b965a9781d2986
+2026-02-08 18:03:51,578 - INFO - Container for jekyll__jekyll-8761 started: f98a27b115e4a1fa26a5c9ee4059772fe0cadb9de09394d338b965a9781d2986
+2026-02-08 18:03:51,578 - INFO - Intermediate patch for jekyll__jekyll-8761 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/jekyll__jekyll-8761/patch.diff, now applying to container...
+2026-02-08 18:04:24,430 - INFO - >>>>> Applied Patch:
+Checking patch lib/jekyll/drops/document_drop.rb...
+Checking patch lib/jekyll/excerpt.rb...
+Applied patch lib/jekyll/drops/document_drop.rb cleanly.
+Applied patch lib/jekyll/excerpt.rb cleanly.
+
+2026-02-08 18:04:28,546 - INFO - Git diff before:
+diff --git a/lib/jekyll/drops/document_drop.rb b/lib/jekyll/drops/document_drop.rb
+index fef5920be..053c57ad6 100644
+--- a/lib/jekyll/drops/document_drop.rb
++++ b/lib/jekyll/drops/document_drop.rb
+@@ -12,6 +12,7 @@ module Jekyll
+       mutable false
+ 
+       delegate_method_as :relative_path, :path
++      delegate_method_as :basename, :name
+       private delegate_method_as :data, :fallback_data
+ 
+       delegate_methods :id, :output, :content, :to_s, :relative_path, :url, :date
+@@ -65,6 +66,10 @@ module Jekyll
+           result[key] = doc[key] unless NESTED_OBJECT_FIELD_BLACKLIST.include?(key)
+         end
+       end
++
++      def content_methods
++        super - ["name"]
++      end
+     end
+   end
+ end
+diff --git a/lib/jekyll/excerpt.rb b/lib/jekyll/excerpt.rb
+index a406951e7..3a461b0a8 100644
+--- a/lib/jekyll/excerpt.rb
++++ b/lib/jekyll/excerpt.rb
+@@ -8,7 +8,7 @@ module Jekyll
+     attr_writer   :output
+ 
+     def_delegators :@doc,
+-                   :site, :name, :ext, :extname,
++                   :site, :ext, :extname, :basename, :basename_without_ext,
+                    :collection, :related_posts, :type,
+                    :coffeescript_file?, :yaml_file?,
+                    :url, :next_doc, :previous_doc
+2026-02-08 18:04:28,546 - INFO - Eval script for jekyll__jekyll-8761 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/jekyll__jekyll-8761/eval.sh; copying to container...
+2026-02-08 18:04:40,962 - INFO - Test runtime: 12.36 seconds
+2026-02-08 18:04:40,962 - INFO - Test output for jekyll__jekyll-8761 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/jekyll__jekyll-8761/test_output.txt
+2026-02-08 18:04:41,018 - INFO - Git diff after:
+diff --git a/lib/jekyll/drops/document_drop.rb b/lib/jekyll/drops/document_drop.rb
+index fef5920be..053c57ad6 100644
+--- a/lib/jekyll/drops/document_drop.rb
++++ b/lib/jekyll/drops/document_drop.rb
+@@ -12,6 +12,7 @@ module Jekyll
+       mutable false
+ 
+       delegate_method_as :relative_path, :path
++      delegate_method_as :basename, :name
+       private delegate_method_as :data, :fallback_data
+ 
+       delegate_methods :id, :output, :content, :to_s, :relative_path, :url, :date
+@@ -65,6 +66,10 @@ module Jekyll
+           result[key] = doc[key] unless NESTED_OBJECT_FIELD_BLACKLIST.include?(key)
+         end
+       end
++
++      def content_methods
++        super - ["name"]
++      end
+     end
+   end
+ end
+diff --git a/lib/jekyll/excerpt.rb b/lib/jekyll/excerpt.rb
+index a406951e7..3a461b0a8 100644
+--- a/lib/jekyll/excerpt.rb
++++ b/lib/jekyll/excerpt.rb
+@@ -8,7 +8,7 @@ module Jekyll
+     attr_writer   :output
+ 
+     def_delegators :@doc,
+-                   :site, :name, :ext, :extname,
++                   :site, :ext, :extname, :basename, :basename_without_ext,
+                    :collection, :related_posts, :type,
+                    :coffeescript_file?, :yaml_file?,
+                    :url, :next_doc, :previous_doc
+2026-02-08 18:04:41,018 - INFO - Grading answer for jekyll__jekyll-8761...
+2026-02-08 18:04:41,019 - INFO - report: {'jekyll__jekyll-8761': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['features/post_data.feature:30  Scenario: Use page.name variable']}, 'PASS_TO_PASS': {'success': ['features/post_data.feature:6  Scenario: Use post.title variable'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for jekyll__jekyll-8761: resolved: False
+2026-02-08 18:04:41,019 - INFO - Attempting to stop container sweb.eval.jekyll__jekyll-8761.mini-v2-final-gemini-3-pro...
+2026-02-08 18:05:01,063 - INFO - Attempting to remove container sweb.eval.jekyll__jekyll-8761.mini-v2-final-gemini-3-pro...
+2026-02-08 18:05:02,524 - INFO - Container sweb.eval.jekyll__jekyll-8761.mini-v2-final-gemini-3-pro removed.

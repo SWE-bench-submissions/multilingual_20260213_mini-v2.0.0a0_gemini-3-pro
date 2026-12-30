@@ -1,0 +1,29 @@
+diff --git a/src/core/lombok/javac/handlers/HandleVal.java b/src/core/lombok/javac/handlers/HandleVal.java
+index 7a524ca3..87208977 100644
+--- a/src/core/lombok/javac/handlers/HandleVal.java
++++ b/src/core/lombok/javac/handlers/HandleVal.java
+@@ -46,6 +46,8 @@ import com.sun.tools.javac.tree.JCTree.JCForLoop;
+ import com.sun.tools.javac.tree.JCTree.JCLiteral;
+ import com.sun.tools.javac.tree.JCTree.JCNewArray;
+ import com.sun.tools.javac.tree.JCTree.JCVariableDecl;
++import com.sun.tools.javac.tree.JCTree.JCConditional;
++import com.sun.tools.javac.tree.JCTree.JCParens;
+ import com.sun.tools.javac.util.List;
+ 
+ @Provides(JavacASTVisitor.class)
+@@ -115,7 +117,14 @@ public class HandleVal extends JavacASTAdapter {
+ 			local.mods.annotations = local.mods.annotations == null ? List.of(valAnnotation) : local.mods.annotations.append(valAnnotation);
+ 		}
+ 		
+-		if (JavacResolution.platformHasTargetTyping()) {
++		boolean usageOfValAttrib = JavacResolution.platformHasTargetTyping();
++		if (usageOfValAttrib && local.init != null) {
++			JCExpression expr = local.init;
++			while (expr instanceof JCParens) expr = ((JCParens) expr).expr;
++			if (!(expr instanceof JCConditional)) usageOfValAttrib = false;
++		}
++		
++		if (usageOfValAttrib) {
+ 			local.vartype = localNode.getAst().getTreeMaker().Ident(localNode.getAst().toName("___Lombok_VAL_Attrib__"));
+ 		} else {
+ 			local.vartype = JavacResolution.createJavaLangObject(localNode.getAst());

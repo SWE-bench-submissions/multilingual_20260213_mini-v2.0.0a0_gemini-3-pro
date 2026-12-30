@@ -1,0 +1,40 @@
+diff --git a/hooks/src/index.js b/hooks/src/index.js
+index a28c1add..854c04b0 100644
+--- a/hooks/src/index.js
++++ b/hooks/src/index.js
+@@ -74,11 +74,16 @@ options.unmount = vnode => {
+ 
+ 	const c = vnode._component;
+ 	if (c && c.__hooks) {
+-		try {
+-			c.__hooks._list.forEach(invokeCleanup);
+-		} catch (e) {
+-			options._catchError(e, c._vnode);
+-		}
++		let error;
++		c.__hooks._list.forEach(hook => {
++			try {
++				invokeCleanup(hook);
++			} catch (e) {
++				if (!error) error = e;
++			}
++		});
++
++		if (error) options._catchError(error, c._vnode);
+ 	}
+ };
+ 
+diff --git a/src/diff/catch-error.js b/src/diff/catch-error.js
+index 893a0764..0d3927ba 100644
+--- a/src/diff/catch-error.js
++++ b/src/diff/catch-error.js
+@@ -31,6 +31,9 @@ export function _catchError(error, vnode) {
+ 			} catch (e) {
+ 				error = e;
+ 			}
++		} else if (component && !handled && component._processingException) {
++			// If we are processing an exception, we consider this one handled as well (swallow it).
++			return component;
+ 		}
+ 	}
+ 

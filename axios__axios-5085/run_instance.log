@@ -1,0 +1,47 @@
+2026-02-08 17:47:14,596 - INFO - Creating container for axios__axios-5085...
+2026-02-08 17:47:33,714 - INFO - Container for axios__axios-5085 created: c168c8992a1d81fcdbdd2477edfadfe839ca81711472ff98bd2c5b758fe4392e
+2026-02-08 17:47:43,421 - INFO - Container for axios__axios-5085 started: c168c8992a1d81fcdbdd2477edfadfe839ca81711472ff98bd2c5b758fe4392e
+2026-02-08 17:47:43,421 - INFO - Intermediate patch for axios__axios-5085 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/axios__axios-5085/patch.diff, now applying to container...
+2026-02-08 17:47:49,873 - INFO - >>>>> Applied Patch:
+Checking patch lib/core/AxiosHeaders.js...
+Applied patch lib/core/AxiosHeaders.js cleanly.
+
+2026-02-08 17:47:51,268 - INFO - Git diff before:
+diff --git a/lib/core/AxiosHeaders.js b/lib/core/AxiosHeaders.js
+index 9d56538..5ebdcda 100644
+--- a/lib/core/AxiosHeaders.js
++++ b/lib/core/AxiosHeaders.js
+@@ -15,6 +15,10 @@ function normalizeValue(value) {
+     return value;
+   }
+ 
++  if (utils.isArray(value)) {
++    return value.map(normalizeValue);
++  }
++
+   return String(value);
+ }
+2026-02-08 17:47:51,268 - INFO - Eval script for axios__axios-5085 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/axios__axios-5085/eval.sh; copying to container...
+2026-02-08 17:48:00,523 - INFO - Test runtime: 9.20 seconds
+2026-02-08 17:48:00,525 - INFO - Test output for axios__axios-5085 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/axios__axios-5085/test_output.txt
+2026-02-08 17:48:00,572 - INFO - Git diff after:
+diff --git a/lib/core/AxiosHeaders.js b/lib/core/AxiosHeaders.js
+index 9d56538..5ebdcda 100644
+--- a/lib/core/AxiosHeaders.js
++++ b/lib/core/AxiosHeaders.js
+@@ -15,6 +15,10 @@ function normalizeValue(value) {
+     return value;
+   }
+ 
++  if (utils.isArray(value)) {
++    return value.map(normalizeValue);
++  }
++
+   return String(value);
+ }
+2026-02-08 17:48:00,572 - INFO - Grading answer for axios__axios-5085...
+2026-02-08 17:48:00,573 - INFO - report: {'axios__axios-5085': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['issues 5028 should handle set-cookie headers as an array'], 'failure': []}, 'PASS_TO_PASS': {'success': ['issues 4999 should not fail with query parsing'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for axios__axios-5085: resolved: True
+2026-02-08 17:48:00,573 - INFO - Attempting to stop container sweb.eval.axios__axios-5085.mini-v2-final-gemini-3-pro...
+2026-02-08 17:48:23,963 - INFO - Attempting to remove container sweb.eval.axios__axios-5085.mini-v2-final-gemini-3-pro...
+2026-02-08 17:48:27,515 - INFO - Container sweb.eval.axios__axios-5085.mini-v2-final-gemini-3-pro removed.

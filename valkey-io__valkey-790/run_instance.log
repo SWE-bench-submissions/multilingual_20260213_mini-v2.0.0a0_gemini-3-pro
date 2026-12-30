@@ -1,0 +1,127 @@
+2026-02-08 18:19:15,807 - INFO - Creating container for valkey-io__valkey-790...
+2026-02-08 18:19:24,588 - INFO - Container for valkey-io__valkey-790 created: a158f489395bf2f31fb895de8dde297f36a631aeee77ddc3d0b2860c7ad9d8aa
+2026-02-08 18:19:27,145 - INFO - Container for valkey-io__valkey-790 started: a158f489395bf2f31fb895de8dde297f36a631aeee77ddc3d0b2860c7ad9d8aa
+2026-02-08 18:19:27,146 - INFO - Intermediate patch for valkey-io__valkey-790 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/valkey-io__valkey-790/patch.diff, now applying to container...
+2026-02-08 18:19:30,127 - INFO - >>>>> Applied Patch:
+Checking patch src/cluster_legacy.c...
+Applied patch src/cluster_legacy.c cleanly.
+
+2026-02-08 18:19:30,860 - INFO - Git diff before:
+diff --git a/src/cluster_legacy.c b/src/cluster_legacy.c
+index 892c722b0..4317530b3 100644
+--- a/src/cluster_legacy.c
++++ b/src/cluster_legacy.c
+@@ -5665,27 +5665,37 @@ void addNodeDetailsToShardReply(client *c, clusterNode *node) {
+ /* Add the shard reply of a single shard based off the given primary node. */
+ void addShardReplyForClusterShards(client *c, list *nodes) {
+     serverAssert(listLength(nodes) > 0);
+-    clusterNode *n = listNodeValue(listFirst(nodes));
+     addReplyMapLen(c, 2);
+     addReplyBulkCString(c, "slots");
+ 
+-    /* Use slot_info_pairs from the primary only */
+-    n = clusterNodeGetPrimary(n);
++    long slot_info_pairs_count = 0;
++    listIter li;
++    listNode *ln;
+ 
+-    if (n->slot_info_pairs != NULL) {
+-        serverAssert((n->slot_info_pairs_count % 2) == 0);
+-        addReplyArrayLen(c, n->slot_info_pairs_count);
+-        for (int i = 0; i < n->slot_info_pairs_count; i++) addReplyLongLong(c, (unsigned long)n->slot_info_pairs[i]);
+-    } else {
+-        /* If no slot info pair is provided, the node owns no slots */
+-        addReplyArrayLen(c, 0);
++    listRewind(nodes, &li);
++    while((ln = listNext(&li))) {
++        clusterNode *n = listNodeValue(ln);
++        if (n->slot_info_pairs) {
++            slot_info_pairs_count += n->slot_info_pairs_count;
++        }
++    }
++
++    addReplyArrayLen(c, slot_info_pairs_count);
++    listRewind(nodes, &li);
++    while((ln = listNext(&li))) {
++        clusterNode *n = listNodeValue(ln);
++        if (n->slot_info_pairs) {
++            serverAssert((n->slot_info_pairs_count % 2) == 0);
++            for (int i = 0; i < n->slot_info_pairs_count; i++) {
++                addReplyLongLong(c, (unsigned long)n->slot_info_pairs[i]);
++            }
++        }
+     }
+ 
+     addReplyBulkCString(c, "nodes");
+     addReplyArrayLen(c, listLength(nodes));
+-    listIter li;
+     listRewind(nodes, &li);
+-    for (listNode *ln = listNext(&li); ln != NULL; ln = listNext(&li)) {
++    while((ln = listNext(&li))) {
+         clusterNode *n = listNodeValue(ln);
+         addNodeDetailsToShardReply(c, n);
+         clusterFreeNodesSlotsInfo(n);
+2026-02-08 18:19:30,860 - INFO - Eval script for valkey-io__valkey-790 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/valkey-io__valkey-790/eval.sh; copying to container...
+2026-02-08 18:21:41,468 - INFO - Test runtime: 130.56 seconds
+2026-02-08 18:21:41,468 - INFO - Test output for valkey-io__valkey-790 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/valkey-io__valkey-790/test_output.txt
+2026-02-08 18:21:41,519 - INFO - Git diff after:
+diff --git a/src/cluster_legacy.c b/src/cluster_legacy.c
+index 892c722b0..4317530b3 100644
+--- a/src/cluster_legacy.c
++++ b/src/cluster_legacy.c
+@@ -5665,27 +5665,37 @@ void addNodeDetailsToShardReply(client *c, clusterNode *node) {
+ /* Add the shard reply of a single shard based off the given primary node. */
+ void addShardReplyForClusterShards(client *c, list *nodes) {
+     serverAssert(listLength(nodes) > 0);
+-    clusterNode *n = listNodeValue(listFirst(nodes));
+     addReplyMapLen(c, 2);
+     addReplyBulkCString(c, "slots");
+ 
+-    /* Use slot_info_pairs from the primary only */
+-    n = clusterNodeGetPrimary(n);
++    long slot_info_pairs_count = 0;
++    listIter li;
++    listNode *ln;
+ 
+-    if (n->slot_info_pairs != NULL) {
+-        serverAssert((n->slot_info_pairs_count % 2) == 0);
+-        addReplyArrayLen(c, n->slot_info_pairs_count);
+-        for (int i = 0; i < n->slot_info_pairs_count; i++) addReplyLongLong(c, (unsigned long)n->slot_info_pairs[i]);
+-    } else {
+-        /* If no slot info pair is provided, the node owns no slots */
+-        addReplyArrayLen(c, 0);
++    listRewind(nodes, &li);
++    while((ln = listNext(&li))) {
++        clusterNode *n = listNodeValue(ln);
++        if (n->slot_info_pairs) {
++            slot_info_pairs_count += n->slot_info_pairs_count;
++        }
++    }
++
++    addReplyArrayLen(c, slot_info_pairs_count);
++    listRewind(nodes, &li);
++    while((ln = listNext(&li))) {
++        clusterNode *n = listNodeValue(ln);
++        if (n->slot_info_pairs) {
++            serverAssert((n->slot_info_pairs_count % 2) == 0);
++            for (int i = 0; i < n->slot_info_pairs_count; i++) {
++                addReplyLongLong(c, (unsigned long)n->slot_info_pairs[i]);
++            }
++        }
+     }
+ 
+     addReplyBulkCString(c, "nodes");
+     addReplyArrayLen(c, listLength(nodes));
+-    listIter li;
+     listRewind(nodes, &li);
+-    for (listNode *ln = listNext(&li); ln != NULL; ln = listNext(&li)) {
++    while((ln = listNext(&li))) {
+         clusterNode *n = listNodeValue(ln);
+         addNodeDetailsToShardReply(c, n);
+         clusterFreeNodesSlotsInfo(n);
+2026-02-08 18:21:41,519 - INFO - Grading answer for valkey-io__valkey-790...
+2026-02-08 18:21:41,520 - INFO - report: {'valkey-io__valkey-790': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['CLUSTER SHARDS slot response is non-empty when primary node fails'], 'failure': []}, 'PASS_TO_PASS': {'success': ['Cluster should start ok', 'Cluster shards response is ok for shard 0', 'Kill a node and tell the replica to immediately takeover', 'Verify health as fail for killed node'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for valkey-io__valkey-790: resolved: True
+2026-02-08 18:21:41,520 - INFO - Attempting to stop container sweb.eval.valkey-io__valkey-790.mini-v2-final-gemini-3-pro...
+2026-02-08 18:21:58,980 - INFO - Attempting to remove container sweb.eval.valkey-io__valkey-790.mini-v2-final-gemini-3-pro...
+2026-02-08 18:21:59,322 - INFO - Container sweb.eval.valkey-io__valkey-790.mini-v2-final-gemini-3-pro removed.

@@ -1,0 +1,179 @@
+2026-02-08 17:39:47,782 - INFO - Creating container for apache__lucene-12022...
+2026-02-08 17:39:52,387 - INFO - Container for apache__lucene-12022 created: 3ccf6b3f38924558c7954ab33f9a3bb389377480644427b49bac14ba634bf260
+2026-02-08 17:39:54,336 - INFO - Container for apache__lucene-12022 started: 3ccf6b3f38924558c7954ab33f9a3bb389377480644427b49bac14ba634bf260
+2026-02-08 17:39:54,336 - INFO - Intermediate patch for apache__lucene-12022 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/apache__lucene-12022/patch.diff, now applying to container...
+2026-02-08 17:39:55,047 - INFO - >>>>> Applied Patch:
+Checking patch lucene/core/src/java/org/apache/lucene/document/LatLonShape.java...
+Checking patch lucene/core/src/java/org/apache/lucene/document/XYShape.java...
+Applied patch lucene/core/src/java/org/apache/lucene/document/LatLonShape.java cleanly.
+Applied patch lucene/core/src/java/org/apache/lucene/document/XYShape.java cleanly.
+
+2026-02-08 17:39:57,027 - INFO - Git diff before:
+diff --git a/gradle/testing/defaults-tests.gradle b/gradle/testing/defaults-tests.gradle
+index 6324800e213..09f0033fc97 100644
+--- a/gradle/testing/defaults-tests.gradle
++++ b/gradle/testing/defaults-tests.gradle
+@@ -159,15 +159,40 @@ allprojects {
+       reports.html.required = false
+ 
+       // Set up logging.
+-      testLogging {
+-        events TestLogEvent.FAILED
+-        exceptionFormat TestExceptionFormat.FULL
+-        showExceptions true
+-        showCauses true
+-        showStackTraces true
+-        stackTraceFilters.clear()
+-        showStandardStreams false
++testLogging {
++  showStandardStreams = true
++  // set options for log level LIFECYCLE
++  events TestLogEvent.FAILED,
++         TestLogEvent.PASSED,
++         TestLogEvent.SKIPPED,
++         TestLogEvent.STANDARD_OUT
++  exceptionFormat TestExceptionFormat.FULL
++  showExceptions true
++  showCauses true
++  showStackTraces true
++
++  // set options for log level DEBUG and INFO
++  debug {
++      events TestLogEvent.STARTED,
++             TestLogEvent.FAILED,
++             TestLogEvent.PASSED,
++             TestLogEvent.SKIPPED,
++             TestLogEvent.STANDARD_ERROR,
++             TestLogEvent.STANDARD_OUT
++      exceptionFormat TestExceptionFormat.FULL
++  }
++  info.events = debug.events
++  info.exceptionFormat = debug.exceptionFormat
++
++  afterSuite { desc, result ->
++      if (!desc.parent) { // will match the outermost suite
++          def output = "Results: ${result.resultType} (${result.testCount} tests, ${result.successfulTestCount} passed, ${result.failedTestCount} failed, ${result.skippedTestCount} skipped)"
++          def startItem = '|  ', endItem = '  |'
++          def repeatLength = startItem.length() + output.length() + endItem.length()
++          println('\n' + ('-' * repeatLength) + '\n' + startItem + output + endItem + '\n' + ('-' * repeatLength))
+       }
++  }
++}
+ 
+       // Disable automatic test class detection, rely on class names only. This is needed for testing
+       // against JDKs where the bytecode is unparseable by Gradle, for example.
+diff --git a/lucene/core/src/java/org/apache/lucene/document/LatLonShape.java b/lucene/core/src/java/org/apache/lucene/document/LatLonShape.java
+index f99b699565b..61f94d16764 100644
+--- a/lucene/core/src/java/org/apache/lucene/document/LatLonShape.java
++++ b/lucene/core/src/java/org/apache/lucene/document/LatLonShape.java
+@@ -122,7 +122,7 @@ public class LatLonShape {
+           t.isEdgefromPolygon(0),
+           t.getEncodedX(1),
+           t.getEncodedY(1),
+-          t.isEdgefromPolygon(0),
++          t.isEdgefromPolygon(1),
+           t.getEncodedX(2),
+           t.getEncodedY(2),
+           t.isEdgefromPolygon(2));
+diff --git a/lucene/core/src/java/org/apache/lucene/document/XYShape.java b/lucene/core/src/java/org/apache/lucene/document/XYShape.java
+index 1d871f876af..d0302de11c1 100644
+--- a/lucene/core/src/java/org/apache/lucene/document/XYShape.java
++++ b/lucene/core/src/java/org/apache/lucene/document/XYShape.java
+@@ -120,7 +120,7 @@ public class XYShape {
+           t.isEdgefromPolygon(0),
+           t.getEncodedX(1),
+           t.getEncodedY(1),
+-          t.isEdgefromPolygon(0),
++          t.isEdgefromPolygon(1),
+           t.getEncodedX(2),
+           t.getEncodedY(2),
+           t.isEdgefromPolygon(2));
+2026-02-08 17:39:57,027 - INFO - Eval script for apache__lucene-12022 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/apache__lucene-12022/eval.sh; copying to container...
+2026-02-08 17:46:21,398 - INFO - Test runtime: 384.31 seconds
+2026-02-08 17:46:21,399 - INFO - Test output for apache__lucene-12022 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/apache__lucene-12022/test_output.txt
+2026-02-08 17:46:21,479 - INFO - Git diff after:
+diff --git a/gradle/testing/defaults-tests.gradle b/gradle/testing/defaults-tests.gradle
+index 6324800e213..09f0033fc97 100644
+--- a/gradle/testing/defaults-tests.gradle
++++ b/gradle/testing/defaults-tests.gradle
+@@ -159,15 +159,40 @@ allprojects {
+       reports.html.required = false
+ 
+       // Set up logging.
+-      testLogging {
+-        events TestLogEvent.FAILED
+-        exceptionFormat TestExceptionFormat.FULL
+-        showExceptions true
+-        showCauses true
+-        showStackTraces true
+-        stackTraceFilters.clear()
+-        showStandardStreams false
++testLogging {
++  showStandardStreams = true
++  // set options for log level LIFECYCLE
++  events TestLogEvent.FAILED,
++         TestLogEvent.PASSED,
++         TestLogEvent.SKIPPED,
++         TestLogEvent.STANDARD_OUT
++  exceptionFormat TestExceptionFormat.FULL
++  showExceptions true
++  showCauses true
++  showStackTraces true
++
++  // set options for log level DEBUG and INFO
++  debug {
++      events TestLogEvent.STARTED,
++             TestLogEvent.FAILED,
++             TestLogEvent.PASSED,
++             TestLogEvent.SKIPPED,
++             TestLogEvent.STANDARD_ERROR,
++             TestLogEvent.STANDARD_OUT
++      exceptionFormat TestExceptionFormat.FULL
++  }
++  info.events = debug.events
++  info.exceptionFormat = debug.exceptionFormat
++
++  afterSuite { desc, result ->
++      if (!desc.parent) { // will match the outermost suite
++          def output = "Results: ${result.resultType} (${result.testCount} tests, ${result.successfulTestCount} passed, ${result.failedTestCount} failed, ${result.skippedTestCount} skipped)"
++          def startItem = '|  ', endItem = '  |'
++          def repeatLength = startItem.length() + output.length() + endItem.length()
++          println('\n' + ('-' * repeatLength) + '\n' + startItem + output + endItem + '\n' + ('-' * repeatLength))
+       }
++  }
++}
+ 
+       // Disable automatic test class detection, rely on class names only. This is needed for testing
+       // against JDKs where the bytecode is unparseable by Gradle, for example.
+diff --git a/lucene/core/src/java/org/apache/lucene/document/LatLonShape.java b/lucene/core/src/java/org/apache/lucene/document/LatLonShape.java
+index f99b699565b..61f94d16764 100644
+--- a/lucene/core/src/java/org/apache/lucene/document/LatLonShape.java
++++ b/lucene/core/src/java/org/apache/lucene/document/LatLonShape.java
+@@ -122,7 +122,7 @@ public class LatLonShape {
+           t.isEdgefromPolygon(0),
+           t.getEncodedX(1),
+           t.getEncodedY(1),
+-          t.isEdgefromPolygon(0),
++          t.isEdgefromPolygon(1),
+           t.getEncodedX(2),
+           t.getEncodedY(2),
+           t.isEdgefromPolygon(2));
+diff --git a/lucene/core/src/java/org/apache/lucene/document/XYShape.java b/lucene/core/src/java/org/apache/lucene/document/XYShape.java
+index 1d871f876af..d0302de11c1 100644
+--- a/lucene/core/src/java/org/apache/lucene/document/XYShape.java
++++ b/lucene/core/src/java/org/apache/lucene/document/XYShape.java
+@@ -120,7 +120,7 @@ public class XYShape {
+           t.isEdgefromPolygon(0),
+           t.getEncodedX(1),
+           t.getEncodedY(1),
+-          t.isEdgefromPolygon(0),
++          t.isEdgefromPolygon(1),
+           t.getEncodedX(2),
+           t.getEncodedY(2),
+           t.isEdgefromPolygon(2));
+2026-02-08 17:46:21,479 - INFO - Grading answer for apache__lucene-12022...
+2026-02-08 17:46:21,480 - INFO - report: {'apache__lucene-12022': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['org.apache.lucene.document.TestLatLonShape > testFlatPolygonDoesNotContainIntersectingLine']}, 'PASS_TO_PASS': {'success': ['org.apache.lucene.document.TestLatLonShape > testContainsWrappingBooleanQuery', 'org.apache.lucene.document.TestLatLonShape > testContainsGeometryCollectionIntersectsPolygon', 'org.apache.lucene.document.TestLatLonShape > testPointIndexAndQuery', 'org.apache.lucene.document.TestLatLonShape > testContainsGeometryCollectionIntersectsLine', 'org.apache.lucene.document.TestLatLonShape > testLargeVertexPolygon', 'org.apache.lucene.document.TestLatLonShape > testLUCENE8669', 'org.apache.lucene.document.TestLatLonShape > testLucene9239', 'org.apache.lucene.document.TestLatLonShape > testLUCENE8679', 'org.apache.lucene.document.TestLatLonShape > testTriangleTouchingEdges', 'org.apache.lucene.document.TestLatLonShape > testTriangleCrossingPolygonVertices', 'org.apache.lucene.document.TestLatLonShape > testIndexAndQuerySamePolygon', 'org.apache.lucene.document.TestLatLonShape > testContainsGeometryCollectionIntersectsPoint', 'org.apache.lucene.document.TestLatLonShape > testLineCrossingPolygonVertices', 'org.apache.lucene.document.TestLatLonShape > testContainsDateLine', 'org.apache.lucene.document.TestLatLonShape > testLineSharedLine', 'org.apache.lucene.document.TestLatLonShape > testWithinDateLine', 'org.apache.lucene.document.TestLatLonShape > testBasicIntersects', 'org.apache.lucene.document.TestLatLonShape > testLUCENE8736', 'org.apache.lucene.document.TestLatLonShape > testBasicContains', 'org.apache.lucene.document.TestLatLonShape > testLUCENE8454', 'org.apache.lucene.document.TestLatLonShape > testPointIndexAndDistanceQuery', 'org.apache.lucene.document.TestLatLonShape > testLUCENE9055', 'org.apache.lucene.document.TestLatLonShape > testPolygonWithHole'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for apache__lucene-12022: resolved: False
+2026-02-08 17:46:21,480 - INFO - Attempting to stop container sweb.eval.apache__lucene-12022.mini-v2-final-gemini-3-pro...
+2026-02-08 17:47:00,717 - INFO - Attempting to remove container sweb.eval.apache__lucene-12022.mini-v2-final-gemini-3-pro...
+2026-02-08 17:47:14,366 - INFO - Container sweb.eval.apache__lucene-12022.mini-v2-final-gemini-3-pro removed.

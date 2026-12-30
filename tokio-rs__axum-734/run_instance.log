@@ -1,0 +1,79 @@
+2026-02-08 18:17:01,914 - INFO - Creating container for tokio-rs__axum-734...
+2026-02-08 18:17:06,545 - INFO - Container for tokio-rs__axum-734 created: 202e33e5d7538468c09a3db12d95f28729852c529222320dee7f2e41fa32ad11
+2026-02-08 18:17:07,634 - INFO - Container for tokio-rs__axum-734 started: 202e33e5d7538468c09a3db12d95f28729852c529222320dee7f2e41fa32ad11
+2026-02-08 18:17:07,635 - INFO - Intermediate patch for tokio-rs__axum-734 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/tokio-rs__axum-734/patch.diff, now applying to container...
+2026-02-08 18:17:08,290 - INFO - >>>>> Applied Patch:
+Checking patch axum/src/routing/route.rs...
+Applied patch axum/src/routing/route.rs cleanly.
+
+2026-02-08 18:17:08,946 - INFO - Git diff before:
+diff --git a/axum/src/routing/route.rs b/axum/src/routing/route.rs
+index f3b4a168..9bf79c63 100644
+--- a/axum/src/routing/route.rs
++++ b/axum/src/routing/route.rs
+@@ -1,5 +1,5 @@
+ use crate::{
+-    body::{boxed, Body, Empty},
++    body::{boxed, Body, Empty, HttpBody},
+     response::Response,
+ };
+ use bytes::Bytes;
+@@ -108,7 +108,17 @@ impl<B, E> Future for RouteFuture<B, E> {
+         match self.project().future.poll(cx) {
+             Poll::Ready(Ok(res)) => {
+                 let mut res = if strip_body {
+-                    res.map(|_| boxed(Empty::new()))
++                    let len = res.body().size_hint().exact();
++                    let mut res = res.map(|_| boxed(Empty::new()));
++                    if let Some(len) = len {
++                        if !res.headers().contains_key(header::CONTENT_LENGTH) {
++                            res.headers_mut().insert(
++                                header::CONTENT_LENGTH,
++                                HeaderValue::from_str(&len.to_string()).unwrap(),
++                            );
++                        }
++                    }
++                    res
+                 } else {
+                     res
+                 };
+2026-02-08 18:17:08,946 - INFO - Eval script for tokio-rs__axum-734 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/tokio-rs__axum-734/eval.sh; copying to container...
+2026-02-08 18:18:19,285 - INFO - Test runtime: 70.29 seconds
+2026-02-08 18:18:19,285 - INFO - Test output for tokio-rs__axum-734 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/tokio-rs__axum-734/test_output.txt
+2026-02-08 18:18:19,331 - INFO - Git diff after:
+diff --git a/axum/src/routing/route.rs b/axum/src/routing/route.rs
+index f3b4a168..9bf79c63 100644
+--- a/axum/src/routing/route.rs
++++ b/axum/src/routing/route.rs
+@@ -1,5 +1,5 @@
+ use crate::{
+-    body::{boxed, Body, Empty},
++    body::{boxed, Body, Empty, HttpBody},
+     response::Response,
+ };
+ use bytes::Bytes;
+@@ -108,7 +108,17 @@ impl<B, E> Future for RouteFuture<B, E> {
+         match self.project().future.poll(cx) {
+             Poll::Ready(Ok(res)) => {
+                 let mut res = if strip_body {
+-                    res.map(|_| boxed(Empty::new()))
++                    let len = res.body().size_hint().exact();
++                    let mut res = res.map(|_| boxed(Empty::new()));
++                    if let Some(len) = len {
++                        if !res.headers().contains_key(header::CONTENT_LENGTH) {
++                            res.headers_mut().insert(
++                                header::CONTENT_LENGTH,
++                                HeaderValue::from_str(&len.to_string()).unwrap(),
++                            );
++                        }
++                    }
++                    res
+                 } else {
+                     res
+                 };
+2026-02-08 18:18:19,331 - INFO - Grading answer for tokio-rs__axum-734...
+2026-02-08 18:18:19,331 - INFO - report: {'tokio-rs__axum-734': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['routing::tests::head_content_length_through_hyper_server'], 'failure': []}, 'PASS_TO_PASS': {'success': ['routing::method_routing::tests::head_takes_precedence_over_get', 'routing::tests::head_content_length_through_hyper_server_that_hits_fallback'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for tokio-rs__axum-734: resolved: True
+2026-02-08 18:18:19,331 - INFO - Attempting to stop container sweb.eval.tokio-rs__axum-734.mini-v2-final-gemini-3-pro...
+2026-02-08 18:18:39,633 - INFO - Attempting to remove container sweb.eval.tokio-rs__axum-734.mini-v2-final-gemini-3-pro...
+2026-02-08 18:18:41,035 - INFO - Container sweb.eval.tokio-rs__axum-734.mini-v2-final-gemini-3-pro removed.

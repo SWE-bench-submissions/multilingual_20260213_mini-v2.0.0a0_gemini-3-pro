@@ -1,0 +1,85 @@
+2026-02-08 18:07:02,399 - INFO - Creating container for laravel__framework-53914...
+2026-02-08 18:07:04,318 - INFO - Container for laravel__framework-53914 created: 92406f545e7610984c73d3dae0109331d8429fbdd6c176b351116a2b591dfb56
+2026-02-08 18:07:05,960 - INFO - Container for laravel__framework-53914 started: 92406f545e7610984c73d3dae0109331d8429fbdd6c176b351116a2b591dfb56
+2026-02-08 18:07:05,960 - INFO - Intermediate patch for laravel__framework-53914 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/laravel__framework-53914/patch.diff, now applying to container...
+2026-02-08 18:07:06,163 - INFO - >>>>> Applied Patch:
+Checking patch src/Illuminate/Database/DatabaseManager.php...
+Applied patch src/Illuminate/Database/DatabaseManager.php cleanly.
+
+2026-02-08 18:07:07,264 - INFO - Git diff before:
+diff --git a/composer.json b/composer.json
+index b559583738..127c8cbff1 100644
+--- a/composer.json
++++ b/composer.json
+@@ -40,6 +40,7 @@
+         "monolog/monolog": "^3.0",
+         "nesbot/carbon": "^2.72.2|^3.4",
+         "nunomaduro/termwind": "^2.0",
++        "orchestra/testbench-core": "^10.2",
+         "psr/container": "^1.1.1|^2.0.1",
+         "psr/log": "^1.0|^2.0|^3.0",
+         "psr/simple-cache": "^1.0|^2.0|^3.0",
+@@ -110,7 +111,6 @@
+         "league/flysystem-read-only": "^3.25.1",
+         "league/flysystem-sftp-v3": "^3.25.1",
+         "mockery/mockery": "^1.6.10",
+-        "orchestra/testbench-core": "^9.6",
+         "pda/pheanstalk": "^5.0.6",
+         "php-http/discovery": "^1.15",
+         "phpstan/phpstan": "^1.11.5",
+diff --git a/src/Illuminate/Database/DatabaseManager.php b/src/Illuminate/Database/DatabaseManager.php
+index 89f644cb92..64482d3b0d 100755
+--- a/src/Illuminate/Database/DatabaseManager.php
++++ b/src/Illuminate/Database/DatabaseManager.php
+@@ -134,6 +134,8 @@ public function connectUsing(string $name, array $config, bool $force = false)
+             throw new RuntimeException("Cannot establish connection [$name] because another connection with that name already exists.");
+         }
+ 
++        $this->app['config']['database.connections.'.$name] = $config;
++
+         $connection = $this->configure(
+             $this->factory->make($config, $name), null
+         );
+2026-02-08 18:07:07,264 - INFO - Eval script for laravel__framework-53914 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/laravel__framework-53914/eval.sh; copying to container...
+2026-02-08 18:07:11,358 - INFO - Test runtime: 4.05 seconds
+2026-02-08 18:07:11,358 - INFO - Test output for laravel__framework-53914 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/laravel__framework-53914/test_output.txt
+2026-02-08 18:07:11,403 - INFO - Git diff after:
+diff --git a/composer.json b/composer.json
+index b559583738..127c8cbff1 100644
+--- a/composer.json
++++ b/composer.json
+@@ -40,6 +40,7 @@
+         "monolog/monolog": "^3.0",
+         "nesbot/carbon": "^2.72.2|^3.4",
+         "nunomaduro/termwind": "^2.0",
++        "orchestra/testbench-core": "^10.2",
+         "psr/container": "^1.1.1|^2.0.1",
+         "psr/log": "^1.0|^2.0|^3.0",
+         "psr/simple-cache": "^1.0|^2.0|^3.0",
+@@ -110,7 +111,6 @@
+         "league/flysystem-read-only": "^3.25.1",
+         "league/flysystem-sftp-v3": "^3.25.1",
+         "mockery/mockery": "^1.6.10",
+-        "orchestra/testbench-core": "^9.6",
+         "pda/pheanstalk": "^5.0.6",
+         "php-http/discovery": "^1.15",
+         "phpstan/phpstan": "^1.11.5",
+diff --git a/src/Illuminate/Database/DatabaseManager.php b/src/Illuminate/Database/DatabaseManager.php
+index 89f644cb92..64482d3b0d 100755
+--- a/src/Illuminate/Database/DatabaseManager.php
++++ b/src/Illuminate/Database/DatabaseManager.php
+@@ -134,6 +134,8 @@ public function connectUsing(string $name, array $config, bool $force = false)
+             throw new RuntimeException("Cannot establish connection [$name] because another connection with that name already exists.");
+         }
+ 
++        $this->app['config']['database.connections.'.$name] = $config;
++
+         $connection = $this->configure(
+             $this->factory->make($config, $name), null
+         );
+2026-02-08 18:07:11,403 - INFO - Grading answer for laravel__framework-53914...
+2026-02-08 18:07:11,403 - INFO - report: {'laravel__framework-53914': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['Database Connections > Dynamic connection doesnt fail on reconnect'], 'failure': []}, 'PASS_TO_PASS': {'success': ['Database Connections > Build database connection', 'Database Connections > Establish database connection', 'Database Connections > Throw exception if connection already exists', 'Database Connections > Override existing connection', 'Database Connections > Establishing a connection will dispatch an event', 'Database Connections > Table prefix', 'Database Connections > Dynamic connection with no name doesnt fail on reconnect'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for laravel__framework-53914: resolved: True
+2026-02-08 18:07:11,404 - INFO - Attempting to stop container sweb.eval.laravel__framework-53914.mini-v2-final-gemini-3-pro...
+2026-02-08 18:07:28,958 - INFO - Attempting to remove container sweb.eval.laravel__framework-53914.mini-v2-final-gemini-3-pro...
+2026-02-08 18:07:30,071 - INFO - Container sweb.eval.laravel__framework-53914.mini-v2-final-gemini-3-pro removed.

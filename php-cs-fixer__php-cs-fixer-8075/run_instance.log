@@ -1,0 +1,189 @@
+2026-02-08 18:07:54,594 - INFO - Creating container for php-cs-fixer__php-cs-fixer-8075...
+2026-02-08 18:07:58,271 - INFO - Container for php-cs-fixer__php-cs-fixer-8075 created: 862010be44b8361d589cca817d338638a9f32fb9003eb577a78593df8aa83c77
+2026-02-08 18:08:06,952 - INFO - Container for php-cs-fixer__php-cs-fixer-8075 started: 862010be44b8361d589cca817d338638a9f32fb9003eb577a78593df8aa83c77
+2026-02-08 18:08:06,953 - INFO - Intermediate patch for php-cs-fixer__php-cs-fixer-8075 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/php-cs-fixer__php-cs-fixer-8075/patch.diff, now applying to container...
+2026-02-08 18:08:11,565 - INFO - >>>>> Applied Patch:
+Checking patch src/Fixer/PhpUnit/PhpUnitAttributesFixer.php...
+Applied patch src/Fixer/PhpUnit/PhpUnitAttributesFixer.php cleanly.
+
+2026-02-08 18:08:12,876 - INFO - Git diff before:
+diff --git a/src/Fixer/PhpUnit/PhpUnitAttributesFixer.php b/src/Fixer/PhpUnit/PhpUnitAttributesFixer.php
+index a6246afd7..a2de1e956 100644
+--- a/src/Fixer/PhpUnit/PhpUnitAttributesFixer.php
++++ b/src/Fixer/PhpUnit/PhpUnitAttributesFixer.php
+@@ -213,8 +213,26 @@ private static function isAttributeAlreadyPresent(Tokens $tokens, int $index, ar
+         }
+ 
+         $insertedClassName = '';
+-        foreach (\array_slice($tokensToInsert, 3) as $token) {
+-            if ($token->equals('(') || $token->isGivenKind(CT::T_ATTRIBUTE_CLOSE)) {
++        $insertedArguments = '';
++        $tokensToInsertCount = \count($tokensToInsert);
++
++        for ($i = 3; $i < $tokensToInsertCount; ++$i) {
++            $token = $tokensToInsert[$i];
++            if ($token->isGivenKind(CT::T_ATTRIBUTE_CLOSE)) {
++                break;
++            }
++            if ($token->equals('(')) {
++                $insertedArguments .= $token->getContent();
++                for (++$i; $i < $tokensToInsertCount; ++$i) {
++                    $token = $tokensToInsert[$i];
++                    if ($token->isGivenKind(CT::T_ATTRIBUTE_CLOSE)) {
++                        break;
++                    }
++                    if ($token->isWhitespace()) {
++                        continue;
++                    }
++                    $insertedArguments .= $token->getContent();
++                }
+                 break;
+             }
+             $insertedClassName .= $token->getContent();
+@@ -239,7 +257,50 @@ private static function isAttributeAlreadyPresent(Tokens $tokens, int $index, ar
+                         $attribute['start']],
+                 ), '\\');
+ 
+-                if ($insertedClassName === $className) {
++                if ($insertedClassName !== $className) {
++                    continue;
++                }
++
++                static $repeatableAttributes = [
++                    'PHPUnit\Framework\Attributes\CoversClass',
++                    'PHPUnit\Framework\Attributes\CoversFunction',
++                    'PHPUnit\Framework\Attributes\DataProvider',
++                    'PHPUnit\Framework\Attributes\Depends',
++                    'PHPUnit\Framework\Attributes\DependsExternal',
++                    'PHPUnit\Framework\Attributes\Group',
++                    'PHPUnit\Framework\Attributes\RequiresFunction',
++                    'PHPUnit\Framework\Attributes\RequiresMethod',
++                    'PHPUnit\Framework\Attributes\RequiresPhpExtension',
++                    'PHPUnit\Framework\Attributes\RequiresSetting',
++                    'PHPUnit\Framework\Attributes\TestWith',
++                    'PHPUnit\Framework\Attributes\TestWithJson',
++                    'PHPUnit\Framework\Attributes\Ticket',
++                    'PHPUnit\Framework\Attributes\UsesClass',
++                    'PHPUnit\Framework\Attributes\UsesFunction',
++                ];
++
++                if (!\in_array($insertedClassName, $repeatableAttributes, true)) {
++                    return true;
++                }
++
++                $existingArguments = '';
++                $startTokenIndex = -1;
++                for ($i = $attribute['start']; $i <= $attribute['end']; ++$i) {
++                    if ($tokens[$i]->equals('(')) {
++                        $startTokenIndex = $i;
++                        break;
++                    }
++                }
++
++                if (-1 !== $startTokenIndex) {
++                    for ($i = $startTokenIndex; $i <= $attribute['end']; ++$i) {
++                        if (!$tokens[$i]->isWhitespace()) {
++                            $existingArguments .= $tokens[$i]->getContent();
++                        }
++                    }
++                }
++
++                if ($insertedArguments === $existingArguments) {
+                     return true;
+                 }
+             }
+2026-02-08 18:08:12,876 - INFO - Eval script for php-cs-fixer__php-cs-fixer-8075 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/php-cs-fixer__php-cs-fixer-8075/eval.sh; copying to container...
+2026-02-08 18:08:24,851 - INFO - Test runtime: 11.93 seconds
+2026-02-08 18:08:24,851 - INFO - Test output for php-cs-fixer__php-cs-fixer-8075 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/php-cs-fixer__php-cs-fixer-8075/test_output.txt
+2026-02-08 18:08:24,898 - INFO - Git diff after:
+diff --git a/src/Fixer/PhpUnit/PhpUnitAttributesFixer.php b/src/Fixer/PhpUnit/PhpUnitAttributesFixer.php
+index a6246afd7..a2de1e956 100644
+--- a/src/Fixer/PhpUnit/PhpUnitAttributesFixer.php
++++ b/src/Fixer/PhpUnit/PhpUnitAttributesFixer.php
+@@ -213,8 +213,26 @@ private static function isAttributeAlreadyPresent(Tokens $tokens, int $index, ar
+         }
+ 
+         $insertedClassName = '';
+-        foreach (\array_slice($tokensToInsert, 3) as $token) {
+-            if ($token->equals('(') || $token->isGivenKind(CT::T_ATTRIBUTE_CLOSE)) {
++        $insertedArguments = '';
++        $tokensToInsertCount = \count($tokensToInsert);
++
++        for ($i = 3; $i < $tokensToInsertCount; ++$i) {
++            $token = $tokensToInsert[$i];
++            if ($token->isGivenKind(CT::T_ATTRIBUTE_CLOSE)) {
++                break;
++            }
++            if ($token->equals('(')) {
++                $insertedArguments .= $token->getContent();
++                for (++$i; $i < $tokensToInsertCount; ++$i) {
++                    $token = $tokensToInsert[$i];
++                    if ($token->isGivenKind(CT::T_ATTRIBUTE_CLOSE)) {
++                        break;
++                    }
++                    if ($token->isWhitespace()) {
++                        continue;
++                    }
++                    $insertedArguments .= $token->getContent();
++                }
+                 break;
+             }
+             $insertedClassName .= $token->getContent();
+@@ -239,7 +257,50 @@ private static function isAttributeAlreadyPresent(Tokens $tokens, int $index, ar
+                         $attribute['start']],
+                 ), '\\');
+ 
+-                if ($insertedClassName === $className) {
++                if ($insertedClassName !== $className) {
++                    continue;
++                }
++
++                static $repeatableAttributes = [
++                    'PHPUnit\Framework\Attributes\CoversClass',
++                    'PHPUnit\Framework\Attributes\CoversFunction',
++                    'PHPUnit\Framework\Attributes\DataProvider',
++                    'PHPUnit\Framework\Attributes\Depends',
++                    'PHPUnit\Framework\Attributes\DependsExternal',
++                    'PHPUnit\Framework\Attributes\Group',
++                    'PHPUnit\Framework\Attributes\RequiresFunction',
++                    'PHPUnit\Framework\Attributes\RequiresMethod',
++                    'PHPUnit\Framework\Attributes\RequiresPhpExtension',
++                    'PHPUnit\Framework\Attributes\RequiresSetting',
++                    'PHPUnit\Framework\Attributes\TestWith',
++                    'PHPUnit\Framework\Attributes\TestWithJson',
++                    'PHPUnit\Framework\Attributes\Ticket',
++                    'PHPUnit\Framework\Attributes\UsesClass',
++                    'PHPUnit\Framework\Attributes\UsesFunction',
++                ];
++
++                if (!\in_array($insertedClassName, $repeatableAttributes, true)) {
++                    return true;
++                }
++
++                $existingArguments = '';
++                $startTokenIndex = -1;
++                for ($i = $attribute['start']; $i <= $attribute['end']; ++$i) {
++                    if ($tokens[$i]->equals('(')) {
++                        $startTokenIndex = $i;
++                        break;
++                    }
++                }
++
++                if (-1 !== $startTokenIndex) {
++                    for ($i = $startTokenIndex; $i <= $attribute['end']; ++$i) {
++                        if (!$tokens[$i]->isWhitespace()) {
++                            $existingArguments .= $tokens[$i]->getContent();
++                        }
++                    }
++                }
++
++                if ($insertedArguments === $existingArguments) {
+                     return true;
+                 }
+             }
+2026-02-08 18:08:24,898 - INFO - Grading answer for php-cs-fixer__php-cs-fixer-8075...
+2026-02-08 18:08:24,898 - INFO - report: {'php-cs-fixer__php-cs-fixer-8075': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['Php Unit Attributes Fixer > Fix with data set "handle multiple annotations of the same name"'], 'failure': []}, 'PASS_TO_PASS': {'success': ['Php Unit Attributes Fixer > Not defining constructor', 'Php Unit Attributes Fixer > Is risky', 'Php Unit Attributes Fixer > Fixer definitions', 'Php Unit Attributes Fixer > Fixers are final', 'Php Unit Attributes Fixer > Deprecated fixers have correct summary', 'Php Unit Attributes Fixer > Deprecated fixers do not have deprecated successor', 'Php Unit Attributes Fixer > Fixer use insert slices when only insertions are performed', 'Php Unit Attributes Fixer > Fixer configuration definitions', 'Php Unit Attributes Fixer > Proper method naming', 'Php Unit Attributes Fixer > Fix with data set "do not fix with wrong values"', 'Php Unit Attributes Fixer > Fix with data set "do not fix with wrong casing"', 'Php Unit Attributes Fixer > Fix with data set "do not fix when not supported by attributes"', 'Php Unit Attributes Fixer > Fix with data set "do not fix when there is already attribute of related class"', 'Php Unit Attributes Fixer > Fix with data set "do not duplicate attribute when used without leading slash"', 'Php Unit Attributes Fixer > Fix with data set "do not duplicate attribute when used with import"', 'Php Unit Attributes Fixer > Fix with data set "do not duplicate attribute when used with partial import"', 'Php Unit Attributes Fixer > Fix with data set "do not duplicate attribute when used with alias"', 'Php Unit Attributes Fixer > Fix with data set "do not duplicate attribute when used with partial alias"', 'Php Unit Attributes Fixer > Fix with data set "fix multiple annotations"', 'Php Unit Attributes Fixer > Fix with data set "fix with multiple spaces"', 'Php Unit Attributes Fixer > Fix with data set "fix with > in operator"', 'Php Unit Attributes Fixer > Fix with data set "fix with trailing spaces"', 'Php Unit Attributes Fixer > Fix with data set "fix with non-alphanumeric characters"', 'Php Unit Attributes Fixer > Fix with data set "handle After"', 'Php Unit Attributes Fixer > Fix with data set "handle AfterClass"', 'Php Unit Attributes Fixer > Fix with data set "handle BackupGlobals enabled"', 'Php Unit Attributes Fixer > Fix with data set "handle BackupGlobals disabled"', 'Php Unit Attributes Fixer > Fix with data set "handle BackupGlobals no"', 'Php Unit Attributes Fixer > Fix with data set "handle BackupStaticProperties enabled"', 'Php Unit Attributes Fixer > Fix with data set "handle BackupStaticProperties disabled"', 'Php Unit Attributes Fixer > Fix with data set "handle Before"', 'Php Unit Attributes Fixer > Fix with data set "handle BeforeClass"', 'Php Unit Attributes Fixer > Fix with data set "handle CoversClass"', 'Php Unit Attributes Fixer > Fix with data set "handle CoversFunction"', 'Php Unit Attributes Fixer > Fix with data set "handle CoversNothing"', 'Php Unit Attributes Fixer > Fix with data set "handle DataProvider"', 'Php Unit Attributes Fixer > Fix with data set "handle DataProviderExternal"', 'Php Unit Attributes Fixer > Fix with data set "handle Depends"', 'Php Unit Attributes Fixer > Fix with data set "handle DependsExternal"', 'Php Unit Attributes Fixer > Fix with data set "handle DependsExternalUsingDeepClone"', 'Php Unit Attributes Fixer > Fix with data set "handle DependsExternalUsingShallowClone"', 'Php Unit Attributes Fixer > Fix with data set "handle DependsOnClass"', 'Php Unit Attributes Fixer > Fix with data set "handle DependsOnClassUsingDeepClone"', 'Php Unit Attributes Fixer > Fix with data set "handle DependsOnClassUsingShallowClone"', 'Php Unit Attributes Fixer > Fix with data set "handle DependsUsingDeepClone"', 'Php Unit Attributes Fixer > Fix with data set "handle DependsUsingShallowClone"', 'Php Unit Attributes Fixer > Fix with data set "handle DoesNotPerformAssertions"', 'Php Unit Attributes Fixer > Fix with data set "handle Group"', 'Php Unit Attributes Fixer > Fix with data set "handle Large"', 'Php Unit Attributes Fixer > Fix with data set "handle Medium"', 'Php Unit Attributes Fixer > Fix with data set "handle PostCondition"', 'Php Unit Attributes Fixer > Fix with data set "handle PreCondition"', 'Php Unit Attributes Fixer > Fix with data set "handle PreserveGlobalState enabled"', 'Php Unit Attributes Fixer > Fix with data set "handle PreserveGlobalState disabled"', 'Php Unit Attributes Fixer > Fix with data set "handle RequiresFunction"', 'Php Unit Attributes Fixer > Fix with data set "handle RequiresMethod"', 'Php Unit Attributes Fixer > Fix with data set "handle RequiresOperatingSystem"', 'Php Unit Attributes Fixer > Fix with data set "handle RequiresOperatingSystemFamily"', 'Php Unit Attributes Fixer > Fix with data set "handle RequiresPhp"', 'Php Unit Attributes Fixer > Fix with data set "handle RequiresPhpExtension"', 'Php Unit Attributes Fixer > Fix with data set "handle RequiresPhpunit"', 'Php Unit Attributes Fixer > Fix with data set "handle RequiresSetting"', 'Php Unit Attributes Fixer > Fix with data set "handle RunInSeparateProcess"', 'Php Unit Attributes Fixer > Fix with data set "handle RunTestsInSeparateProcesses"', 'Php Unit Attributes Fixer > Fix with data set "handle Small"', 'Php Unit Attributes Fixer > Fix with data set "handle Test"', 'Php Unit Attributes Fixer > Fix with data set "handle TestDox"', 'Php Unit Attributes Fixer > Fix with data set "handle Ticket"', 'Php Unit Attributes Fixer > Fix with data set "handle UsesClass"', 'Php Unit Attributes Fixer > Fix with data set "handle UsesFunction"', 'Php Unit Attributes Fixer > Fix with data set "handle TestWith"'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for php-cs-fixer__php-cs-fixer-8075: resolved: True
+2026-02-08 18:08:24,898 - INFO - Attempting to stop container sweb.eval.php-cs-fixer__php-cs-fixer-8075.mini-v2-final-gemini-3-pro...
+2026-02-08 18:08:44,512 - INFO - Attempting to remove container sweb.eval.php-cs-fixer__php-cs-fixer-8075.mini-v2-final-gemini-3-pro...
+2026-02-08 18:08:49,060 - INFO - Container sweb.eval.php-cs-fixer__php-cs-fixer-8075.mini-v2-final-gemini-3-pro removed.

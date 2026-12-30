@@ -1,0 +1,26 @@
+diff --git a/packages/compiler-sfc/src/style/pluginScoped.ts b/packages/compiler-sfc/src/style/pluginScoped.ts
+index 6a588b567..e85c59c23 100644
+--- a/packages/compiler-sfc/src/style/pluginScoped.ts
++++ b/packages/compiler-sfc/src/style/pluginScoped.ts
+@@ -244,6 +244,21 @@ function rewriteSelector(
+       })
+       rule.prepend(hostRule)
+     }
++    const atRules = rule.nodes.filter(node => node.type === 'atrule') as AtRule[]
++    for (const atRule of atRules) {
++      if (/-?keyframes$/.test(atRule.name)) continue
++      const decls = atRule.nodes && atRule.nodes.filter(node => node.type === 'decl')
++      if (!deep && decls && decls.length) {
++        for (const decl of decls) {
++          atRule.removeChild(decl)
++        }
++        const hostRule = new Rule({
++          nodes: decls,
++          selector: '&',
++        })
++        atRule.append(hostRule)
++      }
++    }
+     shouldInject = deep
+   }
+ 

@@ -1,0 +1,159 @@
+2026-02-08 18:19:15,605 - INFO - Creating container for valkey-io__valkey-1842...
+2026-02-08 18:19:24,283 - INFO - Container for valkey-io__valkey-1842 created: 081015bcb97c90d3f4759aed9431bb5b97a18520190868ee4753f5fc56de8c2b
+2026-02-08 18:19:25,636 - INFO - Container for valkey-io__valkey-1842 started: 081015bcb97c90d3f4759aed9431bb5b97a18520190868ee4753f5fc56de8c2b
+2026-02-08 18:19:25,637 - INFO - Intermediate patch for valkey-io__valkey-1842 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/valkey-io__valkey-1842/patch.diff, now applying to container...
+2026-02-08 18:19:26,077 - INFO - >>>>> Applied Patch:
+Checking patch src/acl.c...
+Applied patch src/acl.c cleanly.
+
+2026-02-08 18:19:26,936 - INFO - Git diff before:
+diff --git a/src/acl.c b/src/acl.c
+index d01f2dc93..c4fef064d 100644
+--- a/src/acl.c
++++ b/src/acl.c
+@@ -2226,6 +2226,37 @@ static int ACLLoadConfiguredUsers(void) {
+  * At the end of the process, if no errors were found in the whole file then
+  * NULL is returned. Otherwise an SDS string describing in a single line
+  * a description of all the issues found is returned. */
++
++/* Helper function to update client's user reference after ACL reload */
++static void ACLUpdateUserForClient(client *c, rax *user_channels) {
++    /* Some clients (like the primary client) may not have a user associated
++     * with them. In this case we just skip the update. */
++    if (c->user == NULL) return;
++
++    user *original = c->user;
++    list *channels = NULL;
++    user *new_user = ACLGetUserByName(c->user->name, sdslen(c->user->name));
++
++    if (new_user && user_channels) {
++        void *existing_channels;
++        if (raxFind(user_channels, (unsigned char *)(new_user->name), sdslen(new_user->name),
++                    &existing_channels)) {
++            channels = (list *)existing_channels;
++        } else {
++            channels = getUpcomingChannelList(new_user, original);
++            raxInsert(user_channels, (unsigned char *)(new_user->name), sdslen(new_user->name), channels, NULL);
++        }
++    }
++
++    if (!new_user || (channels && ACLShouldKillPubsubClient(c, channels))) {
++        if (server.primary && c == server.primary) server.primary = NULL;
++        if (server.cached_primary && c == server.cached_primary) server.cached_primary = NULL;
++        freeClient(c);
++        return;
++    }
++    c->user = new_user;
++}
++
+ static sds ACLLoadFromFile(const char *filename) {
+     FILE *fp;
+     char buf[1024];
+@@ -2377,24 +2408,10 @@ static sds ACLLoadFromFile(const char *filename) {
+         listRewind(server.clients, &li);
+         while ((ln = listNext(&li)) != NULL) {
+             client *c = listNodeValue(ln);
+-            user *original = c->user;
+-            list *channels = NULL;
+-            user *new_user = ACLGetUserByName(c->user->name, sdslen(c->user->name));
+-            if (new_user && user_channels) {
+-                if (!raxFind(user_channels, (unsigned char *)(new_user->name), sdslen(new_user->name),
+-                             (void **)&channels)) {
+-                    channels = getUpcomingChannelList(new_user, original);
+-                    raxInsert(user_channels, (unsigned char *)(new_user->name), sdslen(new_user->name), channels, NULL);
+-                }
+-            }
+-            /* When the new channel list is NULL, it means the new user's channel list is a superset of the old user's
+-             * list. */
+-            if (!new_user || (channels && ACLShouldKillPubsubClient(c, channels))) {
+-                freeClient(c);
+-                continue;
+-            }
+-            c->user = new_user;
++            ACLUpdateUserForClient(c, user_channels);
+         }
++        if (server.primary) ACLUpdateUserForClient(server.primary, user_channels);
++        if (server.cached_primary) ACLUpdateUserForClient(server.cached_primary, user_channels);
+ 
+         if (user_channels) raxFreeWithCallback(user_channels, listReleaseVoid);
+         raxFreeWithCallback(old_users, ACLFreeUserVoid);
+2026-02-08 18:19:26,937 - INFO - Eval script for valkey-io__valkey-1842 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/valkey-io__valkey-1842/eval.sh; copying to container...
+2026-02-08 18:21:59,778 - INFO - Test runtime: 152.79 seconds
+2026-02-08 18:21:59,778 - INFO - Test output for valkey-io__valkey-1842 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/valkey-io__valkey-1842/test_output.txt
+2026-02-08 18:21:59,825 - INFO - Git diff after:
+diff --git a/src/acl.c b/src/acl.c
+index d01f2dc93..c4fef064d 100644
+--- a/src/acl.c
++++ b/src/acl.c
+@@ -2226,6 +2226,37 @@ static int ACLLoadConfiguredUsers(void) {
+  * At the end of the process, if no errors were found in the whole file then
+  * NULL is returned. Otherwise an SDS string describing in a single line
+  * a description of all the issues found is returned. */
++
++/* Helper function to update client's user reference after ACL reload */
++static void ACLUpdateUserForClient(client *c, rax *user_channels) {
++    /* Some clients (like the primary client) may not have a user associated
++     * with them. In this case we just skip the update. */
++    if (c->user == NULL) return;
++
++    user *original = c->user;
++    list *channels = NULL;
++    user *new_user = ACLGetUserByName(c->user->name, sdslen(c->user->name));
++
++    if (new_user && user_channels) {
++        void *existing_channels;
++        if (raxFind(user_channels, (unsigned char *)(new_user->name), sdslen(new_user->name),
++                    &existing_channels)) {
++            channels = (list *)existing_channels;
++        } else {
++            channels = getUpcomingChannelList(new_user, original);
++            raxInsert(user_channels, (unsigned char *)(new_user->name), sdslen(new_user->name), channels, NULL);
++        }
++    }
++
++    if (!new_user || (channels && ACLShouldKillPubsubClient(c, channels))) {
++        if (server.primary && c == server.primary) server.primary = NULL;
++        if (server.cached_primary && c == server.cached_primary) server.cached_primary = NULL;
++        freeClient(c);
++        return;
++    }
++    c->user = new_user;
++}
++
+ static sds ACLLoadFromFile(const char *filename) {
+     FILE *fp;
+     char buf[1024];
+@@ -2377,24 +2408,10 @@ static sds ACLLoadFromFile(const char *filename) {
+         listRewind(server.clients, &li);
+         while ((ln = listNext(&li)) != NULL) {
+             client *c = listNodeValue(ln);
+-            user *original = c->user;
+-            list *channels = NULL;
+-            user *new_user = ACLGetUserByName(c->user->name, sdslen(c->user->name));
+-            if (new_user && user_channels) {
+-                if (!raxFind(user_channels, (unsigned char *)(new_user->name), sdslen(new_user->name),
+-                             (void **)&channels)) {
+-                    channels = getUpcomingChannelList(new_user, original);
+-                    raxInsert(user_channels, (unsigned char *)(new_user->name), sdslen(new_user->name), channels, NULL);
+-                }
+-            }
+-            /* When the new channel list is NULL, it means the new user's channel list is a superset of the old user's
+-             * list. */
+-            if (!new_user || (channels && ACLShouldKillPubsubClient(c, channels))) {
+-                freeClient(c);
+-                continue;
+-            }
+-            c->user = new_user;
++            ACLUpdateUserForClient(c, user_channels);
+         }
++        if (server.primary) ACLUpdateUserForClient(server.primary, user_channels);
++        if (server.cached_primary) ACLUpdateUserForClient(server.cached_primary, user_channels);
+ 
+         if (user_channels) raxFreeWithCallback(user_channels, listReleaseVoid);
+         raxFreeWithCallback(old_users, ACLFreeUserVoid);
+2026-02-08 18:21:59,825 - INFO - Grading answer for valkey-io__valkey-1842...
+2026-02-08 18:21:59,826 - INFO - report: {'valkey-io__valkey-1842': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['Test ACL LOAD works on replica'], 'failure': []}, 'PASS_TO_PASS': {'success': ['ACL LOAD only disconnects affected clients', 'ACL LOAD disconnects clients of deleted users', 'Test ACL LOAD works on primary'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for valkey-io__valkey-1842: resolved: True
+2026-02-08 18:21:59,826 - INFO - Attempting to stop container sweb.eval.valkey-io__valkey-1842.mini-v2-final-gemini-3-pro...
+2026-02-08 18:22:15,523 - INFO - Attempting to remove container sweb.eval.valkey-io__valkey-1842.mini-v2-final-gemini-3-pro...
+2026-02-08 18:22:15,785 - INFO - Container sweb.eval.valkey-io__valkey-1842.mini-v2-final-gemini-3-pro removed.

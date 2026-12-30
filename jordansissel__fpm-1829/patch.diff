@@ -1,0 +1,14 @@
+diff --git a/lib/fpm/package/deb.rb b/lib/fpm/package/deb.rb
+index 93d9e4d..2eff481 100644
+--- a/lib/fpm/package/deb.rb
++++ b/lib/fpm/package/deb.rb
+@@ -793,6 +793,9 @@ class FPM::Package::Deb < FPM::Package
+       logger.warn("Replacing 'provides' entry #{provides} with syntax 'name (= version)'")
+       provides = "#{m[1]} (= #{m[2]})"
+     end
++    if provides =~ /\(\s*[^=\s]/
++      raise FPM::Package::InvalidArgument, "Debian Provides only allow specific versions, not inequalities. You used: #{provides}"
++    end
+     return provides.rstrip
+   end
+ 

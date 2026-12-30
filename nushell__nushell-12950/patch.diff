@@ -1,0 +1,17 @@
+diff --git a/crates/nu-command/src/system/run_external.rs b/crates/nu-command/src/system/run_external.rs
+index 15bf6ebfd..455d8ecbd 100644
+--- a/crates/nu-command/src/system/run_external.rs
++++ b/crates/nu-command/src/system/run_external.rs
+@@ -314,7 +314,11 @@ fn expand_glob(arg: &str, cwd: &Path, span: Span) -> Result<Vec<String>, ShellEr
+         // Strip PWD from the resulting paths if possible.
+         let path_stripped = path.strip_prefix(cwd).unwrap_or(&path);
+         let path_string = path_stripped.to_string_lossy().to_string();
+-        result.push(path_string);
++        if path_string.is_empty() {
++            result.push(".".to_string());
++        } else {
++            result.push(path_string);
++        }
+     }
+ 
+     if result.is_empty() {

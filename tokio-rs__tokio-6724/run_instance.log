@@ -1,0 +1,59 @@
+2026-02-08 18:18:07,737 - INFO - Creating container for tokio-rs__tokio-6724...
+2026-02-08 18:18:19,985 - INFO - Container for tokio-rs__tokio-6724 created: 03a6f2699b9cfc7653078e07cafa8d48d58d5a11b6668768c1243e93a1c12a89
+2026-02-08 18:18:23,634 - INFO - Container for tokio-rs__tokio-6724 started: 03a6f2699b9cfc7653078e07cafa8d48d58d5a11b6668768c1243e93a1c12a89
+2026-02-08 18:18:23,634 - INFO - Intermediate patch for tokio-rs__tokio-6724 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/tokio-rs__tokio-6724/patch.diff, now applying to container...
+2026-02-08 18:18:25,084 - INFO - >>>>> Applied Patch:
+Checking patch tokio/src/io/util/write_all_buf.rs...
+Applied patch tokio/src/io/util/write_all_buf.rs cleanly.
+
+2026-02-08 18:18:25,255 - INFO - Git diff before:
+diff --git a/tokio/src/io/util/write_all_buf.rs b/tokio/src/io/util/write_all_buf.rs
+index 05af7fe9..5f9799d7 100644
+--- a/tokio/src/io/util/write_all_buf.rs
++++ b/tokio/src/io/util/write_all_buf.rs
+@@ -44,7 +44,14 @@ where
+     fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
+         let me = self.project();
+         while me.buf.has_remaining() {
+-            let n = ready!(Pin::new(&mut *me.writer).poll_write(cx, me.buf.chunk())?);
++            let n = if me.writer.is_write_vectored() {
++                let mut slices = [io::IoSlice::new(&[]); 64];
++                let cnt = me.buf.chunks_vectored(&mut slices);
++                ready!(Pin::new(&mut *me.writer).poll_write_vectored(cx, &slices[..cnt])?)
++            } else {
++                ready!(Pin::new(&mut *me.writer).poll_write(cx, me.buf.chunk())?)
++            };
++
+             me.buf.advance(n);
+             if n == 0 {
+                 return Poll::Ready(Err(io::ErrorKind::WriteZero.into()));
+2026-02-08 18:18:25,255 - INFO - Eval script for tokio-rs__tokio-6724 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/tokio-rs__tokio-6724/eval.sh; copying to container...
+2026-02-08 18:20:06,933 - INFO - Test runtime: 101.64 seconds
+2026-02-08 18:20:06,933 - INFO - Test output for tokio-rs__tokio-6724 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/tokio-rs__tokio-6724/test_output.txt
+2026-02-08 18:20:06,976 - INFO - Git diff after:
+diff --git a/tokio/src/io/util/write_all_buf.rs b/tokio/src/io/util/write_all_buf.rs
+index 05af7fe9..5f9799d7 100644
+--- a/tokio/src/io/util/write_all_buf.rs
++++ b/tokio/src/io/util/write_all_buf.rs
+@@ -44,7 +44,14 @@ where
+     fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
+         let me = self.project();
+         while me.buf.has_remaining() {
+-            let n = ready!(Pin::new(&mut *me.writer).poll_write(cx, me.buf.chunk())?);
++            let n = if me.writer.is_write_vectored() {
++                let mut slices = [io::IoSlice::new(&[]); 64];
++                let cnt = me.buf.chunks_vectored(&mut slices);
++                ready!(Pin::new(&mut *me.writer).poll_write_vectored(cx, &slices[..cnt])?)
++            } else {
++                ready!(Pin::new(&mut *me.writer).poll_write(cx, me.buf.chunk())?)
++            };
++
+             me.buf.advance(n);
+             if n == 0 {
+                 return Poll::Ready(Err(io::ErrorKind::WriteZero.into()));
+2026-02-08 18:20:06,976 - INFO - Grading answer for tokio-rs__tokio-6724...
+2026-02-08 18:20:06,976 - INFO - report: {'tokio-rs__tokio-6724': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['write_all_buf_vectored'], 'failure': []}, 'PASS_TO_PASS': {'success': ['write_all_buf', 'write_buf_err'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for tokio-rs__tokio-6724: resolved: True
+2026-02-08 18:20:06,976 - INFO - Attempting to stop container sweb.eval.tokio-rs__tokio-6724.mini-v2-final-gemini-3-pro...
+2026-02-08 18:20:24,983 - INFO - Attempting to remove container sweb.eval.tokio-rs__tokio-6724.mini-v2-final-gemini-3-pro...
+2026-02-08 18:20:28,127 - INFO - Container sweb.eval.tokio-rs__tokio-6724.mini-v2-final-gemini-3-pro removed.

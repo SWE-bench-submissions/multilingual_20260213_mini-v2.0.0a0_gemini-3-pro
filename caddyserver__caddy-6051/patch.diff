@@ -1,0 +1,16 @@
+diff --git a/caddyconfig/caddyfile/lexer.go b/caddyconfig/caddyfile/lexer.go
+index bfd6c0f5..9dc441af 100644
+--- a/caddyconfig/caddyfile/lexer.go
++++ b/caddyconfig/caddyfile/lexer.go
+@@ -318,6 +318,11 @@ func (l *lexer) finalizeHeredoc(val []rune, marker string) ([]rune, error) {
+ 
+ 		// if the padding doesn't match exactly at the start then we can't safely strip
+ 		if index != 0 {
++			// check if the line is blank (only whitespace), in which case we can just skip it
++			if strings.TrimSpace(lineText) == "" {
++				out += "\n"
++				continue
++			}
+ 			return nil, fmt.Errorf("mismatched leading whitespace in heredoc <<%s on line #%d [%s], expected whitespace [%s] to match the closing marker", marker, l.line+lineNum+1, lineText, paddingToStrip)
+ 		}
+ 

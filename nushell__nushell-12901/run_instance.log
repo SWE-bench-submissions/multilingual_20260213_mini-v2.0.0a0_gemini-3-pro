@@ -1,0 +1,67 @@
+2026-02-08 18:07:19,542 - INFO - Creating container for nushell__nushell-12901...
+2026-02-08 18:07:23,017 - INFO - Container for nushell__nushell-12901 created: 96eb5e9937cb9e683866953d0e843d9ee5c7a15d8f430d7a79f16f5f4ffc8818
+2026-02-08 18:07:26,007 - INFO - Container for nushell__nushell-12901 started: 96eb5e9937cb9e683866953d0e843d9ee5c7a15d8f430d7a79f16f5f4ffc8818
+2026-02-08 18:07:26,007 - INFO - Intermediate patch for nushell__nushell-12901 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/nushell__nushell-12901/patch.diff, now applying to container...
+2026-02-08 18:07:27,923 - INFO - >>>>> Applied Patch:
+Checking patch crates/nu-command/src/system/exec.rs...
+Checking patch crates/nu-command/src/system/run_external.rs...
+Applied patch crates/nu-command/src/system/exec.rs cleanly.
+Applied patch crates/nu-command/src/system/run_external.rs cleanly.
+
+2026-02-08 18:07:28,338 - INFO - Git diff before:
+diff --git a/crates/nu-command/src/system/exec.rs b/crates/nu-command/src/system/exec.rs
+index 21c98f121..58417455c 100644
+--- a/crates/nu-command/src/system/exec.rs
++++ b/crates/nu-command/src/system/exec.rs
+@@ -67,6 +67,7 @@ fn exec(
+     let cwd = current_dir(engine_state, stack)?;
+     let mut command = external_command.spawn_simple_command(&cwd.to_string_lossy())?;
+     command.current_dir(cwd);
++    command.env_clear();
+     command.envs(external_command.env_vars);
+ 
+     // this either replaces our process and should not return,
+diff --git a/crates/nu-command/src/system/run_external.rs b/crates/nu-command/src/system/run_external.rs
+index 2941d80de..d28758f25 100644
+--- a/crates/nu-command/src/system/run_external.rs
++++ b/crates/nu-command/src/system/run_external.rs
+@@ -491,6 +491,7 @@ impl ExternalCommand {
+                 inner:Vec::new(),
+             });
+         };
++        process.env_clear();
+ 
+         process.envs(&self.env_vars);
+2026-02-08 18:07:28,338 - INFO - Eval script for nushell__nushell-12901 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/nushell__nushell-12901/eval.sh; copying to container...
+2026-02-08 18:09:15,616 - INFO - Test runtime: 106.90 seconds
+2026-02-08 18:09:15,616 - INFO - Test output for nushell__nushell-12901 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/nushell__nushell-12901/test_output.txt
+2026-02-08 18:09:15,668 - INFO - Git diff after:
+diff --git a/crates/nu-command/src/system/exec.rs b/crates/nu-command/src/system/exec.rs
+index 21c98f121..58417455c 100644
+--- a/crates/nu-command/src/system/exec.rs
++++ b/crates/nu-command/src/system/exec.rs
+@@ -67,6 +67,7 @@ fn exec(
+     let cwd = current_dir(engine_state, stack)?;
+     let mut command = external_command.spawn_simple_command(&cwd.to_string_lossy())?;
+     command.current_dir(cwd);
++    command.env_clear();
+     command.envs(external_command.env_vars);
+ 
+     // this either replaces our process and should not return,
+diff --git a/crates/nu-command/src/system/run_external.rs b/crates/nu-command/src/system/run_external.rs
+index 2941d80de..d28758f25 100644
+--- a/crates/nu-command/src/system/run_external.rs
++++ b/crates/nu-command/src/system/run_external.rs
+@@ -491,6 +491,7 @@ impl ExternalCommand {
+                 inner:Vec::new(),
+             });
+         };
++        process.env_clear();
+ 
+         process.envs(&self.env_vars);
+2026-02-08 18:09:15,668 - INFO - Grading answer for nushell__nushell-12901...
+2026-02-08 18:09:15,668 - INFO - report: {'nushell__nushell-12901': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['shell::environment::env::hides_environment_from_child'], 'failure': []}, 'PASS_TO_PASS': {'success': ['shell::environment::env::env_shorthand', 'shell::environment::env::env_assignment_with_if', 'shell::environment::env::env_assignment', 'shell::environment::env::env_shorthand_multi_first_with_comma_colons_equals', 'shell::environment::env::env_shorthand_with_comma_colons_equals', 'shell::environment::env::env_shorthand_multi_second_with_comma_colons_equals', 'shell::environment::env::env_assignment_with_match', 'shell::environment::env::env_shorthand_multi', 'shell::environment::env::env_shorthand_with_interpolation', 'shell::environment::env::env_shorthand_with_comma_equals', 'shell::environment::env::env_shorthand_with_equals', 'shell::environment::env::env_var_not_var', 'shell::environment::env::env_var_case_insensitive', 'shell::environment::env::load_env_file_pwd_env_var_fails', 'shell::environment::env::load_env_pwd_env_var_fails', 'shell::environment::env::mutate_env_file_pwd_env_var_fails', 'shell::environment::env::passes_with_env_env_var_to_external_process', 'shell::environment::env::has_file_loc', 'shell::environment::env::has_file_pwd', 'shell::environment::env::hides_env_in_block'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for nushell__nushell-12901: resolved: True
+2026-02-08 18:09:15,668 - INFO - Attempting to stop container sweb.eval.nushell__nushell-12901.mini-v2-final-gemini-3-pro...
+2026-02-08 18:09:39,951 - INFO - Attempting to remove container sweb.eval.nushell__nushell-12901.mini-v2-final-gemini-3-pro...
+2026-02-08 18:09:42,425 - INFO - Container sweb.eval.nushell__nushell-12901.mini-v2-final-gemini-3-pro removed.

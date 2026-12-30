@@ -1,0 +1,541 @@
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git checkout 0aaef0fd1bb1b9729543dc40168adfb829eb75a4 gson/src/test/java/com/google/gson/stream/JsonWriterTest.java
+Updated 0 paths from 0a58bd6e
++ git apply --verbose --reject -
+Checking patch gson/src/test/java/com/google/gson/stream/JsonWriterTest.java...
+Applied patch gson/src/test/java/com/google/gson/stream/JsonWriterTest.java cleanly.
++ echo '>>>>> Start Test Output'
++ mvnd test -B -T 1C -pl gson -Dtest=com.google.gson.stream.JsonWriterTest#testNonFiniteDoublesWhenLenient
+>>>>> Start Test Output
+Feb 08, 2026 6:01:07 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[main] WARNING org.jline - Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[INFO] Processing build on daemon e30b6cb4
+[INFO] Scanning for projects...
+[WARNING] 
+[INFO] BuildTimeEventSpy is registered.
+[INFO] 
+[INFO] Using the SmartBuilder implementation with a thread count of 32
+[INFO] 
+[INFO] ---------------------< com.google.code.gson:gson >----------------------
+[INFO] Building Gson 2.8.2-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] Some problems were encountered while building the effective model for com.google.code.gson:gson:jar:2.8.2-SNAPSHOT
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-jar-plugin is missing. @ line 46, column 15
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] --- enforcer:1.0:enforce (enforce-maven) @ gson ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ gson ---
+[INFO] skip non existing resourceDirectory /testbed/gson/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.0:compile (default-compile) @ gson ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 67 source files to /testbed/gson/target/classes
+Exception in thread "main" org.mvndaemon.mvnd.common.DaemonException$StaleAddressException: Could not receive a message from the daemon.
+Daemon id: e30b6cb4
+  log file: /root/.m2/mvnd/registry/1.0.2/daemon-e30b6cb4.log
+----- Last  200 lines from daemon log file - /root/.m2/mvnd/registry/1.0.2/daemon-e30b6cb4.log -----
+18:02:05.578 I Dispatch message: KeepAlive
+18:02:05.678 I Dispatch message: KeepAlive
+18:02:05.778 I Dispatch message: KeepAlive
+18:02:05.879 I Dispatch message: KeepAlive
+18:02:05.979 I Dispatch message: KeepAlive
+18:02:06.079 I Dispatch message: KeepAlive
+18:02:06.179 I Dispatch message: KeepAlive
+18:02:06.279 I Dispatch message: KeepAlive
+18:02:06.379 I Dispatch message: KeepAlive
+18:02:06.480 I Dispatch message: KeepAlive
+18:02:06.580 I Dispatch message: KeepAlive
+18:02:06.680 I Dispatch message: KeepAlive
+18:02:06.780 I Dispatch message: KeepAlive
+18:02:06.880 I Dispatch message: KeepAlive
+18:02:06.981 I Dispatch message: KeepAlive
+18:02:07.081 I Dispatch message: KeepAlive
+18:02:07.181 I Dispatch message: KeepAlive
+18:02:07.281 I Dispatch message: KeepAlive
+18:02:07.381 I Dispatch message: KeepAlive
+18:02:07.482 I Dispatch message: KeepAlive
+18:02:07.582 I Dispatch message: KeepAlive
+18:02:07.682 I Dispatch message: KeepAlive
+18:02:07.782 I Dispatch message: KeepAlive
+18:02:07.882 I Dispatch message: KeepAlive
+18:02:07.983 I Dispatch message: KeepAlive
+18:02:08.083 I Dispatch message: KeepAlive
+18:02:08.183 I Dispatch message: KeepAlive
+18:02:08.283 I Dispatch message: KeepAlive
+18:02:08.383 I Dispatch message: KeepAlive
+18:02:08.483 I Dispatch message: KeepAlive
+18:02:08.584 I Dispatch message: KeepAlive
+18:02:08.969 I Dispatch message: KeepAlive
+18:02:09.070 I Dispatch message: KeepAlive
+18:02:09.170 I Dispatch message: KeepAlive
+18:02:09.270 I Dispatch message: KeepAlive
+18:02:09.370 I Dispatch message: KeepAlive
+18:02:09.470 I Dispatch message: KeepAlive
+18:02:09.570 I Dispatch message: KeepAlive
+18:02:10.017 I Dispatch message: KeepAlive
+18:02:10.118 I Dispatch message: KeepAlive
+18:02:10.218 I Dispatch message: KeepAlive
+18:02:10.318 I Dispatch message: KeepAlive
+18:02:10.418 I Dispatch message: KeepAlive
+18:02:10.524 I Dispatch message: KeepAlive
+18:02:10.624 I Dispatch message: KeepAlive
+18:02:10.724 I Dispatch message: KeepAlive
+18:02:10.825 I Dispatch message: KeepAlive
+18:02:10.925 I Dispatch message: KeepAlive
+18:02:11.025 I Dispatch message: KeepAlive
+18:02:11.125 I Dispatch message: KeepAlive
+18:02:11.225 I Dispatch message: KeepAlive
+18:02:11.325 I Dispatch message: KeepAlive
+18:02:11.425 I Dispatch message: KeepAlive
+18:02:11.526 I Dispatch message: KeepAlive
+18:02:11.626 I Dispatch message: KeepAlive
+18:02:11.726 I Dispatch message: KeepAlive
+18:02:11.826 I Dispatch message: KeepAlive
+18:02:11.926 I Dispatch message: KeepAlive
+18:02:12.026 I Dispatch message: KeepAlive
+18:02:12.127 I Dispatch message: KeepAlive
+18:02:12.227 I Dispatch message: KeepAlive
+18:02:12.327 I Dispatch message: KeepAlive
+18:02:12.427 I Dispatch message: KeepAlive
+18:02:12.527 I Dispatch message: KeepAlive
+18:02:12.627 I Dispatch message: KeepAlive
+18:02:12.727 I Dispatch message: KeepAlive
+18:02:12.828 I Dispatch message: KeepAlive
+18:02:12.928 I Dispatch message: KeepAlive
+18:02:13.028 I Dispatch message: KeepAlive
+18:02:13.128 I Dispatch message: KeepAlive
+18:02:13.228 I Dispatch message: KeepAlive
+18:02:13.328 I Dispatch message: KeepAlive
+18:02:13.429 I Dispatch message: KeepAlive
+18:02:13.529 I Dispatch message: KeepAlive
+18:02:13.629 I Dispatch message: KeepAlive
+18:02:13.729 I Dispatch message: KeepAlive
+18:02:13.829 I Dispatch message: KeepAlive
+18:02:13.929 I Dispatch message: KeepAlive
+18:02:14.029 I Dispatch message: KeepAlive
+18:02:14.130 I Dispatch message: KeepAlive
+18:02:14.230 I Dispatch message: KeepAlive
+18:02:14.374 I Dispatch message: KeepAlive
+18:02:14.475 I Dispatch message: KeepAlive
+18:02:14.575 I Dispatch message: KeepAlive
+18:02:14.675 I Dispatch message: KeepAlive
+18:02:14.775 I Dispatch message: KeepAlive
+18:02:14.875 I Dispatch message: KeepAlive
+18:02:14.975 I Dispatch message: KeepAlive
+18:02:15.076 I Dispatch message: KeepAlive
+18:02:15.176 I Dispatch message: KeepAlive
+18:02:15.276 I Dispatch message: KeepAlive
+18:02:15.376 I Dispatch message: KeepAlive
+18:02:15.476 I Dispatch message: KeepAlive
+18:02:15.577 I Dispatch message: KeepAlive
+18:02:15.677 I Dispatch message: KeepAlive
+18:02:15.877 I Dispatch message: KeepAlive
+18:02:15.978 I Dispatch message: KeepAlive
+18:02:16.078 I Dispatch message: KeepAlive
+18:02:16.178 I Dispatch message: KeepAlive
+18:02:16.278 I Dispatch message: KeepAlive
+18:02:16.378 I Dispatch message: KeepAlive
+18:02:16.479 I Dispatch message: KeepAlive
+18:02:16.579 I Dispatch message: KeepAlive
+18:02:16.679 I Dispatch message: KeepAlive
+18:02:16.779 I Dispatch message: KeepAlive
+18:02:16.879 I Dispatch message: KeepAlive
+18:02:16.979 I Dispatch message: KeepAlive
+18:02:17.080 I Dispatch message: KeepAlive
+18:02:17.180 I Dispatch message: KeepAlive
+18:02:17.280 I Dispatch message: KeepAlive
+18:02:17.380 I Dispatch message: KeepAlive
+18:02:17.480 I Dispatch message: KeepAlive
+18:02:17.580 I Dispatch message: KeepAlive
+18:02:17.681 I Dispatch message: KeepAlive
+18:02:17.781 I Dispatch message: KeepAlive
+18:02:17.881 I Dispatch message: KeepAlive
+18:02:17.982 I Dispatch message: KeepAlive
+18:02:18.082 I Dispatch message: KeepAlive
+18:02:18.182 I Dispatch message: KeepAlive
+18:02:18.283 I Dispatch message: KeepAlive
+18:02:18.383 I Dispatch message: KeepAlive
+18:02:18.491 I Dispatch message: KeepAlive
+18:02:18.591 I Dispatch message: KeepAlive
+18:02:18.691 I Dispatch message: KeepAlive
+18:02:18.792 I Dispatch message: KeepAlive
+18:02:18.892 I Dispatch message: KeepAlive
+18:02:18.992 I Dispatch message: KeepAlive
+18:02:19.571 I Dispatch message: KeepAlive
+18:02:19.728 I Dispatch message: KeepAlive
+18:02:19.828 I Dispatch message: KeepAlive
+18:02:19.976 I Dispatch message: KeepAlive
+18:02:20.125 I Dispatch message: KeepAlive
+18:02:20.225 I Dispatch message: KeepAlive
+18:02:20.325 I Dispatch message: KeepAlive
+18:02:20.426 I Dispatch message: KeepAlive
+18:02:20.526 I Dispatch message: KeepAlive
+18:02:20.626 I Dispatch message: KeepAlive
+18:02:20.726 I Dispatch message: KeepAlive
+18:02:20.927 I Dispatch message: KeepAlive
+18:02:21.027 I Dispatch message: KeepAlive
+18:02:21.128 I Dispatch message: KeepAlive
+18:02:21.929 I Dispatch message: KeepAlive
+18:02:22.030 I Dispatch message: KeepAlive
+18:02:22.229 I Dispatch message: KeepAlive
+18:02:22.370 I Dispatch message: KeepAlive
+18:02:22.470 I Dispatch message: KeepAlive
+18:02:22.623 I Dispatch message: KeepAlive
+18:02:22.723 I Dispatch message: KeepAlive
+18:02:22.921 I Dispatch message: KeepAlive
+18:02:23.180 I Dispatch message: KeepAlive
+18:02:23.280 I Dispatch message: KeepAlive
+18:02:23.380 I Dispatch message: KeepAlive
+18:02:24.046 I Dispatch message: KeepAlive
+18:02:24.270 I Dispatch message: KeepAlive
+18:02:24.485 I Dispatch message: KeepAlive
+18:02:24.585 I Dispatch message: KeepAlive
+18:02:24.871 I Dispatch message: KeepAlive
+18:02:25.074 I Dispatch message: KeepAlive
+18:02:25.275 I Dispatch message: KeepAlive
+18:02:25.375 I Dispatch message: KeepAlive
+18:02:25.521 I Dispatch message: KeepAlive
+18:02:25.638 I Dispatch message: KeepAlive
+18:02:25.869 I Dispatch message: KeepAlive
+18:02:26.123 I Dispatch message: KeepAlive
+18:02:26.223 I Dispatch message: KeepAlive
+18:02:26.325 I Dispatch message: KeepAlive
+18:02:26.627 I Dispatch message: KeepAlive
+18:02:26.727 I Dispatch message: KeepAlive
+18:02:26.827 I Dispatch message: KeepAlive
+18:02:26.979 I Dispatch message: KeepAlive
+18:02:27.079 I Dispatch message: KeepAlive
+18:02:27.181 I Dispatch message: KeepAlive
+18:02:27.481 I Dispatch message: KeepAlive
+18:02:27.581 I Dispatch message: KeepAlive
+18:02:27.767 I Dispatch message: KeepAlive
+18:02:27.867 I Dispatch message: KeepAlive
+18:02:28.018 I Dispatch message: KeepAlive
+18:02:28.230 I Dispatch message: KeepAlive
+18:02:28.479 I Dispatch message: KeepAlive
+18:02:28.581 I Dispatch message: KeepAlive
+18:02:28.765 I Dispatch message: KeepAlive
+18:02:28.885 I Dispatch message: KeepAlive
+18:02:28.985 I Dispatch message: KeepAlive
+18:02:29.085 I Dispatch message: KeepAlive
+18:02:29.225 I Dispatch message: KeepAlive
+18:02:29.326 I Dispatch message: KeepAlive
+18:02:29.433 I Dispatch message: KeepAlive
+18:02:29.683 I Dispatch message: KeepAlive
+18:02:29.783 I Dispatch message: KeepAlive
+18:02:29.883 I Dispatch message: KeepAlive
+18:02:30.041 I Dispatch message: KeepAlive
+18:02:30.315 I Dispatch message: KeepAlive
+18:02:30.667 I Dispatch message: KeepAlive
+18:02:30.822 I Dispatch message: KeepAlive
+18:02:31.174 I Dispatch message: KeepAlive
+18:02:31.274 I Dispatch message: KeepAlive
+18:02:31.286 I Dispatch message: ProjectLogMessage{projectId='gson', message='[INFO] Compiling 67 source files to /testbed/gson/target/classes'}
+18:02:31.386 I Dispatch message: KeepAlive
+18:02:31.486 I Dispatch message: KeepAlive
+18:02:31.779 I Dispatch message: KeepAlive
+----- End of the daemon log file -----
+  output: /root/.m2/mvnd/registry/1.0.2/daemon-e30b6cb4.out.log
+----- Last  200 lines from daemon output - /root/.m2/mvnd/registry/1.0.2/daemon-e30b6cb4.out.log -----
+Starting daemon process: id = e30b6cb4, workingDir = /testbed, daemonArgs: /opt/java/openjdk/bin/java -classpath /usr/local/mvnd/mvn/boot/plexus-classworlds-2.8.0.jar -javaagent:/usr/local/mvnd/mvn/lib/mvnd/mvnd-agent-1.0.2.jar -Dmvnd.home=/usr/local/mvnd -Dmaven.home=/usr/local/mvnd/mvn -Dmaven.conf=/usr/local/mvnd/mvn/conf -Dclassworlds.conf=/usr/local/mvnd/bin/mvnd-daemon.conf -Dorg.slf4j.simpleLogger.logFile=/root/.m2/mvnd/registry/1.0.2/daemon-e30b6cb4.log -Dmvnd.java.home=/opt/java/openjdk -Dmvnd.id=e30b6cb4 -Dmvnd.daemonStorage=/root/.m2/mvnd/registry/1.0.2 -Dmvnd.registry=/root/.m2/mvnd/registry/1.0.2/registry.bin -Dmvnd.socketFamily=inet -Dmvnd.home=/usr/local/mvnd -Djdk.java.options=--add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/sun.net.www.protocol.jar=ALL-UNNAMED --add-opens java.base/sun.nio.fs=ALL-UNNAMED -Dmvnd.noDaemon=false -Dmvnd.debug=false -Dmvnd.debug.address=8000 -Dmvnd.idleTimeout=3h -Dmvnd.keepAlive=100ms -Dmvnd.extClasspath= -Dmvnd.coreExtensions= -Dmvnd.enableAssertions=false -Dmvnd.expirationCheckDelay=10s -Dmvnd.duplicateDaemonGracePeriod=10s -Dmvnd.socketFamily=inet org.codehaus.plexus.classworlds.launcher.LauncherNOTE: Picked up JDK_JAVA_OPTIONS: --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/sun.net.www.protocol.jar=ALL-UNNAMED --add-opens java.base/sun.nio.fs=ALL-UNNAMED
+----- End of the daemon output -----
+
+	at org.mvndaemon.mvnd.client.DaemonClientConnection.receive(DaemonClientConnection.java:138)
+	at org.mvndaemon.mvnd.client.DefaultClient.execute(DefaultClient.java:379)
+	at org.mvndaemon.mvnd.client.DefaultClient.main(DefaultClient.java:171)
+	at java.base@22.0.2/java.lang.invoke.LambdaForm$DMH/sa346b79c.invokeStaticInit(LambdaForm$DMH)
+Caused by: java.io.IOException: No message received within 3000ms, daemon may have crashed. You may want to check its status using mvnd --status
+	at org.mvndaemon.mvnd.client.DaemonClientConnection.receive(DaemonClientConnection.java:119)
+	... 3 more
++ mvnd test -B -T 1C -pl gson -Dtest=com.google.gson.stream.JsonWriterTest#testNonFiniteBoxedDoublesWhenLenient
+Feb 08, 2026 6:02:34 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[main] WARNING org.jline - Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[INFO] Processing build on daemon 25d7f886
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.google.code.gson:gson:jar:2.8.2-SNAPSHOT
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-jar-plugin is missing. @ line 46, column 15
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] BuildTimeEventSpy is registered.
+[INFO] 
+[INFO] Using the SmartBuilder implementation with a thread count of 32
+[INFO] 
+[INFO] ---------------------< com.google.code.gson:gson >----------------------
+[INFO] Building Gson 2.8.2-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:1.0:enforce (enforce-maven) @ gson ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ gson ---
+[INFO] skip non existing resourceDirectory /testbed/gson/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.0:compile (default-compile) @ gson ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 67 source files to /testbed/gson/target/classes
+[WARNING] /testbed/gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java: /testbed/gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java uses or overrides a deprecated API.
+[WARNING] /testbed/gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- bnd:3.1.0:bnd-process (default) @ gson ---
+[WARNING] Export com.google.gson,  has 1,  private references [com.google.gson.internal], 
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ gson ---
+[INFO] skip non existing resourceDirectory /testbed/gson/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.0:testCompile (default-testCompile) @ gson ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 97 source files to /testbed/gson/target/test-classes
+[WARNING] /testbed/gson/src/test/java/com/google/gson/stream/JsonReaderPathTest.java: Some input files use or override a deprecated API.
+[WARNING] /testbed/gson/src/test/java/com/google/gson/stream/JsonReaderPathTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ gson ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-junit4/3.2.5/surefire-junit4-3.2.5.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-junit4/3.2.5/surefire-junit4-3.2.5.pom (3.0 kB at 3.3 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-providers/3.2.5/surefire-providers-3.2.5.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-providers/3.2.5/surefire-providers-3.2.5.pom (2.6 kB at 13 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-junit4/3.2.5/common-junit4-3.2.5.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-junit4/3.2.5/common-junit4-3.2.5.pom (3.1 kB at 112 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-junit3/3.2.5/common-junit3-3.2.5.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-junit3/3.2.5/common-junit3-3.2.5.pom (2.8 kB at 44 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.2.5/common-java5-3.2.5.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.2.5/common-java5-3.2.5.pom (2.8 kB at 94 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-junit4/3.2.5/surefire-junit4-3.2.5.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-junit4/3.2.5/surefire-junit4-3.2.5.jar (18 kB at 495 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-junit4/3.2.5/common-junit4-3.2.5.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-junit3/3.2.5/common-junit3-3.2.5.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.2.5/common-java5-3.2.5.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-junit3/3.2.5/common-junit3-3.2.5.jar (12 kB at 74 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.2.5/common-java5-3.2.5.jar (18 kB at 110 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-junit4/3.2.5/common-junit4-3.2.5.jar (26 kB at 160 kB/s)
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.google.gson.stream.JsonWriterTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in com.google.gson.stream.JsonWriterTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  25.224 s (Wall Clock)
+[INFO] Finished at: 2026-02-08T18:03:01Z
+[INFO] ------------------------------------------------------------------------
++ mvnd test -B -T 1C -pl gson -Dtest=com.google.gson.stream.JsonWriterTest#testNonFiniteDoubles
+Feb 08, 2026 6:03:01 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[main] WARNING org.jline - Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[INFO] Processing build on daemon 25d7f886
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.google.code.gson:gson:jar:2.8.2-SNAPSHOT
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-jar-plugin is missing. @ line 46, column 15
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] BuildTimeEventSpy is registered.
+[INFO] 
+[INFO] Using the SmartBuilder implementation with a thread count of 32
+[INFO] 
+[INFO] ---------------------< com.google.code.gson:gson >----------------------
+[INFO] Building Gson 2.8.2-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:1.0:enforce (enforce-maven) @ gson ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ gson ---
+[INFO] skip non existing resourceDirectory /testbed/gson/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.0:compile (default-compile) @ gson ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 67 source files to /testbed/gson/target/classes
+[WARNING] /testbed/gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java: /testbed/gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java uses or overrides a deprecated API.
+[WARNING] /testbed/gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- bnd:3.1.0:bnd-process (default) @ gson ---
+[WARNING] Export com.google.gson,  has 1,  private references [com.google.gson.internal], 
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ gson ---
+[INFO] skip non existing resourceDirectory /testbed/gson/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.0:testCompile (default-testCompile) @ gson ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 97 source files to /testbed/gson/target/test-classes
+[WARNING] /testbed/gson/src/test/java/com/google/gson/stream/JsonReaderPathTest.java: Some input files use or override a deprecated API.
+[WARNING] /testbed/gson/src/test/java/com/google/gson/stream/JsonReaderPathTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ gson ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.google.gson.stream.JsonWriterTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in com.google.gson.stream.JsonWriterTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.092 s (Wall Clock)
+[INFO] Finished at: 2026-02-08T18:03:07Z
+[INFO] ------------------------------------------------------------------------
++ mvnd test -B -T 1C -pl gson -Dtest=com.google.gson.stream.JsonWriterTest#testNonFiniteBoxedDoubles
+Feb 08, 2026 6:03:07 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[main] WARNING org.jline - Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[INFO] Processing build on daemon 25d7f886
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.google.code.gson:gson:jar:2.8.2-SNAPSHOT
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-jar-plugin is missing. @ line 46, column 15
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] BuildTimeEventSpy is registered.
+[INFO] 
+[INFO] Using the SmartBuilder implementation with a thread count of 32
+[INFO] 
+[INFO] ---------------------< com.google.code.gson:gson >----------------------
+[INFO] Building Gson 2.8.2-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:1.0:enforce (enforce-maven) @ gson ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ gson ---
+[INFO] skip non existing resourceDirectory /testbed/gson/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.0:compile (default-compile) @ gson ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 67 source files to /testbed/gson/target/classes
+[WARNING] /testbed/gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java: /testbed/gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java uses or overrides a deprecated API.
+[WARNING] /testbed/gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- bnd:3.1.0:bnd-process (default) @ gson ---
+[WARNING] Export com.google.gson,  has 1,  private references [com.google.gson.internal], 
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ gson ---
+[INFO] skip non existing resourceDirectory /testbed/gson/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.0:testCompile (default-testCompile) @ gson ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 97 source files to /testbed/gson/target/test-classes
+[WARNING] /testbed/gson/src/test/java/com/google/gson/stream/JsonReaderPathTest.java: Some input files use or override a deprecated API.
+[WARNING] /testbed/gson/src/test/java/com/google/gson/stream/JsonReaderPathTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ gson ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.google.gson.stream.JsonWriterTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in com.google.gson.stream.JsonWriterTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.355 s (Wall Clock)
+[INFO] Finished at: 2026-02-08T18:03:09Z
+[INFO] ------------------------------------------------------------------------
++ mvnd test -B -T 1C -pl gson -Dtest=com.google.gson.stream.JsonWriterTest#testDoubles
+Feb 08, 2026 6:03:09 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[main] WARNING org.jline - Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[INFO] Processing build on daemon 25d7f886
+[INFO] Scanning for projects...
+[WARNING] 
+[INFO] BuildTimeEventSpy is registered.
+[INFO] 
+[INFO] Using the SmartBuilder implementation with a thread count of 32
+[INFO] 
+[INFO] ---------------------< com.google.code.gson:gson >----------------------
+[INFO] Building Gson 2.8.2-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] Some problems were encountered while building the effective model for com.google.code.gson:gson:jar:2.8.2-SNAPSHOT
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-jar-plugin is missing. @ line 46, column 15
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] --- enforcer:1.0:enforce (enforce-maven) @ gson ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ gson ---
+[INFO] skip non existing resourceDirectory /testbed/gson/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.0:compile (default-compile) @ gson ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 67 source files to /testbed/gson/target/classes
+[WARNING] /testbed/gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java: /testbed/gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java uses or overrides a deprecated API.
+[WARNING] /testbed/gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- bnd:3.1.0:bnd-process (default) @ gson ---
+[WARNING] Export com.google.gson,  has 1,  private references [com.google.gson.internal], 
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ gson ---
+[INFO] skip non existing resourceDirectory /testbed/gson/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.0:testCompile (default-testCompile) @ gson ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 97 source files to /testbed/gson/target/test-classes
+[WARNING] /testbed/gson/src/test/java/com/google/gson/stream/JsonReaderPathTest.java: Some input files use or override a deprecated API.
+[WARNING] /testbed/gson/src/test/java/com/google/gson/stream/JsonReaderPathTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ gson ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.google.gson.stream.JsonWriterTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in com.google.gson.stream.JsonWriterTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.007 s (Wall Clock)
+[INFO] Finished at: 2026-02-08T18:03:11Z
+[INFO] ------------------------------------------------------------------------
++ sync
+>>>>> End Test Output
++ echo '>>>>> End Test Output'
++ git checkout 0aaef0fd1bb1b9729543dc40168adfb829eb75a4 gson/src/test/java/com/google/gson/stream/JsonWriterTest.java
+Updated 1 path from 0a58bd6e

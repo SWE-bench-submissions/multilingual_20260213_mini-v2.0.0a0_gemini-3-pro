@@ -1,0 +1,161 @@
+2026-02-08 18:16:19,684 - INFO - Creating container for sharkdp__bat-2260...
+2026-02-08 18:16:26,843 - INFO - Container for sharkdp__bat-2260 created: 2e420a015137ff91426c1236353da840f59f0213ad8ac18db9250c14c76f8247
+2026-02-08 18:16:30,438 - INFO - Container for sharkdp__bat-2260 started: 2e420a015137ff91426c1236353da840f59f0213ad8ac18db9250c14c76f8247
+2026-02-08 18:16:30,438 - INFO - Intermediate patch for sharkdp__bat-2260 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/sharkdp__bat-2260/patch.diff, now applying to container...
+2026-02-08 18:16:32,550 - INFO - >>>>> Applied Patch:
+Checking patch src/syntax_mapping.rs...
+Checking patch src/syntax_mapping/ignored_suffixes.rs...
+Applied patch src/syntax_mapping.rs cleanly.
+Applied patch src/syntax_mapping/ignored_suffixes.rs cleanly.
+
+2026-02-08 18:16:33,175 - INFO - Git diff before:
+diff --git a/src/syntax_mapping.rs b/src/syntax_mapping.rs
+index dc5df832..9d6f95a5 100644
+--- a/src/syntax_mapping.rs
++++ b/src/syntax_mapping.rs
+@@ -191,8 +191,9 @@ impl<'a> SyntaxMapping<'a> {
+     }
+ 
+     pub(crate) fn get_syntax_for(&self, path: impl AsRef<Path>) -> Option<MappingTarget<'a>> {
++        let path = path.as_ref();
+         let candidate = Candidate::new(&path);
+-        let candidate_filename = path.as_ref().file_name().map(Candidate::new);
++        let candidate_filename = path.file_name().map(Candidate::new);
+         for (ref glob, ref syntax) in self.mappings.iter().rev() {
+             if glob.is_match_candidate(&candidate)
+                 || candidate_filename
+@@ -202,6 +203,13 @@ impl<'a> SyntaxMapping<'a> {
+                 return Some(*syntax);
+             }
+         }
++
++        if let Some(path_str) = path.to_str() {
++            if let Some(stripped_path_str) = self.ignored_suffixes.strip_suffix(path_str) {
++                return self.get_syntax_for(stripped_path_str);
++            }
++        }
++
+         None
+     }
+ 
+@@ -255,3 +263,15 @@ fn builtin_mappings() {
+         Some(MappingTarget::MapToUnknown)
+     );
+ }
++
++#[test]
++fn ignored_suffix() {
++    let mut map = SyntaxMapping::empty();
++    map.insert("*.demo", MappingTarget::MapTo("YAML")).ok();
++    map.insert_ignored_suffix(".example");
++
++    assert_eq!(
++        map.get_syntax_for("foo.demo.example"),
++        Some(MappingTarget::MapTo("YAML"))
++    );
++}
+diff --git a/src/syntax_mapping/ignored_suffixes.rs b/src/syntax_mapping/ignored_suffixes.rs
+index 3daf06e8..264c2b65 100644
+--- a/src/syntax_mapping/ignored_suffixes.rs
++++ b/src/syntax_mapping/ignored_suffixes.rs
+@@ -40,7 +40,7 @@ impl<'a> IgnoredSuffixes<'a> {
+         self.values.push(suffix)
+     }
+ 
+-    pub fn strip_suffix(&self, file_name: &'a str) -> Option<&'a str> {
++    pub fn strip_suffix<'b>(&self, file_name: &'b str) -> Option<&'b str> {
+         for suffix in self.values.iter() {
+             if let Some(stripped_file_name) = file_name.strip_suffix(suffix) {
+                 return Some(stripped_file_name);
+@@ -51,9 +51,9 @@ impl<'a> IgnoredSuffixes<'a> {
+ 
+     /// If we find an ignored suffix on the file name, e.g. '~', we strip it and
+     /// then try again without it.
+-    pub fn try_with_stripped_suffix<T, F>(&self, file_name: &'a OsStr, func: F) -> Result<Option<T>>
++    pub fn try_with_stripped_suffix<'b, T, F>(&self, file_name: &'b OsStr, func: F) -> Result<Option<T>>
+     where
+-        F: Fn(&'a OsStr) -> Result<Option<T>>,
++        F: Fn(&'b OsStr) -> Result<Option<T>>,
+     {
+         if let Some(file_str) = Path::new(file_name).to_str() {
+             if let Some(stripped_file_name) = self.strip_suffix(file_str) {
+2026-02-08 18:16:33,175 - INFO - Eval script for sharkdp__bat-2260 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/sharkdp__bat-2260/eval.sh; copying to container...
+2026-02-08 18:17:46,234 - INFO - Test runtime: 72.95 seconds
+2026-02-08 18:17:46,286 - INFO - Test output for sharkdp__bat-2260 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/sharkdp__bat-2260/test_output.txt
+2026-02-08 18:17:46,334 - INFO - Git diff after:
+diff --git a/src/syntax_mapping.rs b/src/syntax_mapping.rs
+index dc5df832..9d6f95a5 100644
+--- a/src/syntax_mapping.rs
++++ b/src/syntax_mapping.rs
+@@ -191,8 +191,9 @@ impl<'a> SyntaxMapping<'a> {
+     }
+ 
+     pub(crate) fn get_syntax_for(&self, path: impl AsRef<Path>) -> Option<MappingTarget<'a>> {
++        let path = path.as_ref();
+         let candidate = Candidate::new(&path);
+-        let candidate_filename = path.as_ref().file_name().map(Candidate::new);
++        let candidate_filename = path.file_name().map(Candidate::new);
+         for (ref glob, ref syntax) in self.mappings.iter().rev() {
+             if glob.is_match_candidate(&candidate)
+                 || candidate_filename
+@@ -202,6 +203,13 @@ impl<'a> SyntaxMapping<'a> {
+                 return Some(*syntax);
+             }
+         }
++
++        if let Some(path_str) = path.to_str() {
++            if let Some(stripped_path_str) = self.ignored_suffixes.strip_suffix(path_str) {
++                return self.get_syntax_for(stripped_path_str);
++            }
++        }
++
+         None
+     }
+ 
+@@ -255,3 +263,15 @@ fn builtin_mappings() {
+         Some(MappingTarget::MapToUnknown)
+     );
+ }
++
++#[test]
++fn ignored_suffix() {
++    let mut map = SyntaxMapping::empty();
++    map.insert("*.demo", MappingTarget::MapTo("YAML")).ok();
++    map.insert_ignored_suffix(".example");
++
++    assert_eq!(
++        map.get_syntax_for("foo.demo.example"),
++        Some(MappingTarget::MapTo("YAML"))
++    );
++}
+diff --git a/src/syntax_mapping/ignored_suffixes.rs b/src/syntax_mapping/ignored_suffixes.rs
+index 3daf06e8..264c2b65 100644
+--- a/src/syntax_mapping/ignored_suffixes.rs
++++ b/src/syntax_mapping/ignored_suffixes.rs
+@@ -40,7 +40,7 @@ impl<'a> IgnoredSuffixes<'a> {
+         self.values.push(suffix)
+     }
+ 
+-    pub fn strip_suffix(&self, file_name: &'a str) -> Option<&'a str> {
++    pub fn strip_suffix<'b>(&self, file_name: &'b str) -> Option<&'b str> {
+         for suffix in self.values.iter() {
+             if let Some(stripped_file_name) = file_name.strip_suffix(suffix) {
+                 return Some(stripped_file_name);
+@@ -51,9 +51,9 @@ impl<'a> IgnoredSuffixes<'a> {
+ 
+     /// If we find an ignored suffix on the file name, e.g. '~', we strip it and
+     /// then try again without it.
+-    pub fn try_with_stripped_suffix<T, F>(&self, file_name: &'a OsStr, func: F) -> Result<Option<T>>
++    pub fn try_with_stripped_suffix<'b, T, F>(&self, file_name: &'b OsStr, func: F) -> Result<Option<T>>
+     where
+-        F: Fn(&'a OsStr) -> Result<Option<T>>,
++        F: Fn(&'b OsStr) -> Result<Option<T>>,
+     {
+         if let Some(file_str) = Path::new(file_name).to_str() {
+             if let Some(stripped_file_name) = self.strip_suffix(file_str) {
+2026-02-08 18:17:46,335 - INFO - Grading answer for sharkdp__bat-2260...
+2026-02-08 18:17:46,335 - INFO - report: {'sharkdp__bat-2260': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['map_syntax_and_ignored_suffix_work_together'], 'failure': []}, 'PASS_TO_PASS': {'success': ['no_first_line_fallback_when_mapping_to_invalid_syntax', 'do_not_detect_different_syntax_for_stdin_and_files', 'all_global_git_config_locations_syntax_mapping_work'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sharkdp__bat-2260: resolved: True
+2026-02-08 18:17:46,335 - INFO - Attempting to stop container sweb.eval.sharkdp__bat-2260.mini-v2-final-gemini-3-pro...
+2026-02-08 18:18:07,394 - INFO - Attempting to remove container sweb.eval.sharkdp__bat-2260.mini-v2-final-gemini-3-pro...
+2026-02-08 18:18:14,756 - INFO - Container sweb.eval.sharkdp__bat-2260.mini-v2-final-gemini-3-pro removed.

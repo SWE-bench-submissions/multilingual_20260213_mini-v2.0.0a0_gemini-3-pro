@@ -1,0 +1,75 @@
+2026-02-08 17:58:36,110 - INFO - Creating container for fluent__fluentd-4030...
+2026-02-08 17:58:43,699 - INFO - Container for fluent__fluentd-4030 created: aa5b73f1ed9ec3bba2f77695cd98393337d3afc6625f9311cb4bdf04572a3b99
+2026-02-08 17:58:51,130 - INFO - Container for fluent__fluentd-4030 started: aa5b73f1ed9ec3bba2f77695cd98393337d3afc6625f9311cb4bdf04572a3b99
+2026-02-08 17:58:51,131 - INFO - Intermediate patch for fluent__fluentd-4030 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/fluent__fluentd-4030/patch.diff, now applying to container...
+2026-02-08 17:58:52,442 - INFO - >>>>> Applied Patch:
+Checking patch lib/fluent/plugin/out_forward.rb...
+Applied patch lib/fluent/plugin/out_forward.rb cleanly.
+
+2026-02-08 17:58:52,548 - INFO - Git diff before:
+diff --git a/lib/fluent/plugin/out_forward.rb b/lib/fluent/plugin/out_forward.rb
+index a6209b09..3d178d7a 100644
+--- a/lib/fluent/plugin/out_forward.rb
++++ b/lib/fluent/plugin/out_forward.rb
+@@ -169,6 +169,7 @@ module Fluent::Plugin
+       @suspend_flush = false
+       @healthy_nodes_count_metrics = nil
+       @registered_nodes_count_metrics = nil
++      @ack_check_mutex = Mutex.new
+     end
+ 
+     def configure(conf)
+@@ -514,6 +515,7 @@ module Fluent::Plugin
+     end
+ 
+     def ack_check(select_interval)
++      @ack_check_mutex.synchronize do
+       @ack_handler.collect_response(select_interval) do |chunk_id, node, sock, result|
+         @connection_manager.close(sock)
+ 
+@@ -533,6 +535,7 @@ module Fluent::Plugin
+           end
+         end
+       end
++      end
+     end
+ 
+     class Node
+2026-02-08 17:58:52,574 - INFO - Eval script for fluent__fluentd-4030 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/fluent__fluentd-4030/eval.sh; copying to container...
+2026-02-08 17:58:56,199 - INFO - Test runtime: 3.59 seconds
+2026-02-08 17:58:56,199 - INFO - Test output for fluent__fluentd-4030 written to logs/run_evaluation/mini-v2-final-gemini-3-pro/gemini__gemini-3-pro-preview/fluent__fluentd-4030/test_output.txt
+2026-02-08 17:58:56,242 - INFO - Git diff after:
+diff --git a/lib/fluent/plugin/out_forward.rb b/lib/fluent/plugin/out_forward.rb
+index a6209b09..3d178d7a 100644
+--- a/lib/fluent/plugin/out_forward.rb
++++ b/lib/fluent/plugin/out_forward.rb
+@@ -169,6 +169,7 @@ module Fluent::Plugin
+       @suspend_flush = false
+       @healthy_nodes_count_metrics = nil
+       @registered_nodes_count_metrics = nil
++      @ack_check_mutex = Mutex.new
+     end
+ 
+     def configure(conf)
+@@ -514,6 +515,7 @@ module Fluent::Plugin
+     end
+ 
+     def ack_check(select_interval)
++      @ack_check_mutex.synchronize do
+       @ack_handler.collect_response(select_interval) do |chunk_id, node, sock, result|
+         @connection_manager.close(sock)
+ 
+@@ -533,6 +535,7 @@ module Fluent::Plugin
+           end
+         end
+       end
++      end
+     end
+ 
+     class Node
+2026-02-08 17:58:56,242 - INFO - Grading answer for fluent__fluentd-4030...
+2026-02-08 17:58:56,243 - INFO - report: {'fluent__fluentd-4030': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['raises no error when another thread closes a socket']}, 'PASS_TO_PASS': {'success': ['returns chunk_id, node, sock and result status[chunk_id is matched]', 'returns chunk_id, node, sock and result status[chunk_id is empty]', 'returns nil if raise an error', 'when ack is expired'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for fluent__fluentd-4030: resolved: False
+2026-02-08 17:58:56,244 - INFO - Attempting to stop container sweb.eval.fluent__fluentd-4030.mini-v2-final-gemini-3-pro...
+2026-02-08 17:59:13,047 - INFO - Attempting to remove container sweb.eval.fluent__fluentd-4030.mini-v2-final-gemini-3-pro...
+2026-02-08 17:59:13,716 - INFO - Container sweb.eval.fluent__fluentd-4030.mini-v2-final-gemini-3-pro removed.
